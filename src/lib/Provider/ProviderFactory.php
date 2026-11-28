@@ -39,10 +39,10 @@ final class ProviderFactory
         return match ($connection->provider) {
             ProviderId::OpenAi => $connection->apiUrl === null
                 // Custom endpoint on the OpenAI protocol (e.g. an OpenAI-compatible gateway).
-                ? new OpenAI(key: $connection->apiKey, model: $connection->model, parameters: $this->openAiParameters($connection))
+                ? new OpenAI(key: $this->apiKey($connection), model: $connection->model, parameters: $this->openAiParameters($connection))
                 : $this->openAiCompatible($connection),
             ProviderId::Anthropic => new Anthropic(
-                key: $connection->apiKey,
+                key: $this->apiKey($connection),
                 model: $connection->model,
                 max_tokens: $connection->maxTokens,
                 parameters: ['temperature' => min(1.0, $connection->temperature)],
@@ -50,7 +50,7 @@ final class ProviderFactory
             // Gemini and Anthropic keep Neuron's endpoints: their base URIs include
             // API paths that a stored host-only URL would break.
             ProviderId::Gemini => new Gemini(
-                key: $connection->apiKey,
+                key: $this->apiKey($connection),
                 model: $connection->model,
                 parameters: [
                     'generationConfig' => [
@@ -60,7 +60,7 @@ final class ProviderFactory
                 ],
             ),
             ProviderId::Mistral => new Mistral(
-                key: $connection->apiKey,
+                key: $this->apiKey($connection),
                 model: $connection->model,
                 parameters: $this->openAiParameters($connection),
             ),
@@ -84,7 +84,7 @@ final class ProviderFactory
 
         return new CompatibleOpenAi(
             baseUri: self::normalizeBaseUri($baseUri),
-            key: $connection->apiKey,
+            key: $this->apiKey($connection),
             model: $connection->model,
             parameters: $this->openAiParameters($connection),
         );
@@ -108,8 +108,8 @@ final class ProviderFactory
         // Keep Neuron's DashScope default (international compatible-mode endpoint)
         // unless the admin configured a custom URL.
         return $connection->apiUrl === null
-            ? new CompatibleDashScope(key: $connection->apiKey, model: $connection->model, parameters: $parameters)
-            : new CompatibleDashScope(key: $connection->apiKey, model: $connection->model, parameters: $parameters, baseUri: self::normalizeBaseUri($connection->apiUrl));
+            ? new CompatibleDashScope(key: $this->apiKey($connection), model: $connection->model, parameters: $parameters)
+            : new CompatibleDashScope(key: $this->apiKey($connection), model: $connection->model, parameters: $parameters, baseUri: self::normalizeBaseUri($connection->apiUrl));
     }
 
     /**
@@ -121,6 +121,12 @@ final class ProviderFactory
             'temperature' => $connection->temperature,
             'max_tokens' => $connection->maxTokens,
         ];
+    }
+
+    /** The key of the connection: the providers that need one have been checked by {@see assertCredentials()}. */
+    private function apiKey(ProviderConnection $connection): string
+    {
+        return $connection->apiKey ?? '';
     }
 
     private function assertCredentials(ProviderConnection $connection): void

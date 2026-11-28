@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Access;
 
+use Ibexa\Contracts\Core\Repository\Values\User\PolicyDraft;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
@@ -64,7 +65,7 @@ final class PolicyRemoveCapability extends AccessCapability
     {
         $this->editRole((string) $arguments['role'], function ($draft) use ($arguments): void {
             foreach ($draft->getPolicies() as $policy) {
-                if ((int) $policy->originalId === (int) $arguments['policy_id']) {
+                if ($policy instanceof PolicyDraft && (int) $policy->originalId === (int) $arguments['policy_id']) {
                     $this->roles()->removePolicyByRoleDraft($draft, $policy);
 
                     return;

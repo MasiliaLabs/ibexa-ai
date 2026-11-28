@@ -70,7 +70,7 @@ final readonly class ProviderImageGenerator implements ImageGenerator
             $body['quality'] = $quality;
         }
 
-        $data = $this->post(rtrim($apiUrl ?: self::OPENAI_BASE, '/') . '/images/generations', $key, $body);
+        $data = $this->post(rtrim($apiUrl !== null && $apiUrl !== '' ? $apiUrl : self::OPENAI_BASE, '/') . '/images/generations', $key, $body);
         $item = $data['data'][0] ?? [];
 
         if (isset($item['b64_json'])) {
@@ -87,7 +87,7 @@ final readonly class ProviderImageGenerator implements ImageGenerator
     private function minimax(?string $apiUrl, string $key, string $model, string $prompt, ?string $size): ImageGenerationResult
     {
         // The stored URL may be the host ("https://api.minimax.io") or the "/v1" base: the image path is "/v1/image_generation".
-        $host = preg_replace('#/v1/?$#', '', rtrim($apiUrl ?: self::MINIMAX_HOST, '/')) ?? self::MINIMAX_HOST;
+        $host = preg_replace('#/v1/?$#', '', rtrim($apiUrl !== null && $apiUrl !== '' ? $apiUrl : self::MINIMAX_HOST, '/')) ?? self::MINIMAX_HOST;
 
         $data = $this->post($host . '/v1/image_generation', $key, [
             'model' => $model,
@@ -102,12 +102,14 @@ final readonly class ProviderImageGenerator implements ImageGenerator
             throw new RuntimeException(sprintf('MiniMax image API error %d: %s', $status, $data['base_resp']['status_msg'] ?? 'unknown error'));
         }
 
-        if (!empty($data['data']['image_base64'][0])) {
-            return new ImageGenerationResult((string) $data['data']['image_base64'][0], 'image/png');
+        $base64 = $data['data']['image_base64'][0] ?? null;
+        if (is_string($base64) && $base64 !== '') {
+            return new ImageGenerationResult($base64, 'image/png');
         }
 
-        if (!empty($data['data']['image_urls'][0])) {
-            return $this->downloaded((string) $data['data']['image_urls'][0]);
+        $url = $data['data']['image_urls'][0] ?? null;
+        if (is_string($url) && $url !== '') {
+            return $this->downloaded($url);
         }
 
         throw new RuntimeException('MiniMax image API returned no image data.');
@@ -188,6 +190,6 @@ final readonly class ProviderImageGenerator implements ImageGenerator
 
     private function currentSiteaccess(): string
     {
-        return $this->siteAccess->getCurrent()?->name ?? 'default';
+        return $this->siteAccess->getCurrent()->name ?? 'default';
     }
 }

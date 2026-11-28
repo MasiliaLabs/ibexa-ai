@@ -95,7 +95,13 @@ readonly class SiteUrls
         }
     }
 
-    /** In an admin dedicated to a site, only the sites of that admin: the global admin keeps them all. */
+    /**
+     * In an admin dedicated to a site, only the sites of that admin: the global admin keeps them all.
+     *
+     * @param list<string> $names
+     *
+     * @return list<string>
+     */
     private function ofTheCurrentAdmin(array $names): array
     {
         $current = $this->siteAccesses->getCurrent()?->name;

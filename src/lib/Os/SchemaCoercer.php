@@ -69,7 +69,7 @@ final class SchemaCoercer
      */
     private static function asList(mixed $value): mixed
     {
-        if (!is_array($value) || array_is_list($value) || $value === []) {
+        if (!is_array($value) || array_is_list($value)) {
             return $value;
         }
         if (count($value) === 1 && isset($value['item']) && is_array($value['item'])) {

@@ -78,7 +78,7 @@ final class TypeCreateCapability extends TypeCapability
 
     public function preview(array $arguments): Preview
     {
-        return new Preview('Create a content type', [['Identifier', (string) $arguments['identifier']], ['Name', (string) $arguments['name']], ['Group', (string) $arguments['group']], ['Container', ($arguments['container'] ?? false) ? 'yes' : 'no'], ['Fields', implode(', ', array_map(static fn ($f): string => $f['identifier'] . ':' . $f['field_type'] . (($f['required'] ?? false) ? '*' : ''), (array) $arguments['fields']))]], ['* = required']);
+        return new Preview('Create a content type', [['Identifier', (string) $arguments['identifier']], ['Name', (string) $arguments['name']], ['Group', (string) $arguments['group']], ['Container', self::flag($arguments, 'container') ? 'yes' : 'no'], ['Fields', implode(', ', array_map(static fn ($f): string => $f['identifier'] . ':' . $f['field_type'] . (($f['required'] ?? false) === true ? '*' : ''), (array) $arguments['fields']))]], ['* = required']);
     }
 
     public function execute(array $arguments): CapabilityResult
@@ -140,6 +140,6 @@ final class TypeCreateCapability extends TypeCapability
             }
         }
 
-        return implode('; ', array_filter($found));
+        return implode('; ', array_filter($found, static fn (string $message): bool => $message !== ''));
     }
 }

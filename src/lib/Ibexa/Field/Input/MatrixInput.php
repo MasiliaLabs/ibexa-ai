@@ -133,8 +133,8 @@ readonly class MatrixInput implements FieldInput
             }
             return (string) json_encode($cell, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         }
-        if (is_bool($cell)) {
-            return $cell ? '1' : '0';
+        if ($cell === true) {
+            return '1';
         }
 
         return (string) $cell;

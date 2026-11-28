@@ -38,7 +38,7 @@ final class ContentTypeSchemas implements ContentTypeSchemaSource
 
         return $this->memo[$identifier] = [
             'identifier' => $type->getIdentifier(),
-            'name' => $type->getName(),
+            'name' => $type->getName() ?? $type->getIdentifier(),
             'fields' => $this->fields->forType($type),
         ];
     }

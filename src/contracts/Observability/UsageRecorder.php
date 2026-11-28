@@ -6,6 +6,7 @@ namespace Masilia\Contracts\IbexaAi\Observability;
 
 use Masilia\Contracts\IbexaAi\Provider\ChatConnection;
 use NeuronAI\Workflow\WorkflowInterface;
+use NeuronAI\Workflow\WorkflowState;
 
 /**
  * Records every call a Neuron agent makes to the model (which model, how long, how many tokens, whether it worked) for the usage
@@ -14,5 +15,6 @@ use NeuronAI\Workflow\WorkflowInterface;
  */
 interface UsageRecorder
 {
+    /** @param WorkflowInterface<WorkflowState> $workflow */
     public function attach(WorkflowInterface $workflow, ChatConnection $connection, ?string $siteaccess): void;
 }

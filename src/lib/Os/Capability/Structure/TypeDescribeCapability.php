@@ -56,7 +56,7 @@ final class TypeDescribeCapability extends TypeCapability
         return CapabilityResult::ok(sprintf('Content type "%s"', $type->getName()), [
             'identifier' => $type->identifier,
             'name' => $type->getName(),
-            'container' => $type->isContainer,
+            'container' => $type->isContainer(),
             'main_language' => $type->mainLanguageCode,
             'name_schema' => $type->nameSchema,
             'url_alias_schema' => $type->urlAliasSchema,

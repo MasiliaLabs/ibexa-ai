@@ -137,7 +137,7 @@ final readonly class ChatRun
      * adapter closes the run for the failures it sees (and the exception then reaches here too), and a second terminal
      * event would break the protocol.
      *
-     * @param Generator<int, ProtocolEvent, mixed, mixed> $events
+     * @param Generator<int, object, mixed, mixed> $events
      *
      * @return Generator<int, string>
      */

@@ -13,6 +13,7 @@ use NeuronAI\Agent\Observability\InferenceStop;
 use NeuronAI\Chat\Messages\AssistantMessage;
 use NeuronAI\Workflow\Observability\WorkflowError;
 use NeuronAI\Workflow\WorkflowInterface;
+use NeuronAI\Workflow\WorkflowState;
 use ReflectionClass;
 use Throwable;
 
@@ -26,6 +27,7 @@ final readonly class ModelCallRecorder implements UsageRecorder
     {
     }
 
+    /** @param WorkflowInterface<WorkflowState> $workflow */
     public function attach(WorkflowInterface $workflow, ChatConnection $connection, ?string $siteaccess): void
     {
         $clock = new ModelCallClock();
@@ -33,13 +35,19 @@ final readonly class ModelCallRecorder implements UsageRecorder
         $workflow->subscribe(InferenceStart::class, static function () use ($clock): void {
             $clock->start();
         });
-        $workflow->subscribe(InferenceStop::class, function (InferenceStop $event) use ($clock, $connection, $siteaccess): void {
+        $workflow->subscribe(InferenceStop::class, function (object $event) use ($clock, $connection, $siteaccess): void {
+            if (!$event instanceof InferenceStop) {
+                return;
+            }
             $message = $event->response->message();
             $usage = $message->getUsage();
             $this->record($clock, $connection, $siteaccess, true, null, $usage?->inputTokens, $usage?->outputTokens, $message instanceof AssistantMessage ? $message->stopReason() : null);
         });
         // An error while a call to the model is in flight is that call failing (the run's other errors have no call to count).
-        $workflow->subscribe(WorkflowError::class, function (WorkflowError $event) use ($clock, $connection, $siteaccess): void {
+        $workflow->subscribe(WorkflowError::class, function (object $event) use ($clock, $connection, $siteaccess): void {
+            if (!$event instanceof WorkflowError) {
+                return;
+            }
             $this->record($clock, $connection, $siteaccess, false, $event->exception, null, null, null);
         });
     }

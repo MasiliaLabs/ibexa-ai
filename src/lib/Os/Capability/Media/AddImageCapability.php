@@ -98,14 +98,14 @@ final class AddImageCapability extends AbstractCapability
 
     public function execute(array $arguments): CapabilityResult
     {
-        $userId = (int) $this->permissions->getCurrentUserReference()->getUserId();
+        $userId = $this->permissions->getCurrentUserReference()->getUserId();
         $attachment = $this->attachments->find((string) $arguments['attachment_id'], $userId);
         $path = $attachment === null ? '' : $this->attachments->path($attachment);
         if ($attachment === null || !is_file($path)) {
             return CapabilityResult::error('The attached image is no longer available. Attach it again.');
         }
 
-        $title = trim((string) ($arguments['title'] ?? '')) !== '' ? trim((string) $arguments['title']) : (pathinfo($attachment->name, PATHINFO_FILENAME) ?: 'Image');
+        $title = trim((string) ($arguments['title'] ?? '')) !== '' ? trim((string) $arguments['title']) : self::fileTitle($attachment->name);
         $value = new ImageValue([
             'inputUri' => $path,
             'fileName' => $attachment->name,
@@ -126,5 +126,13 @@ final class AddImageCapability extends AbstractCapability
             'content_id' => $content->getId(),
             'location_id' => $content->getContentInfo()->getMainLocationId(),
         ]);
+    }
+
+    /** The title of an image that the user did not name: the name of its file, without the extension. */
+    private static function fileTitle(string $fileName): string
+    {
+        $title = pathinfo($fileName, PATHINFO_FILENAME);
+
+        return $title === '' ? 'Image' : $title;
     }
 }

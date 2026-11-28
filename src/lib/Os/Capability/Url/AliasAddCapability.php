@@ -64,7 +64,7 @@ final class AliasAddCapability extends RepositoryCapability
 
     public function preview(array $arguments): Preview
     {
-        return new Preview('Add a URL', [['Path', (string) $arguments['path']], ['Location', (string) (int) $arguments['location_id']], ['Language', (string) $arguments['language_code']], ['Redirects the others', ($arguments['forwarding'] ?? false) ? 'yes' : 'no']]);
+        return new Preview('Add a URL', [['Path', (string) $arguments['path']], ['Location', (string) (int) $arguments['location_id']], ['Language', (string) $arguments['language_code']], ['Redirects the others', self::flag($arguments, 'forwarding') ? 'yes' : 'no']]);
     }
 
     public function execute(array $arguments): CapabilityResult

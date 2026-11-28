@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Access;
 
+use Ibexa\Contracts\Core\Repository\Values\User\Limitation\RoleLimitation;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
@@ -83,6 +84,9 @@ final class AssignmentAddCapability extends AccessCapability
         $roles = $this->roles();
         $role = $roles->loadRoleByIdentifier((string) $arguments['role']);
         $limitation = isset($arguments['limitation']) ? $roles->getLimitationType((string) $arguments['limitation']['type'])->buildValue(array_values((array) $arguments['limitation']['values'])) : null;
+        if ($limitation !== null && !$limitation instanceof RoleLimitation) {
+            throw new \InvalidArgumentException(sprintf('The limitation "%s" cannot limit a role assignment.', (string) $arguments['limitation']['type']));
+        }
         if (isset($arguments['user_id'])) {
             $roles->assignRoleToUser($role, $this->repository->getUserService()->loadUser((int) $arguments['user_id']), $limitation);
         } else {

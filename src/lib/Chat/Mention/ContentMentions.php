@@ -13,6 +13,8 @@ use Throwable;
 /**
  * The contents the editor can mention in a message with "@": found by part of their name, among the ones their
  * account can read.
+ *
+ * @phpstan-type Mention array{contentId: int, locationId: int|null, name: string, type: string}
  */
 final readonly class ContentMentions
 {
@@ -38,9 +40,9 @@ final readonly class ContentMentions
     /**
      * Names that start with what was typed come first, then the others, each in alphabetical order.
      *
-     * @param list<array{name: string}> $found
+     * @param list<Mention> $found
      *
-     * @return list<array{name: string}>
+     * @return list<Mention>
      */
     public static function rank(array $found, string $query): array
     {
@@ -86,7 +88,7 @@ final readonly class ContentMentions
                 $found[] = [
                     'contentId' => $info->getId(),
                     'locationId' => $info->getMainLocationId(),
-                    'name' => (string) $info->getName(),
+                    'name' => $info->getName(),
                     'type' => $types->loadContentType($info->contentTypeId)->identifier,
                 ];
             }
@@ -94,7 +96,6 @@ final readonly class ContentMentions
             return [];
         }
 
-        /** @var list<array{contentId: int, locationId: int|null, name: string, type: string}> $ranked */
         $ranked = self::rank($found, $query);
 
         return array_slice($ranked, 0, self::LIMIT);

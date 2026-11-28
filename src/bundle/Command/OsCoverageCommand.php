@@ -53,7 +53,7 @@ final class OsCoverageCommand extends Command
             count($report['unmapped']),
         ));
 
-        if ($input->getOption('missing') && $report['planned_routes'] !== []) {
+        if ($input->getOption('missing') === true && $report['planned_routes'] !== []) {
             $io->section('Capability not written yet');
             $io->table(['Route', 'Capability'], array_map(null, array_keys($report['planned_routes']), array_values($report['planned_routes'])));
         }
@@ -66,6 +66,6 @@ final class OsCoverageCommand extends Command
             $io->listing($report['stale']);
         }
 
-        return $input->getOption('strict') && $report['unmapped'] !== [] ? Command::FAILURE : Command::SUCCESS;
+        return $input->getOption('strict') === true && $report['unmapped'] !== [] ? Command::FAILURE : Command::SUCCESS;
     }
 }

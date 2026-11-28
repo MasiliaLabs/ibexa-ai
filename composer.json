@@ -27,6 +27,12 @@
         "security": "https://github.com/MasiliaLabs/ibexa-ai/security/policy"
     },
     "type": "ibexa-bundle",
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/MasiliaLabs/ibexa-dev-tools"
+        }
+    ],
     "require": {
         "php": ">=8.3",
         "doctrine/doctrine-bundle": "^2.18",
@@ -61,6 +67,7 @@
         "ibexa/fieldtype-matrix": "^5.0",
         "ibexa/fieldtype-richtext": "^5.0",
         "ibexa/graphql": "^5.0",
+        "masilia/ibexa-dev-tools": "^0.1",
         "novactive/ezseobundle": "^8.0",
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^11.5"

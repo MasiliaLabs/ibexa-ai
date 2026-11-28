@@ -57,7 +57,7 @@ final class FieldAddCapability extends TypeCapability
 
     public function preview(array $arguments): Preview
     {
-        return new Preview('Add a field', [['Type', (string) $arguments['type']], ['Field', (string) $arguments['field']['identifier']], ['Field type', (string) $arguments['field']['field_type']], ['Required', ($arguments['field']['required'] ?? false) ? 'yes' : 'no']], $this->usedNote((string) $arguments['type']));
+        return new Preview('Add a field', [['Type', (string) $arguments['type']], ['Field', (string) $arguments['field']['identifier']], ['Field type', (string) $arguments['field']['field_type']], ['Required', (self::flag($arguments['field'], 'required')) ? 'yes' : 'no']], $this->usedNote((string) $arguments['type']));
     }
 
     public function execute(array $arguments): CapabilityResult

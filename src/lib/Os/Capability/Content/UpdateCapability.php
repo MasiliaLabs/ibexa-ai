@@ -76,7 +76,7 @@ final class UpdateCapability extends AbstractCapability
     {
         $id = (int) $arguments['content_id'];
         try {
-            $name = (string) $this->repository->getContentService()->loadContentInfo($id)->getName();
+            $name = $this->repository->getContentService()->loadContentInfo($id)->getName();
         } catch (Throwable) {
             $name = '';
         }
@@ -132,7 +132,7 @@ final class UpdateCapability extends AbstractCapability
             return CapabilityResult::error(sprintf('Update of content %d failed: %s', $id, $e->getMessage()));
         }
 
-        return CapabilityResult::ok(sprintf('%s content %d', ($arguments['publish'] ?? true) ? 'Updated' : 'Saved a draft of', $id) . (($arguments['publish'] ?? true) ? '' : ': publish it with content.publish'), [
+        return CapabilityResult::ok(sprintf('%s content %d', self::flag($arguments, 'publish', true) ? 'Updated' : 'Saved a draft of', $id) . (self::flag($arguments, 'publish', true) ? '' : ': publish it with content.publish'), [
             'content_id' => $published->getId(),
             'version_no' => $published->getVersionInfo()->getVersionNo(),
         ]);

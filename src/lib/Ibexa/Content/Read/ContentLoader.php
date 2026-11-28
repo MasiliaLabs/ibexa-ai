@@ -50,6 +50,9 @@ readonly class ContentLoader
         $fields = [];
         foreach ($content->getFieldsByLanguage($languageCode) as $field) {
             $definition = $content->getContentType()->getFieldDefinition($field->getFieldDefinitionIdentifier());
+            if ($definition === null) {
+                continue;
+            }
             $fields[$field->getFieldDefinitionIdentifier()] = $this->stringifiers->toString($field, $definition);
         }
 

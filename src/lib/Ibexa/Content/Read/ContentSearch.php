@@ -11,7 +11,7 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Query;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion\LogicalAnd;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\SortClause;
-use Ibexa\Core\Repository\Values\Content\Content;
+use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 
 /**
  * Finds contents by type, name, full text and subtree, in every language of the repository, for the search capability and
@@ -33,20 +33,24 @@ readonly class ContentSearch
     public function search(array $params): array
     {
         $criteria = [];
-        if (!empty($params['content_type'])) {
-            $criteria[] = new Criterion\ContentTypeIdentifier([$params['content_type']]);
+        $contentType = $params['content_type'] ?? null;
+        if (is_string($contentType) && $contentType !== '') {
+            $criteria[] = new Criterion\ContentTypeIdentifier([$contentType]);
         }
-        if (!empty($params['subtree_location_id'])) {
-            $criteria[] = new Criterion\Subtree($this->subtreePath((int) $params['subtree_location_id']));
+        $subtree = (int) ($params['subtree_location_id'] ?? 0);
+        if ($subtree !== 0) {
+            $criteria[] = new Criterion\Subtree($this->subtreePath($subtree));
         }
 
         // One of name or full text is enough.
         $orCriteria = [];
-        if (!empty($params['name'])) {
-            $orCriteria[] = new Criterion\ContentName($params['name']);
+        $name = $params['name'] ?? null;
+        if (is_string($name) && $name !== '') {
+            $orCriteria[] = new Criterion\ContentName($name);
         }
-        if (!empty($params['query'])) {
-            $orCriteria[] = new Criterion\FullText($params['query']);
+        $text = $params['query'] ?? null;
+        if (is_string($text) && $text !== '') {
+            $orCriteria[] = new Criterion\FullText($text);
         }
         if ($orCriteria !== []) {
             $criteria[] = new Criterion\LogicalOr($orCriteria);
@@ -70,7 +74,6 @@ readonly class ContentSearch
 
         $results = [];
         foreach ($found->searchHits as $hit) {
-            /** @var Content $content */
             $content = $hit->valueObject;
             $results[] = [
                 'content_id' => $content->getId(),
@@ -82,7 +85,7 @@ readonly class ContentSearch
             ];
         }
 
-        return ['count' => $found->totalCount, 'results' => $results];
+        return ['count' => $found->totalCount ?? 0, 'results' => $results];
     }
 
     private function subtreePath(int $locationId): string

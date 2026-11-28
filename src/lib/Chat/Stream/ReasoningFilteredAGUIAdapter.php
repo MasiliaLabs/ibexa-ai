@@ -58,13 +58,6 @@ final class ReasoningFilteredAGUIAdapter extends AGUIAdapter
         $this->reasoning = new ReasoningFilter();
     }
 
-    public function reset(): void
-    {
-        parent::reset();
-        $this->reasoning = new ReasoningFilter();
-        $this->produced = false;
-    }
-
     public function transform(object $chunk): iterable
     {
         if ($chunk instanceof TextChunk) {
@@ -74,7 +67,7 @@ final class ReasoningFilteredAGUIAdapter extends AGUIAdapter
                 return [new ProtocolEvent(self::KEEP_ALIVE)];
             }
             $this->produced = true;
-            $chunk = new TextChunk($chunk->messageId, $visible);
+            $chunk = new TextChunk($chunk->messageId ?? '', $visible);
         } elseif ($chunk instanceof ToolCallChunk) {
             // MiniMax does not close <think> when its message ends in a tool call: the next message starts clean.
             $this->reasoning = new ReasoningFilter();

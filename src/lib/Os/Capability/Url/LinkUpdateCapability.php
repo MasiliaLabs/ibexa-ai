@@ -69,6 +69,6 @@ final class LinkUpdateCapability extends RepositoryCapability
         $struct->url = (string) $arguments['url'];
         $url = $service->updateUrl($service->loadById((int) $arguments['url_id']), $struct);
 
-        return CapabilityResult::ok(sprintf('The link is now "%s"', $url->url), ['url_id' => $url->id]);
+        return CapabilityResult::ok(sprintf('The link is now "%s"', $url->getUrl()), ['url_id' => $url->getId()]);
     }
 }

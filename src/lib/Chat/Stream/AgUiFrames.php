@@ -18,13 +18,19 @@ final class AgUiFrames
     public const KEEP_ALIVE_FRAME = ": keep-alive\n\n";
 
     /**
-     * @param Generator<int, ProtocolEvent, mixed, mixed> $events
+     * @param Generator<int, object, mixed, mixed> $events the events of the run: protocol events, as the adapter of the run makes them
      * @return Generator<int, string>
      */
     public static function encode(Generator $events): Generator
     {
         while ($events->valid()) {
             $event = $events->current();
+
+            if (!$event instanceof ProtocolEvent) {
+                // A native chunk that the adapter did not translate: nothing to put on the wire.
+                $events->next();
+                continue;
+            }
 
             if ($event->type === ReasoningFilteredAGUIAdapter::KEEP_ALIVE) {
                 yield self::KEEP_ALIVE_FRAME;

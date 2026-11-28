@@ -28,7 +28,7 @@ final class MapLocationStringifier implements FieldValueStringifier
             $value->address ?? null,
             ($value->latitude ?? null) !== null ? "lat:{$value->latitude}" : null,
             ($value->longitude ?? null) !== null ? "lon:{$value->longitude}" : null,
-        ]);
+        ], static fn (mixed $part): bool => $part !== null && $part !== '');
 
         return implode(', ', $parts);
     }

@@ -70,7 +70,7 @@ final class ProposeChangesTool extends Tool
     protected function approvalPolicy(): bool|string
     {
         [$steps, $error] = $this->prepare($this->getInputs());
-        if ($error !== null || !array_filter($steps, static fn (array $step): bool => $step['capability']->risk()->needsApproval())) {
+        if ($error !== null || array_filter($steps, static fn (array $step): bool => $step['capability']->risk()->needsApproval()) === []) {
             return false;
         }
 
@@ -150,7 +150,7 @@ final class ProposeChangesTool extends Tool
                 $answers[$step['id']] = $result->data;
             }
         } catch (Throwable $e) {
-            $failure ??= [$steps[count($done)] ?? $steps[0], $e->getMessage()];
+            $failure = [$steps[count($done)] ?? $steps[0], $e->getMessage()];
         }
 
         if ($failure !== null) {
@@ -271,7 +271,7 @@ final class ProposeChangesTool extends Tool
                 $rolledBack ? sprintf('Rolled back because step "%s" failed: %s', $failure[0]['id'], $failure[1]) : $row['result']->message,
             );
         }
-        if ($failure !== null && !array_filter($done, static fn (array $row): bool => !$row['result']->success)) {
+        if ($failure !== null && array_filter($done, static fn (array $row): bool => !$row['result']->success) === []) {
             // The failure came before the step ran (a reference or its arguments): it is recorded too.
             $this->runner->record($failure[0]['capability'], $failure[0]['args'], false, $failure[1]);
         }

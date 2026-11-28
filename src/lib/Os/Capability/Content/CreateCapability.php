@@ -103,13 +103,13 @@ final class CreateCapability extends AbstractCapability
     {
         $fields = array_keys((array) ($arguments['fields'] ?? []));
 
-        return new Preview('Create a content', array_filter([
+        return new Preview('Create a content', array_values(array_filter([
             ['Content type', (string) $arguments['content_type']],
             ['Parent location', (string) $arguments['parent_location_id']],
             isset($arguments['siteaccess']) ? ['Site', (string) $arguments['siteaccess']] : null,
             isset($arguments['language']) ? ['Language', (string) $arguments['language']] : null,
             ['Fields', implode(', ', array_slice(array_map('strval', $fields), 0, 14))],
-        ]), $this->publishes($arguments) ? [] : ['Saved as a draft: it is not shown until it is published.']);
+        ])), $this->publishes($arguments) ? [] : ['Saved as a draft: it is not shown until it is published.']);
     }
 
     public function execute(array $arguments): CapabilityResult

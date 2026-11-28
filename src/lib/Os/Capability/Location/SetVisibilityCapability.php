@@ -52,7 +52,7 @@ final class SetVisibilityCapability extends LocationCapability
 
     public function preview(array $arguments): Preview
     {
-        return new Preview(($arguments['visible'] ?? true) ? 'Show a location' : 'Hide a location', [['Location', $this->label((int) $arguments['location_id'])]], ($arguments['visible'] ?? true) ? [] : ['Visitors can no longer see it, nor what is under it.']);
+        return new Preview(self::flag($arguments, 'visible', true) ? 'Show a location' : 'Hide a location', [['Location', $this->label((int) $arguments['location_id'])]], self::flag($arguments, 'visible', true) ? [] : ['Visitors can no longer see it, nor what is under it.']);
     }
 
     public function execute(array $arguments): CapabilityResult

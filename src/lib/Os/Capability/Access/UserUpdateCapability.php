@@ -54,17 +54,17 @@ final class UserUpdateCapability extends AccessCapability
             return sprintf('"%s" is not an email address.', $arguments['email']);
         }
         try {
-            $user = $this->repository->getUserService()->loadUser((int) $arguments['user_id']);
+            $this->repository->getUserService()->loadUser((int) $arguments['user_id']);
         } catch (\Throwable) {
             return sprintf('There is no user %d.', (int) $arguments['user_id']);
         }
 
-        return ($arguments['enabled'] ?? true) === false && (int) $arguments['user_id'] === (int) $this->repository->getPermissionResolver()->getCurrentUserReference()->getUserId() ? 'You cannot disable your own account.' : null;
+        return ($arguments['enabled'] ?? true) === false && (int) $arguments['user_id'] === $this->repository->getPermissionResolver()->getCurrentUserReference()->getUserId() ? 'You cannot disable your own account.' : null;
     }
 
     public function preview(array $arguments): Preview
     {
-        return new Preview('Update a user', array_values(array_filter([['User', $this->userLabel((int) $arguments['user_id'])], isset($arguments['email']) ? ['Email', (string) $arguments['email']] : null, isset($arguments['first_name']) ? ['First name', (string) $arguments['first_name']] : null, isset($arguments['last_name']) ? ['Last name', (string) $arguments['last_name']] : null, isset($arguments['enabled']) ? ['Enabled', $arguments['enabled'] ? 'yes' : 'no'] : null])), [self::NOTE]);
+        return new Preview('Update a user', array_values(array_filter([['User', $this->userLabel((int) $arguments['user_id'])], isset($arguments['email']) ? ['Email', (string) $arguments['email']] : null, isset($arguments['first_name']) ? ['First name', (string) $arguments['first_name']] : null, isset($arguments['last_name']) ? ['Last name', (string) $arguments['last_name']] : null, isset($arguments['enabled']) ? ['Enabled', self::flag($arguments, 'enabled') ? 'yes' : 'no'] : null])), [self::NOTE]);
     }
 
     public function execute(array $arguments): CapabilityResult

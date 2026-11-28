@@ -25,7 +25,7 @@ final readonly class FieldSchemas
         $info = [
             'type' => $fieldDef->getFieldTypeIdentifier(),
             'required' => $this->isFieldRequired($fieldDef),
-            'translatable' => (bool) $fieldDef->isTranslatable(),
+            'translatable' => $fieldDef->isTranslatable(),
         ];
 
         $description = trim((string) $fieldDef->getDescription());
@@ -155,7 +155,7 @@ final readonly class FieldSchemas
             && (int) $v['FileSizeValidator']['maxFileSize'] > 0) {
             $info['maxFileSize'] = (int) $v['FileSizeValidator']['maxFileSize'];
         }
-        if (!empty($v['AlternativeTextValidator']['required'])) {
+        if (filter_var($v['AlternativeTextValidator']['required'] ?? false, FILTER_VALIDATE_BOOLEAN)) {
             $info['altTextRequired'] = true;
         }
     }

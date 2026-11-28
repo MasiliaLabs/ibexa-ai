@@ -33,7 +33,7 @@ final readonly class ProviderCatalog
     }
 
     /**
-     * @return array{providers: list<array<string, mixed>>, models: list<array<string, mixed>>}
+     * @return array{providers: list<array<string, mixed>>, models: list<array<string, mixed>>, providerTypes: list<array{value: string, label: string, requiresApiKey: bool, defaultApiUrl: ?string}>}
      */
     public function snapshot(): array
     {
@@ -125,7 +125,7 @@ final readonly class ProviderCatalog
      * Replaces all siteaccess assignments of a provider. A siteaccess is answered by one provider: the ones given here are taken
      * away from every other provider.
      *
-     * @param list<mixed> $siteaccesses
+     * @param array<mixed> $siteaccesses as the request gave them: each is checked
      */
     public function setSiteaccesses(int $providerId, array $siteaccesses): void
     {

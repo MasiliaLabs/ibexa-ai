@@ -62,7 +62,7 @@ final class LanguageUpdateCapability extends RepositoryCapability
 
     public function preview(array $arguments): Preview
     {
-        return new Preview('Update a language', array_values(array_filter([['Language', (string) $arguments['language_code']], isset($arguments['name']) ? ['Name', (string) $arguments['name']] : null, isset($arguments['enabled']) ? ['Enabled', $arguments['enabled'] ? 'yes' : 'no'] : null])));
+        return new Preview('Update a language', array_values(array_filter([['Language', (string) $arguments['language_code']], isset($arguments['name']) ? ['Name', (string) $arguments['name']] : null, isset($arguments['enabled']) ? ['Enabled', self::flag($arguments, 'enabled') ? 'yes' : 'no'] : null])));
     }
 
     public function execute(array $arguments): CapabilityResult
@@ -73,7 +73,7 @@ final class LanguageUpdateCapability extends RepositoryCapability
             $language = $service->updateLanguageName($language, (string) $arguments['name']);
         }
         if (isset($arguments['enabled']) && (bool) $arguments['enabled'] !== $language->isEnabled()) {
-            $language = $arguments['enabled'] ? $service->enableLanguage($language) : $service->disableLanguage($language);
+            $language = self::flag($arguments, 'enabled') ? $service->enableLanguage($language) : $service->disableLanguage($language);
         }
 
         return CapabilityResult::ok(sprintf('Language "%s" updated', $language->getName()), ['language_code' => $language->getLanguageCode()]);

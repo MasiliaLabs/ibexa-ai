@@ -68,7 +68,7 @@ final class AliasListCapability extends RepositoryCapability
 
         $urls = $this->urls->forLocation($location, isset($arguments['siteaccess']) ? (string) $arguments['siteaccess'] : null);
         $data = ['aliases' => $rows, 'urls' => $urls];
-        if (!empty($arguments['admin'])) {
+        if (self::flag($arguments, 'admin')) {
             $admins = [];
             foreach ($urls !== [] ? array_column($urls, 'siteaccess') : [null] as $front) {
                 $admin = $this->urls->adminUrl($location, $front);

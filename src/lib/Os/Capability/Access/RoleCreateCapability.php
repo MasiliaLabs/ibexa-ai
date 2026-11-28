@@ -61,7 +61,9 @@ final class RoleCreateCapability extends AccessCapability
 
     public function preview(array $arguments): Preview
     {
-        return new Preview('Create a role', [['Name', (string) $arguments['name']], ['Policies', implode('; ', array_map(static fn ($p): string => self::policyLabel((array) $p), (array) ($arguments['policies'] ?? []))) ?: 'none']], [self::NOTE]);
+        $policies = implode('; ', array_map(static fn ($p): string => self::policyLabel((array) $p), (array) ($arguments['policies'] ?? [])));
+
+        return new Preview('Create a role', [['Name', (string) $arguments['name']], ['Policies', $policies !== '' ? $policies : 'none']], [self::NOTE]);
     }
 
     public function execute(array $arguments): CapabilityResult

@@ -74,7 +74,8 @@ final class FieldReorderCapability extends TypeCapability
             foreach (array_merge($order, $rest) as $index => $identifier) {
                 $struct = $service->newFieldDefinitionUpdateStruct();
                 $struct->position = ($index + 1) * 10;
-                $service->updateFieldDefinition($draft, $draft->getFieldDefinition($identifier), $struct);
+                $field = $draft->getFieldDefinition((string) $identifier) ?? throw new \InvalidArgumentException(sprintf('The type has no field "%s".', (string) $identifier));
+                $service->updateFieldDefinition($draft, $field, $struct);
             }
         });
 

@@ -80,6 +80,7 @@ final readonly class CapabilityRunner
         return [$capability, $arguments, null];
     }
 
+    /** @param array<string, mixed> $arguments */
     private function problem(Capability $capability, array $arguments): ?string
     {
         try {
@@ -135,7 +136,7 @@ final readonly class CapabilityRunner
     public function record(Capability $capability, array $args, bool $success, string $message): void
     {
         try {
-            $this->audit->record((int) $this->permissions->getCurrentUserReference()->getUserId(), $this->context->threadId, $capability->name(), $capability->risk(), $args, $success, $message);
+            $this->audit->record($this->permissions->getCurrentUserReference()->getUserId(), $this->context->threadId, $capability->name(), $capability->risk(), $args, $success, $message);
         } catch (Throwable $e) {
             // The action is done: a failure of the log is reported, not thrown at the user.
             $this->aiLogger->error('[OS] The audit log could not be written: {message}', ['message' => $e->getMessage()]);

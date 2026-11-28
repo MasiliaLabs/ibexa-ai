@@ -12,9 +12,7 @@ use NeuronAI\Providers\Alibaba\DashScopeOpenAI;
  */
 final class CompatibleDashScope extends DashScopeOpenAI
 {
-    /**
-     * @param array<string, mixed> $message
-     */
+    /** @param array<mixed, mixed> $message */
     protected function createAssistantMessage(array $message): AssistantMessage
     {
         return new AssistantMessage($message['content'] ?? '');

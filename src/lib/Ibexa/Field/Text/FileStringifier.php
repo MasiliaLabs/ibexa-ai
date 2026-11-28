@@ -19,19 +19,16 @@ final class FileStringifier implements FieldValueStringifier
 
     public function toString(Field $field, FieldDefinition $fieldDefinition): string
     {
-        /** @var \Ibexa\Core\FieldType\Image\Value $value */
+        // The value of an image, of a file or of a media: the properties that they have in common are the ones that are read.
         $value = $field->getValue();
 
-        if ($value === null || !property_exists($value, 'fileName') || !$value->fileName) {
+        $fileName = property_exists($value, 'fileName') && is_string($value->fileName) ? $value->fileName : '';
+        if ($fileName === '') {
             return '';
         }
 
-        $fileName = (string) $value->fileName;
+        $alternativeText = property_exists($value, 'alternativeText') && is_string($value->alternativeText) ? $value->alternativeText : '';
 
-        if (property_exists($value, 'alternativeText') && !empty($value->alternativeText)) {
-            return $fileName . ' (alt: ' . $value->alternativeText . ')';
-        }
-
-        return $fileName;
+        return $alternativeText !== '' ? $fileName . ' (alt: ' . $alternativeText . ')' : $fileName;
     }
 }

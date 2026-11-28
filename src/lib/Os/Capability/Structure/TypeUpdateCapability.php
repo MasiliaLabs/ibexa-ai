@@ -56,7 +56,7 @@ final class TypeUpdateCapability extends TypeCapability
 
     public function preview(array $arguments): Preview
     {
-        return new Preview('Update a content type', array_values(array_filter([['Type', (string) $arguments['type']], isset($arguments['name']) ? ['Name', (string) $arguments['name']] : null, isset($arguments['name_schema']) ? ['Name schema', (string) $arguments['name_schema']] : null, isset($arguments['url_alias_schema']) ? ['URL alias schema', (string) $arguments['url_alias_schema']] : null, isset($arguments['container']) ? ['Container', $arguments['container'] ? 'yes' : 'no'] : null])), $this->usedNote((string) $arguments['type']));
+        return new Preview('Update a content type', array_values(array_filter([['Type', (string) $arguments['type']], isset($arguments['name']) ? ['Name', (string) $arguments['name']] : null, isset($arguments['name_schema']) ? ['Name schema', (string) $arguments['name_schema']] : null, isset($arguments['url_alias_schema']) ? ['URL alias schema', (string) $arguments['url_alias_schema']] : null, isset($arguments['container']) ? ['Container', self::flag($arguments, 'container') ? 'yes' : 'no'] : null])), $this->usedNote((string) $arguments['type']));
     }
 
     public function execute(array $arguments): CapabilityResult

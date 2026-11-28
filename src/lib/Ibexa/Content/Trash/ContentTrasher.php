@@ -31,7 +31,7 @@ readonly class ContentTrasher
         $content = $this->repository->getContentService()->loadContent($contentId);
         // What the admin offers on its trash form: the image assets only this content uses go with it. Read before it is trashed.
         $assets = $withAssets ? $this->uniqueAssets($contentId) : [];
-        $locationId = $content->getContentInfo()->getMainLocationId();
+        $locationId = $content->getContentInfo()->getMainLocationId() ?? throw new \RuntimeException(sprintf('The content %d has no location: nothing to trash.', $contentId));
         $location = $this->repository->getLocationService()->loadLocation($locationId);
 
         $this->repository->getTrashService()->trash($location);

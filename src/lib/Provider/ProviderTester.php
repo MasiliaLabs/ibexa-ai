@@ -33,11 +33,9 @@ final readonly class ProviderTester
     public function test(int $providerId, bool $withStream = false): array
     {
         $provider = $this->providers->find($providerId) ?? throw new \InvalidArgumentException('Provider not found.');
-        $model = $provider->getActiveChatModel()
-            ?? $provider->getModels()->first()
-            ?: null;
+        $model = $provider->getActiveChatModel() ?? $provider->getModels()->first();
 
-        if ($model === false || $model === null) {
+        if ($model === false) {
             return $this->result(false, 'Select a chat model for this provider first.');
         }
 

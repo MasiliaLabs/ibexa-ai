@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Access;
 
+use Ibexa\Contracts\Core\Repository\Values\User\UserGroupRoleAssignment;
+use Ibexa\Contracts\Core\Repository\Values\User\UserRoleAssignment;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 
@@ -56,7 +58,11 @@ final class RoleDescribeCapability extends AccessCapability
         $assignments = [];
         foreach ($roles->getRoleAssignments($role) as $assignment) {
             $limitation = $assignment->getRoleLimitation();
-            $who = $assignment instanceof \Ibexa\Contracts\Core\Repository\Values\User\UserGroupRoleAssignment ? ['user_group' => $assignment->getUserGroup()->getName(), 'user_group_id' => $assignment->getUserGroup()->id] : ['user' => $assignment->getUser()->login, 'user_id' => $assignment->getUser()->getUserId()];
+            $who = match (true) {
+                $assignment instanceof UserGroupRoleAssignment => ['user_group' => $assignment->getUserGroup()->getName(), 'user_group_id' => $assignment->getUserGroup()->id],
+                $assignment instanceof UserRoleAssignment => ['user' => $assignment->getUser()->login, 'user_id' => $assignment->getUser()->getUserId()],
+                default => [],
+            };
             $assignments[] = ['assignment_id' => $assignment->getId()] + $who + ['limitation' => $limitation === null ? null : [$limitation->getIdentifier() => array_values($limitation->limitationValues)]];
         }
 

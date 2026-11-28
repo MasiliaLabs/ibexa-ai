@@ -12,6 +12,7 @@ use Ibexa\Bundle\Core\DependencyInjection\Security\PolicyProvider\YamlPolicyProv
  */
 final class OsPolicyProvider extends YamlPolicyProvider
 {
+    /** @return list<string> */
     protected function getFiles(): array
     {
         return [__DIR__ . '/../Resources/config/policies.yaml'];
