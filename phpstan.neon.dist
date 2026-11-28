@@ -15,21 +15,30 @@ parameters:
             identifier: method.internalClass
             path: src/lib/Ibexa/Rules/LocationRules.php
         -
-            identifiers:
-                - new.internalClass
-                - parameter.internalClass
-                - property.internalClass
-                - method.internalClass
+            identifier: new.internalClass
             path: src/lib/Ibexa/Field/Text/RichTextStringifier.php
         -
-            identifiers:
-                - parameter.internalInterface
-                - property.internalInterface
-                - method.internalInterface
+            identifier: parameter.internalClass
+            path: src/lib/Ibexa/Field/Text/RichTextStringifier.php
+        -
+            identifier: property.internalClass
+            path: src/lib/Ibexa/Field/Text/RichTextStringifier.php
+        -
+            identifier: method.internalClass
+            path: src/lib/Ibexa/Field/Text/RichTextStringifier.php
+        -
+            identifier: parameter.internalInterface
+            path: src/lib/Os/Capability/Structure/TypeCreateCapability.php
+        -
+            identifier: property.internalInterface
+            path: src/lib/Os/Capability/Structure/TypeCreateCapability.php
+        -
+            identifier: method.internalInterface
             path: src/lib/Os/Capability/Structure/TypeCreateCapability.php
         # Doctrine gives the identifier of an entity and reads the columns that nothing in PHP reads: it does it by reflection.
         -
-            identifiers:
-                - property.unusedType
-                - property.onlyWritten
+            identifier: property.unusedType
+            path: src/lib/Persistence/Entity/*
+        -
+            identifier: property.onlyWritten
             path: src/lib/Persistence/Entity/*
