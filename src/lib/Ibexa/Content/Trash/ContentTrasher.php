@@ -62,7 +62,7 @@ readonly class ContentTrasher
         return [
             'children' => $mainLocationId !== null ? $this->repository->getLocationService()->getLocationChildCount($this->repository->getLocationService()->loadLocation($mainLocationId)) : 0,
             'reverse_relations' => $contents->countReverseRelations($info),
-            'drafts' => count($contents->loadVersions($info, VersionInfo::STATUS_DRAFT)),
+            'drafts' => count(iterator_to_array($contents->loadVersions($info, VersionInfo::STATUS_DRAFT), false)),
         ];
     }
 
