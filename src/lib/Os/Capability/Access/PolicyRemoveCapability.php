@@ -8,6 +8,7 @@ use Ibexa\Contracts\Core\Repository\Values\User\PolicyDraft;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use RuntimeException;
 
 final class PolicyRemoveCapability extends AccessCapability
 {
@@ -71,7 +72,7 @@ final class PolicyRemoveCapability extends AccessCapability
                     return;
                 }
             }
-            throw new \RuntimeException('The policy was not found in the draft of the role.');
+            throw new RuntimeException('The policy was not found in the draft of the role.');
         });
 
         return CapabilityResult::ok(sprintf('Policy %d removed from "%s"', (int) $arguments['policy_id'], $arguments['role']), ['role' => $arguments['role']]);

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Structure;
 
+use InvalidArgumentException;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
@@ -64,7 +65,7 @@ final class FieldRemoveCapability extends TypeCapability
     {
         $service = $this->types();
         $this->edit((string) $arguments['type'], static function ($draft) use ($service, $arguments): void {
-            $field = $draft->getFieldDefinition((string) $arguments['field']) ?? throw new \InvalidArgumentException(sprintf('The type has no field "%s".', (string) $arguments['field']));
+            $field = $draft->getFieldDefinition((string) $arguments['field']) ?? throw new InvalidArgumentException(sprintf('The type has no field "%s".', (string) $arguments['field']));
             $service->removeFieldDefinition($draft, $field);
         });
 

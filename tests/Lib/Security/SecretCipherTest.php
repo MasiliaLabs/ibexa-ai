@@ -59,7 +59,7 @@ final class SecretCipherTest extends TestCase
         $raw[strlen($raw) - 1] = $raw[strlen($raw) - 1] ^ "\x01";
 
         $this->expectException(SecretDecryptionException::class);
-        $cipher->decrypt(SecretCipher::PREFIX . base64_encode($raw));
+        $cipher->decrypt(SecretCipher::PREFIX.base64_encode($raw));
     }
 
     #[DataProvider('damagedValues')]
@@ -77,7 +77,7 @@ final class SecretCipherTest extends TestCase
         yield 'plain text' => ['sk-plain'];
         yield 'prefix only' => ['enc:v1:'];
         yield 'not base64' => ['enc:v1:!!!'];
-        yield 'too short' => ['enc:v1:' . base64_encode('short')];
+        yield 'too short' => ['enc:v1:'.base64_encode('short')];
     }
 
     public function testTheKeyDerivedFromTheSecretIsStable(): void

@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace Masilia\IbexaAi\Image;
 
 use Ibexa\Core\MVC\Symfony\SiteAccess\SiteAccessServiceInterface;
-use Masilia\IbexaAi\Persistence\Repository\AiProviderRepository;
 use Masilia\Contracts\IbexaAi\Image\ImageGenerationResult;
 use Masilia\Contracts\IbexaAi\Image\ImageGenerator;
+use Masilia\IbexaAi\Persistence\Repository\AiProviderRepository;
+use Masilia\IbexaAi\Security\ProviderKeys;
 use RuntimeException;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
-use Masilia\IbexaAi\Security\ProviderKeys;
 
 /**
  * Image generation for the current siteaccess, using the active image model of the admin.
@@ -21,9 +21,9 @@ use Masilia\IbexaAi\Security\ProviderKeys;
  */
 final readonly class ProviderImageGenerator implements ImageGenerator
 {
-    private const OPENAI_BASE = 'https://api.openai.com/v1';
-    private const MINIMAX_HOST = 'https://api.minimax.io';
-    private const MINIMAX_RATIOS = ['1:1', '16:9', '4:3', '3:2', '2:3', '3:4', '9:16', '21:9'];
+    private const string OPENAI_BASE = 'https://api.openai.com/v1';
+    private const string MINIMAX_HOST = 'https://api.minimax.io';
+    private const array MINIMAX_RATIOS = ['1:1', '16:9', '4:3', '3:2', '2:3', '3:4', '9:16', '21:9'];
 
     public function __construct(
         private AiProviderRepository $providers,
@@ -70,7 +70,7 @@ final readonly class ProviderImageGenerator implements ImageGenerator
             $body['quality'] = $quality;
         }
 
-        $data = $this->post(rtrim($apiUrl !== null && $apiUrl !== '' ? $apiUrl : self::OPENAI_BASE, '/') . '/images/generations', $key, $body);
+        $data = $this->post(rtrim($apiUrl !== null && $apiUrl !== '' ? $apiUrl : self::OPENAI_BASE, '/').'/images/generations', $key, $body);
         $item = $data['data'][0] ?? [];
 
         if (isset($item['b64_json'])) {
@@ -89,7 +89,7 @@ final readonly class ProviderImageGenerator implements ImageGenerator
         // The stored URL may be the host ("https://api.minimax.io") or the "/v1" base: the image path is "/v1/image_generation".
         $host = preg_replace('#/v1/?$#', '', rtrim($apiUrl !== null && $apiUrl !== '' ? $apiUrl : self::MINIMAX_HOST, '/')) ?? self::MINIMAX_HOST;
 
-        $data = $this->post($host . '/v1/image_generation', $key, [
+        $data = $this->post($host.'/v1/image_generation', $key, [
             'model' => $model,
             'prompt' => $prompt,
             'n' => 1,
@@ -117,12 +117,13 @@ final readonly class ProviderImageGenerator implements ImageGenerator
 
     /**
      * @param array<string, mixed> $body
+     *
      * @return array<string, mixed>
      */
     private function post(string $url, string $key, array $body): array
     {
         $response = $this->http->request('POST', $url, [
-            'headers' => ['Authorization' => 'Bearer ' . $key],
+            'headers' => ['Authorization' => 'Bearer '.$key],
             'json' => $body,
             'timeout' => 120,
         ]);
@@ -174,7 +175,7 @@ final readonly class ProviderImageGenerator implements ImageGenerator
             $closest = '1:1';
             $best = PHP_FLOAT_MAX;
             foreach (self::MINIMAX_RATIOS as $candidate) {
-                [$w, $h] = array_map('intval', explode(':', $candidate));
+                [$w, $h] = array_map(intval(...), explode(':', $candidate));
                 $distance = abs($ratio - $w / $h);
                 if ($distance < $best) {
                     $best = $distance;

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Content;
 
-use Masilia\IbexaAi\Ibexa\Content\Read\ContentSearch;
 use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Ibexa\Content\Read\ContentSearch;
 
 final class SearchCapability extends AbstractCapability
 {
@@ -28,8 +28,8 @@ final class SearchCapability extends AbstractCapability
     public function description(): string
     {
         return 'Searches the contents the current user can read. Filters combine: a content type, a name (with * as a wildcard), '
-            . 'a full-text query, and a subtree (a location and everything under it). Each result has content_id, content_type, name, '
-            . 'languages and whether it is visible to visitors. Page through long results with offset: total is the exact count.';
+            .'a full-text query, and a subtree (a location and everything under it). Each result has content_id, content_type, name, '
+            .'languages and whether it is visible to visitors. Page through long results with offset: total is the exact count.';
     }
 
     public function inputSchema(): array

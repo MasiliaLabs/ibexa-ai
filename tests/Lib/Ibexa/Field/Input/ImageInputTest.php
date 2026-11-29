@@ -6,17 +6,18 @@ namespace Masilia\IbexaAi\Tests\Lib\Ibexa\Field\Input;
 
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use Ibexa\Core\FieldType\Image\Value as ImageValue;
-use Masilia\IbexaAi\Ibexa\Field\Input\ImageInput;
-use Masilia\IbexaAi\Ibexa\Media\TempFileRegistry;
 use Masilia\Contracts\IbexaAi\Image\ImageGenerationResult;
 use Masilia\Contracts\IbexaAi\Image\ImageGenerator;
+use Masilia\IbexaAi\Ibexa\Field\Input\ImageInput;
+use Masilia\IbexaAi\Ibexa\Media\TempFileRegistry;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 use RuntimeException;
+use Throwable;
 
 final class ImageInputTest extends TestCase
 {
-    private const TINY_PNG_BASE64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+    private const string TINY_PNG_BASE64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
 
     private static bool $imageAutoloaderRegistered = false;
 
@@ -48,8 +49,8 @@ final class ImageInputTest extends TestCase
         self::$imageAutoloaderRegistered = true;
 
         $candidates = [
-            __DIR__ . '/../../../../../../../ibexa/vendor/ibexa/core/src/lib',
-            __DIR__ . '/../../../../../../../../ibexa/vendor/ibexa/core/src/lib',
+            __DIR__.'/../../../../../../../ibexa/vendor/ibexa/core/src/lib',
+            __DIR__.'/../../../../../../../../ibexa/vendor/ibexa/core/src/lib',
         ];
 
         $corePath = null;
@@ -70,7 +71,7 @@ final class ImageInputTest extends TestCase
                 return;
             }
             $relative = substr($class, strlen($prefix));
-            $path = $corePath . '/FieldType/Image/' . str_replace('\\', '/', $relative) . '.php';
+            $path = $corePath.'/FieldType/Image/'.str_replace('\\', '/', $relative).'.php';
             if (is_file($path)) {
                 require $path;
             }
@@ -89,7 +90,7 @@ final class ImageInputTest extends TestCase
     private function makeImageClient(
         bool $configured,
         ?ImageGenerationResult $result = null,
-        ?\Throwable $throw = null,
+        ?Throwable $throw = null,
     ): ImageGenerator {
         $client = $this->createMock(ImageGenerator::class);
         $client->method('isConfigured')->willReturn($configured);
@@ -173,7 +174,7 @@ final class ImageInputTest extends TestCase
         $result = $sut->transform($this->makeFieldDef(), 'A photo of a acme shop');
 
         self::assertInstanceOf(ImageValue::class, $result);
-        self::assertSame('png', pathinfo((string)$result->inputUri, PATHINFO_EXTENSION));
+        self::assertSame('png', pathinfo((string) $result->inputUri, PATHINFO_EXTENSION));
         self::assertCount(1, TempFileRegistry::tracked());
     }
 
@@ -190,8 +191,8 @@ final class ImageInputTest extends TestCase
 
         $result = $sut->transform($this->makeFieldDef(), [
             'description' => 'A photo of a acme shop',
-            'size'        => '1024x1024',
-            'quality'     => 'hd',
+            'size' => '1024x1024',
+            'quality' => 'hd',
         ]);
 
         self::assertInstanceOf(ImageValue::class, $result);
@@ -251,8 +252,8 @@ final class ImageInputTest extends TestCase
 
         $sut->transform($this->makeFieldDef(), [
             'description' => 'A photo of a acme shop',
-            'size'        => 123,
-            'quality'     => ['hd'],
+            'size' => 123,
+            'quality' => ['hd'],
         ]);
     }
 
@@ -269,8 +270,8 @@ final class ImageInputTest extends TestCase
 
         $sut->transform($this->makeFieldDef(), [
             'description' => 'A photo of a acme shop',
-            'size'        => '',
-            'quality'     => '',
+            'size' => '',
+            'quality' => '',
         ]);
     }
 
@@ -283,7 +284,7 @@ final class ImageInputTest extends TestCase
 
         $result = $sut->transform($this->makeFieldDef(), [
             'description' => '',
-            'size'        => '1024x1024',
+            'size' => '1024x1024',
         ]);
 
         self::assertSame(['description' => '', 'size' => '1024x1024'], $result);

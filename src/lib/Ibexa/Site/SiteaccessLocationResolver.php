@@ -6,6 +6,7 @@ namespace Masilia\IbexaAi\Ibexa\Site;
 
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Masilia\Contracts\IbexaAi\Site\SiteLocations;
+use Throwable;
 
 /**
  * Resolves parent location ID from a siteaccess name.
@@ -24,7 +25,7 @@ readonly class SiteaccessLocationResolver implements SiteLocations
 
     /**
      * @param string   $siteaccess         Siteaccess name (empty = use current)
-     * @param int|null $explicitLocationId  Explicit location ID override
+     * @param int|null $explicitLocationId Explicit location ID override
      */
     public function resolve(string $siteaccess = '', ?int $explicitLocationId = null): ?int
     {
@@ -41,7 +42,7 @@ readonly class SiteaccessLocationResolver implements SiteLocations
                     null,
                     $siteaccess,
                 );
-            } catch (\Throwable) {
+            } catch (Throwable) {
                 return null;
             }
         }
@@ -49,7 +50,7 @@ readonly class SiteaccessLocationResolver implements SiteLocations
         // 3. Current request siteaccess
         try {
             return (int) $this->configResolver->getParameter('content.tree_root.location_id');
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return null;
         }
     }

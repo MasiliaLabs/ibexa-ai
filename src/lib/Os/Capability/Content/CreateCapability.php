@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Content;
 
-use Masilia\IbexaAi\Ibexa\Content\Write\WriteChecks;
 use Masilia\Contracts\IbexaAi\Content\ContentWriter;
 use Masilia\Contracts\IbexaAi\Content\Languages;
 use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Ibexa\Content\Write\WriteChecks;
 use Throwable;
 
 final class CreateCapability extends AbstractCapability
@@ -35,8 +35,8 @@ final class CreateCapability extends AbstractCapability
     public function description(): string
     {
         return 'Creates and publishes one content. The content type must exist and the parent location must exist. Field values follow the formats of the '
-            . 'content type. With a siteaccess the content is written in a language of that site (the siteaccess\'s own unless you give another one of the site). '
-            . 'The answer has content_id and location_id, which later steps of propose_changes can use.';
+            .'content type. With a siteaccess the content is written in a language of that site (the siteaccess\'s own unless you give another one of the site). '
+            .'The answer has content_id and location_id, which later steps of propose_changes can use.';
     }
 
     public function inputSchema(): array
@@ -108,7 +108,7 @@ final class CreateCapability extends AbstractCapability
             ['Parent location', (string) $arguments['parent_location_id']],
             isset($arguments['siteaccess']) ? ['Site', (string) $arguments['siteaccess']] : null,
             isset($arguments['language']) ? ['Language', (string) $arguments['language']] : null,
-            ['Fields', implode(', ', array_slice(array_map('strval', $fields), 0, 14))],
+            ['Fields', implode(', ', array_slice(array_map(strval(...), $fields), 0, 14))],
         ])), $this->publishes($arguments) ? [] : ['Saved as a draft: it is not shown until it is published.']);
     }
 
@@ -124,7 +124,7 @@ final class CreateCapability extends AbstractCapability
         $draft = !$this->publishes($arguments);
 
         return CapabilityResult::ok(
-            sprintf('%s %s (ID: %d)', $draft ? 'Saved a draft of' : 'Created', $arguments['content_type'], $published->content->getId()) . ($draft ? ': publish it with content.publish' : ''),
+            sprintf('%s %s (ID: %d)', $draft ? 'Saved a draft of' : 'Created', $arguments['content_type'], $published->content->getId()).($draft ? ': publish it with content.publish' : ''),
             ['content_id' => $published->content->getId(), 'location_id' => $published->location?->getId()] + ($draft ? ['version_no' => $published->content->getVersionInfo()->getVersionNo()] : []),
         );
     }

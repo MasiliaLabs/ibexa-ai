@@ -13,10 +13,10 @@ namespace Masilia\IbexaAi\Chat\Attachment;
  */
 final class ImageTags
 {
-    public const PATTERN = '/<attachment-image name="([^"]*)" id="([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})" width="\d+" height="\d+" bytes="\d+"\/>/';
+    public const string PATTERN = '/<attachment-image name="([^"]*)" id="([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})" width="\d+" height="\d+" bytes="\d+"\/>/';
 
     /** Most images that go to the model with one message. */
-    public const MAX = 3;
+    public const int MAX = 3;
 
     /**
      * @return list<string> The ids, in order, without repeats

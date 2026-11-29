@@ -18,6 +18,8 @@ use NeuronAI\Providers\OpenAILike;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use ReflectionMethod;
+use ReflectionProperty;
 
 #[CoversClass(ProviderFactory::class)]
 final class ProviderFactoryTest extends TestCase
@@ -126,7 +128,7 @@ final class ProviderFactoryTest extends TestCase
 
     private function readProperty(object $object, string $property): mixed
     {
-        $reflection = new \ReflectionProperty($object, $property);
+        $reflection = new ReflectionProperty($object, $property);
 
         return $reflection->getValue($object);
     }
@@ -182,7 +184,7 @@ final class ProviderFactoryTest extends TestCase
             apiKey: 'test-key',
         ));
 
-        $method = new \ReflectionMethod($provider, 'createAssistantMessage');
+        $method = new ReflectionMethod($provider, 'createAssistantMessage');
         $message = $method->invoke($provider, ['role' => 'assistant', 'tool_calls' => []]);
 
         self::assertInstanceOf(\NeuronAI\Chat\Messages\AssistantMessage::class, $message);

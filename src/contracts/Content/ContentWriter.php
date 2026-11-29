@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Masilia\Contracts\IbexaAi\Content;
 
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
+use InvalidArgumentException;
+use RuntimeException;
 
 /**
  * Writes contents from field values given the way the assistant gives them: text for a text line, HTML for rich text, a
@@ -23,8 +25,8 @@ interface ContentWriter
      * @param bool                 $publish           False to keep it as a draft ("Save draft" of the editing form): it has no location yet
      *                                                and is published later (see Masilia\Contracts\IbexaAi\Content\PublishedContent)
      *
-     * @throws \InvalidArgumentException For a content type that does not exist
-     * @throws \RuntimeException         When Ibexa refuses the content (a field value it does not accept, no right to create it…)
+     * @throws InvalidArgumentException For a content type that does not exist
+     * @throws RuntimeException         When Ibexa refuses the content (a field value it does not accept, no right to create it…)
      */
     public function create(string $contentType, array $parentLocationIds, array $fields, string $language, bool $publish = true): PublishedContent;
 

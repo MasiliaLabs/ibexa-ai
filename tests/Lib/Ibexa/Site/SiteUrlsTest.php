@@ -12,6 +12,7 @@ use Ibexa\Core\MVC\Symfony\SiteAccess;
 use Ibexa\Core\MVC\Symfony\SiteAccess\SiteAccessServiceInterface;
 use Masilia\IbexaAi\Ibexa\Site\SiteUrls;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Routing\RouterInterface;
 
@@ -21,7 +22,7 @@ use Symfony\Component\Routing\RouterInterface;
  */
 final class SiteUrlsTest extends TestCase
 {
-    private const COOKIES = [
+    private const array COOKIES = [
         'default' => '.main.test',
         'shop' => '.shop.test', 'shop_fr' => '.shop.test', 'admin_shop' => '.shop.test',
         'blog' => '.main.test', 'admin' => '.main.test',
@@ -56,7 +57,7 @@ final class SiteUrlsTest extends TestCase
     private function router(): RouterInterface
     {
         $router = $this->createMock(RouterInterface::class);
-        $router->method('generate')->willReturnCallback(static fn (string $route, array $parameters, int $type): string => 'https://' . $parameters['siteaccess'] . '.example.org/' . $route);
+        $router->method('generate')->willReturnCallback(static fn (string $route, array $parameters, int $type): string => 'https://'.$parameters['siteaccess'].'.example.org/'.$route);
 
         return $router;
     }
@@ -91,7 +92,7 @@ final class SiteUrlsTest extends TestCase
     public function testASiteaccessThatCannotLinkIsLeftOut(): void
     {
         $router = $this->createMock(RouterInterface::class);
-        $router->method('generate')->willThrowException(new \RuntimeException('no route'));
+        $router->method('generate')->willThrowException(new RuntimeException('no route'));
 
         self::assertSame([], $this->urls(['shop'], 'admin', $router)->forLocation($this->location()));
     }

@@ -27,7 +27,7 @@ final class AgentThreadsTest extends TestCase
 
     private function at(string $time): DateTimeImmutable
     {
-        return new DateTimeImmutable($time . ' UTC');
+        return new DateTimeImmutable($time.' UTC');
     }
 
     public function testTheFirstMessageCreatesTheConversationAndNamesIt(): void

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Tests\Lib\Security;
 
+use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
 use Masilia\IbexaAi\Persistence\Entity\AiProvider;
 use Masilia\IbexaAi\Security\ProviderKeys;
-use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
 use Masilia\IbexaAi\Security\SecretCipher;
 use PHPUnit\Framework\TestCase;
 

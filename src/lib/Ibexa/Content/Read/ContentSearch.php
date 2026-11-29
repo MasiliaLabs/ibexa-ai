@@ -7,11 +7,13 @@ namespace Masilia\IbexaAi\Ibexa\Content\Read;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
 use Ibexa\Contracts\Core\Repository\Repository;
+use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion\LogicalAnd;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\SortClause;
-use Ibexa\Contracts\Core\Repository\Values\Content\Content;
+use RuntimeException;
+use Throwable;
 
 /**
  * Finds contents by type, name, full text and subtree, in every language of the repository, for the search capability and
@@ -28,7 +30,7 @@ readonly class ContentSearch
      *
      * @return array{count: int, results: list<array<string, mixed>>}
      *
-     * @throws \RuntimeException When the subtree does not exist or is not readable
+     * @throws RuntimeException When the subtree does not exist or is not readable
      */
     public function search(array $params): array
     {
@@ -93,9 +95,9 @@ readonly class ContentSearch
         try {
             return $this->repository->getLocationService()->loadLocation($locationId)->getPathString();
         } catch (NotFoundException) {
-            throw new \RuntimeException(sprintf('Location %d not found', $locationId));
+            throw new RuntimeException(sprintf('Location %d not found', $locationId));
         } catch (UnauthorizedException) {
-            throw new \RuntimeException(sprintf('Access denied to location %d', $locationId));
+            throw new RuntimeException(sprintf('Access denied to location %d', $locationId));
         }
     }
 
@@ -116,7 +118,7 @@ readonly class ContentSearch
 
         try {
             $location = $this->repository->getLocationService()->loadLocation($mainLocationId);
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return null;
         }
 

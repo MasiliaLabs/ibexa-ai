@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Persistence\Repository;
 
+use DateTimeImmutable;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Masilia\IbexaAi\Persistence\Entity\AiRequestLog;
@@ -23,7 +24,7 @@ class AiRequestLogRepository extends ServiceEntityRepository
      *
      * @return array{totals: array<string, int|float>, perProvider: list<array<string, int|float|string>>}
      */
-    public function aggregateSince(\DateTimeImmutable $since): array
+    public function aggregateSince(DateTimeImmutable $since): array
     {
         $rows = $this->createQueryBuilder('l')
             ->select('l.providerIdentifier AS providerIdentifier')

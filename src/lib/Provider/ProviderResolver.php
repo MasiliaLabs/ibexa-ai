@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Provider;
 
+use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
 use Masilia\IbexaAi\Persistence\Repository\AiProviderRepository;
 use Masilia\IbexaAi\Security\ProviderKeys;
-use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
-use Masilia\IbexaAi\Provider\ProviderConnection;
-use Masilia\IbexaAi\Provider\ProviderId;
 
 /**
  * Chooses the chat connection for a siteaccess, in the same order as the previous package:

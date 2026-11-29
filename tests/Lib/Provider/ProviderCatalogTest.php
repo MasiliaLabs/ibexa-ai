@@ -58,7 +58,7 @@ final class ProviderCatalogTest extends TestCase
             $persisted[] = $entity instanceof AiProviderSiteaccess ? $entity->getSiteaccess() : '';
         });
 
-        $catalog = new ProviderCatalog($entities, $providers, $this->createMock(AiModelRepository::class), new ProviderKeys(SecretCipher::fromConfiguration(null, 'secret')));
+        $catalog = new ProviderCatalog($entities, $providers, $this->createStub(AiModelRepository::class), new ProviderKeys(SecretCipher::fromConfiguration(null, 'secret')));
         $catalog->setSiteaccesses(4, [' admin_acme ', 'admin', 'admin', '', 7]);
 
         self::assertSame(['admin_acme', 'admin'], $persisted);
@@ -71,6 +71,6 @@ final class ProviderCatalogTest extends TestCase
         $entities = $this->createMock(EntityManagerInterface::class);
         $entities->expects(self::never())->method('createQuery');
 
-        (new ProviderCatalog($entities, $providers, $this->createMock(AiModelRepository::class), new ProviderKeys(SecretCipher::fromConfiguration(null, 'secret'))))->setSiteaccesses(4, []);
+        (new ProviderCatalog($entities, $providers, $this->createStub(AiModelRepository::class), new ProviderKeys(SecretCipher::fromConfiguration(null, 'secret'))))->setSiteaccesses(4, []);
     }
 }

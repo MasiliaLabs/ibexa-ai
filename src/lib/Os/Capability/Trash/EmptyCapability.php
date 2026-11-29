@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Trash;
 
-use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query;
+use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use stdClass;
 
 final class EmptyCapability extends AbstractCapability
 {
@@ -30,12 +31,12 @@ final class EmptyCapability extends AbstractCapability
     public function description(): string
     {
         return 'Permanently deletes every content in the trash. It cannot be undone: restore first what must be kept. '
-            . 'Use it only when the user asks for the trash to be emptied.';
+            .'Use it only when the user asks for the trash to be emptied.';
     }
 
     public function inputSchema(): array
     {
-        return ['type' => 'object', 'properties' => new \stdClass()];
+        return ['type' => 'object', 'properties' => new stdClass()];
     }
 
     public function risk(): Risk

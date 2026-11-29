@@ -62,7 +62,7 @@ readonly class SiteLanguages
             return [];
         }
 
-        return is_array($languages) ? array_values(array_filter($languages, 'is_string')) : [];
+        return is_array($languages) ? array_values(array_filter($languages, is_string(...))) : [];
     }
 
     private function rootOf(string $siteaccess): ?int

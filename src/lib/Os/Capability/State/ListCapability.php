@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\State;
 
-use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
+use stdClass;
 
 final class ListCapability extends RepositoryCapability
 {
@@ -27,7 +28,7 @@ final class ListCapability extends RepositoryCapability
 
     public function inputSchema(): array
     {
-        return ['type' => 'object', 'properties' => new \stdClass()];
+        return ['type' => 'object', 'properties' => new stdClass()];
     }
 
     public function risk(): Risk

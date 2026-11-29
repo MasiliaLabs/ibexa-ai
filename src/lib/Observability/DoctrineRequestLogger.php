@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Observability;
 
-use Masilia\IbexaAi\Persistence\Entity\AiRequestLog;
+use Doctrine\Persistence\ManagerRegistry;
 use Masilia\Contracts\IbexaAi\Observability\RequestLog;
 use Masilia\Contracts\IbexaAi\Observability\RequestLogger;
-use Doctrine\Persistence\ManagerRegistry;
+use Masilia\IbexaAi\Persistence\Entity\AiRequestLog;
 use Throwable;
 
 /**

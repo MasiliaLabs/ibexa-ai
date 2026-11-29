@@ -13,7 +13,7 @@ final class NovaSeoMetasInputTest extends TestCase
 {
     public function testEachKeyBecomesAMetaWithItsContentAsGiven(): void
     {
-        $value = (new NovaSeoMetasInput())->transform($this->createMock(FieldDefinition::class), [
+        $value = (new NovaSeoMetasInput())->transform($this->createStub(FieldDefinition::class), [
             'title' => 'A page',
             'og:image' => '/var/site/storage/images/logo.jpg',
             'description' => 'About it',
@@ -29,6 +29,6 @@ final class NovaSeoMetasInputTest extends TestCase
 
     public function testAValueThatIsNotAnObjectIsLeftToIbexaToRefuse(): void
     {
-        self::assertSame('plain', (new NovaSeoMetasInput())->transform($this->createMock(FieldDefinition::class), 'plain'));
+        self::assertSame('plain', (new NovaSeoMetasInput())->transform($this->createStub(FieldDefinition::class), 'plain'));
     }
 }

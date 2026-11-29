@@ -76,7 +76,7 @@ final class SchemaCoercer
             return array_is_list($value['item']) ? $value['item'] : [$value['item']];
         }
         $keys = array_keys($value);
-        if ($keys === array_map('strval', range(0, count($value) - 1))) {
+        if ($keys === array_map(strval(...), range(0, count($value) - 1))) {
             return array_values($value);
         }
 

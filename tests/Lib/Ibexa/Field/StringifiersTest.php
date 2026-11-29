@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Tests\Lib\Ibexa\Field;
 
-use Masilia\IbexaAi\Ibexa\Field\Text\FieldValueStringifier;
 use Masilia\IbexaAi\Ibexa\Field\Text\FieldTexts;
+use Masilia\IbexaAi\Ibexa\Field\Text\FieldValueStringifier;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -15,20 +15,20 @@ use PHPUnit\Framework\TestCase;
  */
 final class StringifiersTest extends TestCase
 {
-    private const DIRECTORY = __DIR__ . '/../../../../src/lib/Ibexa/Field/Text';
+    private const string DIRECTORY = __DIR__.'/../../../../src/lib/Ibexa/Field/Text';
 
     /**
      * @return iterable<string, array{string}>
      */
     public static function stringifierClasses(): iterable
     {
-        foreach (glob(self::DIRECTORY . '/*Stringifier.php') ?: [] as $file) {
+        foreach (glob(self::DIRECTORY.'/*Stringifier.php') ?: [] as $file) {
             $name = basename($file, '.php');
             if ($name === 'FieldValueStringifier') {
                 continue; // the interface
             }
 
-            yield $name => ['Masilia\\IbexaAi\\Ibexa\\Field\\Text\\' . $name];
+            yield $name => ['Masilia\\IbexaAi\\Ibexa\\Field\\Text\\'.$name];
         }
     }
 

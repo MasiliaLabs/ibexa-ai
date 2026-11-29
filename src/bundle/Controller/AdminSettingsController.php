@@ -4,15 +4,17 @@ declare(strict_types=1);
 
 namespace Masilia\Bundle\IbexaAi\Controller;
 
-use Ibexa\Core\MVC\Symfony\SiteAccess\SiteAccessServiceInterface;
 use Ibexa\Contracts\AdminUi\Controller\Controller;
 use Ibexa\Core\MVC\Symfony\Security\Authorization\Attribute;
+use Ibexa\Core\MVC\Symfony\SiteAccess\SiteAccessServiceInterface;
+use InvalidArgumentException;
+use Masilia\Contracts\IbexaAi\Api\ApiError;
 use Masilia\Contracts\IbexaAi\Http\CsrfProtectedController;
 use Masilia\IbexaAi\Provider\HealthChecker;
 use Masilia\IbexaAi\Provider\ProviderCatalog;
 use Masilia\IbexaAi\Provider\ProviderTester;
 use Masilia\IbexaAi\Provider\UsageReport;
-use Masilia\Contracts\IbexaAi\Api\ApiError;
+use RuntimeException;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -98,7 +100,7 @@ final class AdminSettingsController extends Controller implements CsrfProtectedC
     {
         try {
             $result = $this->tester->test($id, $request->query->getBoolean('stream'));
-        } catch (\InvalidArgumentException $e) {
+        } catch (InvalidArgumentException $e) {
             return $this->error($e->getMessage(), Response::HTTP_NOT_FOUND);
         }
 
@@ -143,7 +145,7 @@ final class AdminSettingsController extends Controller implements CsrfProtectedC
     {
         try {
             $write();
-        } catch (\InvalidArgumentException $e) {
+        } catch (InvalidArgumentException $e) {
             $status = str_contains($e->getMessage(), 'not found') ? Response::HTTP_NOT_FOUND : Response::HTTP_BAD_REQUEST;
 
             return $this->error($e->getMessage(), $status);
@@ -164,7 +166,7 @@ final class AdminSettingsController extends Controller implements CsrfProtectedC
     {
         $siteAccess = $this->siteAccess->getCurrent();
         if ($siteAccess === null) {
-            throw new \RuntimeException('No siteaccess matched the request.');
+            throw new RuntimeException('No siteaccess matched the request.');
         }
 
         return $siteAccess->name;

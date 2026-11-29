@@ -6,8 +6,8 @@ namespace Masilia\IbexaAi\Os\Access;
 
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
 use Masilia\Contracts\IbexaAi\Os\Capability;
-use Masilia\IbexaAi\Os\CapabilityRegistry;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Os\CapabilityRegistry;
 
 /**
  * Whether the current user may use a capability: its domain is on, and the user has the Ibexa policies of what it

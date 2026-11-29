@@ -21,7 +21,7 @@ use Doctrine\Migrations\AbstractMigration;
  */
 final class Version20261120000000 extends AbstractMigration
 {
-    private const TEMPERATURE = 0.7;
+    private const float TEMPERATURE = 0.7;
 
     /**
      * Provider identifier => [name, API url (null = the default of the provider), models, active chat model, active image model].
@@ -30,7 +30,7 @@ final class Version20261120000000 extends AbstractMigration
      * Not listed on purpose: models whose identifier the documentation does not state (Mistral), models that depend on the machine
      * (Ollama), and the ones for which the sources disagree (Kimi K3.1, the image models of OpenAI, Gemini 4).
      */
-    public const CATALOG = [
+    public const array CATALOG = [
         'openai' => [
             'name' => 'OpenAI',
             'url' => null,
@@ -155,9 +155,9 @@ final class Version20261120000000 extends AbstractMigration
             foreach ($provider['models'] as [$name, $modelIdentifier, $generatesImages, $acceptsImages, $maxTokens]) {
                 $this->addSql(
                     'INSERT INTO app_ai_model (provider_id, name, identifier, supports_image, supports_vision, temperature, max_tokens) '
-                    . 'SELECT p.id, ?, ?, ?, ?, ?, ? FROM app_ai_provider p '
-                    . 'WHERE p.id = (SELECT MIN(id) FROM app_ai_provider WHERE identifier = ?) '
-                    . 'AND NOT EXISTS (SELECT 1 FROM app_ai_model m WHERE m.provider_id = p.id AND m.identifier = ?)',
+                    .'SELECT p.id, ?, ?, ?, ?, ?, ? FROM app_ai_provider p '
+                    .'WHERE p.id = (SELECT MIN(id) FROM app_ai_provider WHERE identifier = ?) '
+                    .'AND NOT EXISTS (SELECT 1 FROM app_ai_model m WHERE m.provider_id = p.id AND m.identifier = ?)',
                     [$name, $modelIdentifier, (int) $generatesImages, (int) $acceptsImages, self::TEMPERATURE, $maxTokens, $identifier, $modelIdentifier],
                 );
             }
@@ -170,7 +170,7 @@ final class Version20261120000000 extends AbstractMigration
                     $this->addSql(
                         sprintf(
                             'UPDATE app_ai_provider SET %s = (SELECT m.id FROM app_ai_model m WHERE m.provider_id = app_ai_provider.id AND m.identifier = ? LIMIT 1) '
-                            . 'WHERE identifier = ? AND api_key IS NULL AND %s IS NULL AND id = (SELECT t.id FROM (SELECT MIN(id) AS id FROM app_ai_provider WHERE identifier = ?) t)',
+                            .'WHERE identifier = ? AND api_key IS NULL AND %s IS NULL AND id = (SELECT t.id FROM (SELECT MIN(id) AS id FROM app_ai_provider WHERE identifier = ?) t)',
                             $column,
                             $column,
                         ),

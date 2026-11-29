@@ -6,13 +6,13 @@ namespace Masilia\IbexaAi\Os\Execution;
 
 use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
+use Masilia\Contracts\IbexaAi\Os\Capability;
+use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
+use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\IbexaAi\Os\Access\CapabilityAccess;
 use Masilia\IbexaAi\Os\Audit\AuditLog;
 use Masilia\IbexaAi\Os\Audit\RunContext;
-use Masilia\Contracts\IbexaAi\Os\Capability;
 use Masilia\IbexaAi\Os\CapabilityRegistry;
-use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
-use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\IbexaAi\Os\SchemaCoercer;
 use Masilia\IbexaAi\Os\SchemaValidator;
 use Psr\Log\LoggerInterface;
@@ -36,11 +36,11 @@ final readonly class CapabilityRunner
     }
 
     /**
-     * @param array<string, mixed>|mixed $arguments
+     * @param array<string, mixed>|mixed                                                        $arguments
      * @param (callable(array<string, mixed>, array<string, mixed>): array<string, mixed>)|null $forValidation Turns arguments into ones that can be
-     *        validated when some values are not known yet (a reference to an earlier step), given the schema
-     * @param bool $checkState False to check the schema only: what the capability checks against the repository is left to when it runs
-     *        (an earlier step of the same batch may create what this one needs)
+     *                                                                                                         validated when some values are not known yet (a reference to an earlier step), given the schema
+     * @param bool                                                                              $checkState    False to check the schema only: what the capability checks against the repository is left to when it runs
+     *                                                                                                         (an earlier step of the same batch may create what this one needs)
      *
      * @return array{0: Capability|null, 1: array<string, mixed>, 2: string|null} The capability, its arguments (typed), and what is wrong
      */

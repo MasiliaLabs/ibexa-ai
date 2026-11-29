@@ -11,6 +11,8 @@ use Ibexa\Contracts\Core\Repository\Repository;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use RuntimeException;
+use Throwable;
 
 final class TypeCreateCapability extends TypeCapability
 {
@@ -78,7 +80,7 @@ final class TypeCreateCapability extends TypeCapability
 
     public function preview(array $arguments): Preview
     {
-        return new Preview('Create a content type', [['Identifier', (string) $arguments['identifier']], ['Name', (string) $arguments['name']], ['Group', (string) $arguments['group']], ['Container', self::flag($arguments, 'container') ? 'yes' : 'no'], ['Fields', implode(', ', array_map(static fn ($f): string => $f['identifier'] . ':' . $f['field_type'] . (($f['required'] ?? false) === true ? '*' : ''), (array) $arguments['fields']))]], ['* = required']);
+        return new Preview('Create a content type', [['Identifier', (string) $arguments['identifier']], ['Name', (string) $arguments['name']], ['Group', (string) $arguments['group']], ['Container', self::flag($arguments, 'container') ? 'yes' : 'no'], ['Fields', implode(', ', array_map(static fn ($f): string => $f['identifier'].':'.$f['field_type'].(($f['required'] ?? false) === true ? '*' : ''), (array) $arguments['fields']))]], ['* = required']);
     }
 
     public function execute(array $arguments): CapabilityResult
@@ -96,7 +98,7 @@ final class TypeCreateCapability extends TypeCapability
         $struct = $service->newContentTypeCreateStruct((string) $arguments['identifier']);
         $struct->mainLanguageCode = $lang;
         $struct->names = [$lang => (string) $arguments['name']];
-        $struct->nameSchema = (string) ($arguments['name_schema'] ?? '<' . $nameField . '>');
+        $struct->nameSchema = (string) ($arguments['name_schema'] ?? '<'.$nameField.'>');
         $struct->urlAliasSchema = (string) ($arguments['url_alias_schema'] ?? $struct->nameSchema);
         $struct->isContainer = (bool) ($arguments['container'] ?? false);
         foreach ($fields as $position => $field) {
@@ -114,8 +116,8 @@ final class TypeCreateCapability extends TypeCapability
             $this->repository->commit();
         } catch (ContentTypeFieldDefinitionValidationException $e) {
             $this->repository->rollback();
-            throw new \RuntimeException(trim($e->getMessage() . ' ' . $this->describe($e->getFieldErrors())), previous: $e);
-        } catch (\Throwable $e) {
+            throw new RuntimeException(trim($e->getMessage().' '.$this->describe($e->getFieldErrors())), previous: $e);
+        } catch (Throwable $e) {
             $this->repository->rollback();
             throw $e;
         }
@@ -132,11 +134,11 @@ final class TypeCreateCapability extends TypeCapability
     {
         $found = [];
         foreach ($errors as $key => $error) {
-            $where = $path === '' ? (string) $key : $path . '.' . $key;
+            $where = $path === '' ? (string) $key : $path.'.'.$key;
             if (is_array($error)) {
                 $found[] = $this->describe($error, $where);
             } elseif (is_object($error) && method_exists($error, 'getTranslatableMessage')) {
-                $found[] = $where . ': ' . $error->getTranslatableMessage();
+                $found[] = $where.': '.$error->getTranslatableMessage();
             }
         }
 

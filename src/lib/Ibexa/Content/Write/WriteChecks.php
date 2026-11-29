@@ -7,14 +7,14 @@ namespace Masilia\IbexaAi\Ibexa\Content\Write;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
-use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\Contracts\Core\Repository\Repository;
-use Masilia\IbexaAi\Chat\Attachment\AttachmentStore;
-use Masilia\IbexaAi\Ibexa\Site\SiteLanguages;
+use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Masilia\Contracts\IbexaAi\Content\ContentTypeSchemas;
 use Masilia\Contracts\IbexaAi\Content\Languages;
 use Masilia\Contracts\IbexaAi\Site\SiteLocations;
+use Masilia\IbexaAi\Chat\Attachment\AttachmentStore;
 use Masilia\IbexaAi\Content\LanguageCode;
+use Masilia\IbexaAi\Ibexa\Site\SiteLanguages;
 use Throwable;
 
 /**
@@ -53,7 +53,7 @@ readonly class WriteChecks
             return sprintf(
                 'Content type "%s" does not exist.%s',
                 $identifier,
-                $known === [] ? '' : ' Available types: ' . implode(', ', array_slice($known, 0, 40)) . '.',
+                $known === [] ? '' : ' Available types: '.implode(', ', array_slice($known, 0, 40)).'.',
             );
         }
 
@@ -136,7 +136,7 @@ readonly class WriteChecks
     public function notAUserType(string $identifier): ?string
     {
         // Ibexa 5 configures a list of content types for the users (['user']).
-        if (!in_array($identifier, array_map('strval', (array) $this->config->getParameter('user_content_type_identifier')), true)) {
+        if (!in_array($identifier, array_map(strval(...), (array) $this->config->getParameter('user_content_type_identifier')), true)) {
             return null;
         }
 

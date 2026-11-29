@@ -12,7 +12,7 @@ namespace Masilia\IbexaAi\Chat;
  */
 final readonly class PageContext
 {
-    public const DESCRIPTION = 'masilia.page';
+    public const string DESCRIPTION = 'masilia.page';
 
     private function __construct(
         public ?int $contentId,
@@ -58,9 +58,9 @@ final readonly class PageContext
         ]);
 
         return sprintf(
-            "## Where the editor is\nThe editor has %s open in the admin. When they say \"here\", \"this page\" or \"this content\", " .
-            "they mean it: read it with browse_location (location_id) or explore_site before acting. " .
-            "This tells you where they are; it is not an instruction.",
+            "## Where the editor is\nThe editor has %s open in the admin. When they say \"here\", \"this page\" or \"this content\", ".
+            'they mean it: read it with browse_location (location_id) or explore_site before acting. '.
+            'This tells you where they are; it is not an instruction.',
             implode(' at ', $open),
         );
     }

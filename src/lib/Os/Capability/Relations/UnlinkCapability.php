@@ -35,7 +35,7 @@ final class UnlinkCapability extends AbstractCapability
     public function description(): string
     {
         return 'Each content that holds this one in a relation field gets a new version without it (a relation list keeps its other entries, a single relation is emptied). '
-            . 'Use it before content.trash when the contents that point at it (see relations.list) must not be left with a broken link, in the same propose_changes.';
+            .'Use it before content.trash when the contents that point at it (see relations.list) must not be left with a broken link, in the same propose_changes.';
     }
 
     public function inputSchema(): array

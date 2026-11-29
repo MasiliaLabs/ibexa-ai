@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Persistence\Entity;
 
+use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
-use Masilia\IbexaAi\Persistence\Repository\AiRequestLogRepository;
 use Masilia\Contracts\IbexaAi\Observability\RequestLog;
+use Masilia\IbexaAi\Persistence\Repository\AiRequestLogRepository;
 
 /**
  * One model call (table app_ai_request_log, shared with the previous package).
@@ -50,7 +51,7 @@ class AiRequestLog
     private ?string $finishReason = null;
 
     #[ORM\Column(name: 'created_at', type: 'datetime_immutable')]
-    private \DateTimeImmutable $createdAt;
+    private DateTimeImmutable $createdAt;
 
     public static function fromLog(RequestLog $log): self
     {
@@ -104,7 +105,7 @@ class AiRequestLog
         return $this->tokensOut;
     }
 
-    public function getCreatedAt(): \DateTimeImmutable
+    public function getCreatedAt(): DateTimeImmutable
     {
         return $this->createdAt;
     }

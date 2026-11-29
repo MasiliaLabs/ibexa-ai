@@ -25,13 +25,13 @@ final class AttachmentStoreTest extends TestCase
         $this->connection->executeStatement('CREATE TABLE app_ai_attachment (
             id CHAR(36) PRIMARY KEY, user_id INT NOT NULL, name VARCHAR(160) NOT NULL, mime VARCHAR(40) NOT NULL, size INT NOT NULL,
             width INT NOT NULL, height INT NOT NULL, filename VARCHAR(80) NOT NULL, created_at DATETIME NOT NULL)');
-        $this->directory = sys_get_temp_dir() . '/ai-attachments-test-' . bin2hex(random_bytes(4));
+        $this->directory = sys_get_temp_dir().'/ai-attachments-test-'.bin2hex(random_bytes(4));
         $this->store = new AttachmentStore($this->connection, $this->directory);
     }
 
     protected function tearDown(): void
     {
-        foreach (glob($this->directory . '/*') ?: [] as $file) {
+        foreach (glob($this->directory.'/*') ?: [] as $file) {
             @unlink($file);
         }
         @rmdir($this->directory);
@@ -130,7 +130,7 @@ final class AttachmentStoreTest extends TestCase
 
     public function testNamesAreCleanedAndIdsCheckedBeforeAnyLookup(): void
     {
-        self::assertSame('a b .png', AttachmentStore::cleanName("../../a\"b<.png"));
+        self::assertSame('a b .png', AttachmentStore::cleanName('../../a"b<.png'));
         self::assertSame('image', AttachmentStore::cleanName(" \n"));
         self::assertFalse(AttachmentStore::isValidId('../../etc/passwd'));
         self::assertFalse(AttachmentStore::isValidId("1' OR '1'='1"));

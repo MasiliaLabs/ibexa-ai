@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Masilia\IbexaAi\Os\Capability\Url;
 
 use Ibexa\Contracts\Core\Repository\Repository;
-use Masilia\IbexaAi\Ibexa\Site\SiteUrls;
-use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Ibexa\Site\SiteUrls;
+use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 
 final class AliasListCapability extends RepositoryCapability
 {

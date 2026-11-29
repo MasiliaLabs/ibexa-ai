@@ -12,7 +12,7 @@ use Masilia\IbexaAi\Persistence\Repository\AiRequestLogRepository;
  */
 final readonly class UsageReport
 {
-    private const WINDOWS = [
+    private const array WINDOWS = [
         '24h' => '-24 hours',
         '7d' => '-7 days',
         '30d' => '-30 days',

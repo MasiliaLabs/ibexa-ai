@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Security;
 
-use Masilia\IbexaAi\Persistence\Entity\AiProvider;
 use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
-use Masilia\IbexaAi\Security\SecretCipher;
-use Masilia\IbexaAi\Security\SecretDecryptionException;
+use Masilia\IbexaAi\Persistence\Entity\AiProvider;
 
 /**
  * The only way in and out for provider API keys: they are encrypted when stored and decrypted when used,

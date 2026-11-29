@@ -6,6 +6,7 @@ namespace Masilia\IbexaAi\Os\Capability\Structure;
 
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use stdClass;
 
 final class FieldTypeListCapability extends TypeCapability
 {
@@ -26,7 +27,7 @@ final class FieldTypeListCapability extends TypeCapability
 
     public function inputSchema(): array
     {
-        return ['type' => 'object', 'properties' => new \stdClass()];
+        return ['type' => 'object', 'properties' => new stdClass()];
     }
 
     public function risk(): Risk

@@ -18,9 +18,9 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Query;
  */
 class TrashRestorer
 {
-    private const PAGE_SIZE = 100;
+    private const int PAGE_SIZE = 100;
     /** Upper bound of trash items looked at, so a huge trash cannot make one call run for long. */
-    private const MAX_SCANNED = 5000;
+    private const int MAX_SCANNED = 5000;
 
     public function __construct(
         private readonly Repository $repository,
@@ -30,8 +30,9 @@ class TrashRestorer
     /**
      * Restore trashed content items by their content IDs.
      *
-     * @param int[] $contentIds
+     * @param int[]    $contentIds
      * @param int|null $newParentLocationId Restore below this location instead of the original one (the admin's option)
+     *
      * @return int[] IDs of restored content items
      */
     public function restore(array $contentIds, ?int $newParentLocationId = null): array
@@ -55,11 +56,12 @@ class TrashRestorer
 
     /**
      * @param int[] $contentIds
+     *
      * @return list<\Ibexa\Contracts\Core\Repository\Values\Content\TrashItem>
      */
     private function findTrashed(array $contentIds): array
     {
-        $wanted = array_fill_keys(array_map('intval', $contentIds), true);
+        $wanted = array_fill_keys(array_map(intval(...), $contentIds), true);
         if ($wanted === []) {
             return [];
         }

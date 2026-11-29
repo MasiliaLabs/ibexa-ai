@@ -19,7 +19,7 @@ use Masilia\IbexaAi\Chat\DTO\AgentThread;
 readonly class AgentThreads
 {
     public const TABLE = 'app_ai_agent_thread';
-    private const FORMAT = 'Y-m-d H:i:s';
+    private const string FORMAT = 'Y-m-d H:i:s';
 
     public function __construct(private Connection $connection)
     {
@@ -75,7 +75,7 @@ readonly class AgentThreads
     public function list(int $userId, string $siteaccess, int $limit = 50): array
     {
         $rows = $this->connection->fetchAllAssociative(
-            'SELECT * FROM ' . self::TABLE . ' WHERE user_id = ? AND siteaccess = ? ORDER BY updated_at DESC, created_at DESC LIMIT ' . max(1, $limit),
+            'SELECT * FROM '.self::TABLE.' WHERE user_id = ? AND siteaccess = ? ORDER BY updated_at DESC, created_at DESC LIMIT '.max(1, $limit),
             [$userId, $siteaccess],
         );
 
@@ -112,7 +112,7 @@ readonly class AgentThreads
      */
     private function row(string $id): ?array
     {
-        $row = $this->connection->fetchAssociative('SELECT * FROM ' . self::TABLE . ' WHERE id = ?', [$id]);
+        $row = $this->connection->fetchAssociative('SELECT * FROM '.self::TABLE.' WHERE id = ?', [$id]);
 
         return $row === false ? null : $row;
     }

@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\State;
 
-use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
+use Throwable;
 
 final class DeleteCapability extends RepositoryCapability
 {
@@ -50,13 +51,13 @@ final class DeleteCapability extends RepositoryCapability
     {
         try {
             $this->repository->getObjectStateService()->loadObjectStateGroupByIdentifier((string) $arguments['group']);
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return sprintf('There is no group of states "%s": see state.list.', $arguments['group']);
         }
         $service = $this->repository->getObjectStateService();
         try {
             $state = $service->loadObjectStateByIdentifier($service->loadObjectStateGroupByIdentifier((string) $arguments['group']), (string) $arguments['state']);
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return sprintf('There is no state "%s" in the group "%s": see state.list.', $arguments['state'], $arguments['group']);
         }
         // The admin only offers to delete a state that no content is in.

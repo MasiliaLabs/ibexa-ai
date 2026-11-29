@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Tests\Lib\Chat\Stream;
 
+use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
 use Masilia\IbexaAi\Chat\Stream\AlreadyDecidedException;
 use Masilia\IbexaAi\Chat\Stream\DecisionPendingException;
 use Masilia\IbexaAi\Chat\Stream\NoAnswerException;
 use Masilia\IbexaAi\Chat\Stream\ReasoningFilteredAGUIAdapter;
-use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
 use NeuronAI\Agent\Interrupt\Action;
 use NeuronAI\Agent\Interrupt\ApprovalRequest;
 use NeuronAI\Chat\Messages\Stream\Chunks\TextChunk;
@@ -17,14 +17,17 @@ use NeuronAI\Chat\Messages\Stream\Chunks\ToolResultChunk;
 use NeuronAI\Exceptions\RunInFlightException;
 use NeuronAI\Exceptions\ToolRunsExceededException;
 use NeuronAI\Tools\ToolCall;
-use NeuronAI\Workflow\WorkflowStatus;
 use NeuronAI\Workflow\Streaming\ProtocolEvent;
+use NeuronAI\Workflow\WorkflowStatus;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
+use Throwable;
 
 final class ReasoningFilteredAGUIAdapterTest extends TestCase
 {
     /**
      * @param iterable<ProtocolEvent> $events
+     *
      * @return list<array<string, mixed>>
      */
     private function payloads(iterable $events): array
@@ -98,6 +101,7 @@ final class ReasoningFilteredAGUIAdapterTest extends TestCase
 
     /**
      * @param list<object> $chunks
+     *
      * @return list<array<string, mixed>> the events of a whole run, without the keep-alive ones
      */
     private function wholeRun(array $chunks): array
@@ -180,7 +184,7 @@ final class ReasoningFilteredAGUIAdapterTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('failures')]
-    public function testEachKnownFailureSaysWhatToDo(\Throwable $failure, string $expected): void
+    public function testEachKnownFailureSaysWhatToDo(Throwable $failure, string $expected): void
     {
         $adapter = new ReasoningFilteredAGUIAdapter('thread', 'run');
         iterator_to_array($adapter->start(), false);
@@ -193,7 +197,7 @@ final class ReasoningFilteredAGUIAdapterTest extends TestCase
     }
 
     /**
-     * @return iterable<string, array{\Throwable, string}>
+     * @return iterable<string, array{Throwable, string}>
      */
     public static function failures(): iterable
     {
@@ -201,7 +205,7 @@ final class ReasoningFilteredAGUIAdapterTest extends TestCase
         yield 'too many steps' => [new ToolRunsExceededException('Tool x has been executed too many times - 10'), 'too many steps'];
         yield 'no provider' => [new ProviderConfigurationException('No AI provider is configured for this siteaccess.'), 'No AI provider is configured'];
         yield 'a tool the model had not loaded' => [new \NeuronAI\Exceptions\ProviderException('The model is asking for a non-existing tool: site__conventions. You could try'), 'had not loaded'];
-        yield 'anything else' => [new \RuntimeException('Network error during POST https://api.minimax.io/v1/chat/completions: Timeout'), 'currently unavailable'];
+        yield 'anything else' => [new RuntimeException('Network error during POST https://api.minimax.io/v1/chat/completions: Timeout'), 'currently unavailable'];
         yield 'no answer' => [new NoAnswerException(), 'stopped without answering'];
         yield 'decided in another window' => [new AlreadyDecidedException('x'), 'already decided'];
         yield 'decision pending' => [new DecisionPendingException('x'), 'Approve or refuse it first'];

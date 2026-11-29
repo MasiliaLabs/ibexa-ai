@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace Masilia\IbexaAi\Chat;
 
 use Generator;
+use Masilia\Contracts\IbexaAi\Api\ApiError;
+use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
 use Masilia\IbexaAi\Chat\Attachment\UserMessageBuilder;
-use Masilia\IbexaAi\Os\Neuron\OsAgentFactory;
 use Masilia\IbexaAi\Chat\Stream\AgUiFrames;
 use Masilia\IbexaAi\Chat\Stream\AlreadyDecidedException;
 use Masilia\IbexaAi\Chat\Stream\DecisionPendingException;
@@ -15,8 +16,7 @@ use Masilia\IbexaAi\Chat\Thread\AgentThreads;
 use Masilia\IbexaAi\Chat\Thread\ThreadAccessDeniedException;
 use Masilia\IbexaAi\Chat\Thread\ThreadId;
 use Masilia\IbexaAi\Os\Audit\RunContext;
-use Masilia\Contracts\IbexaAi\Api\ApiError;
-use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
+use Masilia\IbexaAi\Os\Neuron\OsAgentFactory;
 use NeuronAI\Agent\Frontend\AGUIInputTranslator;
 use NeuronAI\Exceptions\InputTranslationException;
 use NeuronAI\Exceptions\ProviderException;
@@ -36,9 +36,9 @@ use Throwable;
 final readonly class ChatRun
 {
     /** What one message can carry, attached documents included. */
-    public const MAX_MESSAGE = 400000;
+    public const int MAX_MESSAGE = 400000;
 
-    public const GENERIC_ERROR = 'The AI agent is currently unavailable. Please try again later or contact an administrator.';
+    public const string GENERIC_ERROR = 'The AI agent is currently unavailable. Please try again later or contact an administrator.';
 
     public function __construct(
         private OsAgentFactory $agents,

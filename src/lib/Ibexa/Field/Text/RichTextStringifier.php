@@ -5,15 +5,14 @@ declare(strict_types=1);
 namespace Masilia\IbexaAi\Ibexa\Field\Text;
 
 use DOMDocument;
-use Ibexa\FieldTypeRichText\RichText\TextExtractor\FullTextExtractor;
 use Ibexa\Contracts\Core\Repository\Values\Content\Field;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
+use Ibexa\FieldTypeRichText\RichText\TextExtractor\FullTextExtractor;
 use Masilia\IbexaAi\Ibexa\Field\FieldTypes;
-use Masilia\IbexaAi\Ibexa\Field\Text\FieldValueStringifier;
 
-final class RichTextStringifier implements FieldValueStringifier
+final readonly class RichTextStringifier implements FieldValueStringifier
 {
-    public function __construct(private readonly FullTextExtractor $extractor = new FullTextExtractor())
+    public function __construct(private FullTextExtractor $extractor = new FullTextExtractor())
     {
     }
 

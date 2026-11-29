@@ -15,10 +15,11 @@ use NeuronAI\Workflow\Streaming\SSEEncoder;
  */
 final class AgUiFrames
 {
-    public const KEEP_ALIVE_FRAME = ": keep-alive\n\n";
+    public const string KEEP_ALIVE_FRAME = ": keep-alive\n\n";
 
     /**
      * @param Generator<int, object, mixed, mixed> $events the events of the run: protocol events, as the adapter of the run makes them
+     *
      * @return Generator<int, string>
      */
     public static function encode(Generator $events): Generator

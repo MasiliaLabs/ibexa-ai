@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Url;
 
-use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
+use Throwable;
 
 final class WildcardDeleteCapability extends RepositoryCapability
 {
@@ -50,7 +51,7 @@ final class WildcardDeleteCapability extends RepositoryCapability
     {
         try {
             $this->repository->getURLWildcardService()->load((int) $arguments['wildcard_id']);
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return sprintf('There is no wildcard %d: see url.wildcard.list.', (int) $arguments['wildcard_id']);
         }
 

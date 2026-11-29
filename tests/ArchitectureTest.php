@@ -15,18 +15,18 @@ use RecursiveIteratorIterator;
  */
 final class ArchitectureTest extends TestCase
 {
-    private const SRC = __DIR__ . '/../src';
+    private const string SRC = __DIR__.'/../src';
 
     /** What a bundle may hold: the integration, nothing else. */
-    private const BUNDLE_MAY_HOLD = ['Command', 'Controller', 'DependencyInjection', 'EventListener', 'Migrations', 'Resources', 'Security', 'MasiliaIbexaAiBundle.php'];
+    private const array BUNDLE_MAY_HOLD = ['Command', 'Controller', 'DependencyInjection', 'EventListener', 'Migrations', 'Resources', 'Security', 'MasiliaIbexaAiBundle.php'];
 
     /** What the lib may not name: the bundle, and the parts of Symfony that wire or serve an application. */
-    private const LIB_MAY_NOT_USE = [
+    private const array LIB_MAY_NOT_USE = [
         'Masilia\\Bundle\\',
         'Symfony\\Component\\HttpKernel\\',
         'Symfony\\Bundle\\',
         'Symfony\\Component\\Config\\',
-        'Symfony\\Component\\DependencyInjection\\ContainerBuilder',
+        \Symfony\Component\DependencyInjection\ContainerBuilder::class,
         'Symfony\\Component\\DependencyInjection\\Extension\\',
         'Symfony\\Component\\DependencyInjection\\Compiler\\',
         'Symfony\\Component\\DependencyInjection\\Loader\\',
@@ -37,7 +37,7 @@ final class ArchitectureTest extends TestCase
     private function files(string $directory): array
     {
         $files = [];
-        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(self::SRC . '/' . $directory, FilesystemIterator::SKIP_DOTS)) as $file) {
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(self::SRC.'/'.$directory, FilesystemIterator::SKIP_DOTS)) as $file) {
             if ($file->getExtension() === 'php') {
                 $files[] = $file->getPathname();
             }
@@ -49,7 +49,7 @@ final class ArchitectureTest extends TestCase
 
     public function testTheBundleHoldsTheSymfonyIntegrationOnly(): void
     {
-        $found = array_values(array_diff(scandir(self::SRC . '/bundle') ?: [], ['.', '..']));
+        $found = array_values(array_diff(scandir(self::SRC.'/bundle') ?: [], ['.', '..']));
 
         self::assertSame([], array_values(array_diff($found, self::BUNDLE_MAY_HOLD)), 'The bundle holds what is not integration: it belongs in src/lib.');
     }
@@ -94,16 +94,16 @@ final class ArchitectureTest extends TestCase
         $project = '/fossil_exit|fossil exit|africa_integrates|africa_v2x|mattcch|fuelexit|\bimal\b|\b1018\b/i';
         $found = [];
         foreach (['bundle', 'lib', 'contracts'] as $part) {
-            foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(self::SRC . '/' . $part, FilesystemIterator::SKIP_DOTS)) as $file) {
+            foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(self::SRC.'/'.$part, FilesystemIterator::SKIP_DOTS)) as $file) {
                 if (!$file->isFile() || str_contains($file->getPathname(), '/node_modules/') || !in_array($file->getExtension(), ['php', 'ts', 'tsx', 'twig', 'yaml', 'xlf'], true)) {
                     continue;
                 }
                 if (preg_match($project, (string) file_get_contents($file->getPathname()), $match) === 1) {
-                    $found[] = substr($file->getPathname(), strlen(self::SRC) + 1) . ' (' . $match[0] . ')';
+                    $found[] = substr($file->getPathname(), strlen(self::SRC) + 1).' ('.$match[0].')';
                 }
             }
         }
 
-        self::assertSame([], $found, "These files name a project:\n" . implode("\n", $found));
+        self::assertSame([], $found, "These files name a project:\n".implode("\n", $found));
     }
 }

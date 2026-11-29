@@ -8,27 +8,28 @@ use Ibexa\Contracts\AdminUi\Controller\Controller;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
 use Ibexa\Core\MVC\Symfony\Security\Authorization\Attribute;
 use Ibexa\Core\MVC\Symfony\SiteAccess\SiteAccessServiceInterface;
+use Masilia\Contracts\IbexaAi\Api\ApiError;
 use Masilia\Contracts\IbexaAi\Http\CsrfProtectedController;
-use Masilia\IbexaAi\Os\Neuron\OsAgentFactory;
-use Masilia\IbexaAi\Chat\ChatRun;
-use Masilia\IbexaAi\Chat\Refusal;
-use Masilia\IbexaAi\Chat\RunRefused;
+use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
 use Masilia\IbexaAi\Chat\Attachment\AttachmentRejectedException;
 use Masilia\IbexaAi\Chat\Attachment\AttachmentStore;
+use Masilia\IbexaAi\Chat\ChatRun;
 use Masilia\IbexaAi\Chat\Mention\ContentMentions;
+use Masilia\IbexaAi\Chat\Refusal;
+use Masilia\IbexaAi\Chat\RunRefused;
 use Masilia\IbexaAi\Chat\Stream\ReasoningFilteredAGUIAdapter;
 use Masilia\IbexaAi\Chat\Thread\AgentThreads;
 use Masilia\IbexaAi\Chat\Thread\ThreadId;
 use Masilia\IbexaAi\Chat\Thread\ThreadTitle;
-use Masilia\Contracts\IbexaAi\Api\ApiError;
-use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
 use Masilia\IbexaAi\Llm\ReasoningFilter;
+use Masilia\IbexaAi\Os\Neuron\OsAgentFactory;
 use Psr\Log\LoggerInterface;
+use RuntimeException;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\Routing\Attribute\Route;
 use Throwable;
@@ -229,7 +230,7 @@ final class AgUiChatController extends Controller implements CsrfProtectedContro
     {
         $siteAccess = $this->siteAccess->getCurrent();
         if ($siteAccess === null) {
-            throw new \RuntimeException('No siteaccess matched the request.');
+            throw new RuntimeException('No siteaccess matched the request.');
         }
 
         return $siteAccess->name;

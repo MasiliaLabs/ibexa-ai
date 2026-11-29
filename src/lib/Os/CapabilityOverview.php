@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os;
 
-use Masilia\IbexaAi\Os\Access\CapabilityAccess;
 use Masilia\Contracts\IbexaAi\Os\Capability;
-use Masilia\IbexaAi\Os\CapabilityRegistry;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\Contracts\IbexaAi\Os\Skill;
+use Masilia\IbexaAi\Os\Access\CapabilityAccess;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 
 /**
@@ -75,7 +74,7 @@ final readonly class CapabilityOverview
                     'package' => self::packageOf($capability),
                     'usable' => $denial === null,
                     'denial' => $denial,
-                    'requires' => implode(', ', array_map(static fn (array $policy): string => $policy[0] . '/' . $policy[1], $this->access->required($capability))),
+                    'requires' => implode(', ', array_map(static fn (array $policy): string => $policy[0].'/'.$policy[1], $this->access->required($capability))),
                 ];
             }
 
@@ -115,7 +114,7 @@ final readonly class CapabilityOverview
         }
         $parts = explode('\\', $class);
 
-        return count($parts) > 2 ? $parts[0] . '\\' . $parts[1] . '\\' . $parts[2] : $class;
+        return count($parts) > 2 ? $parts[0].'\\'.$parts[1].'\\'.$parts[2] : $class;
     }
 
     /**

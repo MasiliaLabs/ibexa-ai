@@ -25,8 +25,8 @@ class AttachmentStore
     public const MAX_SIDE = 12_000;
     public const KEEP_DAYS = 7;
 
-    private const TYPES = [IMAGETYPE_JPEG => ['image/jpeg', 'jpg'], IMAGETYPE_PNG => ['image/png', 'png'], IMAGETYPE_GIF => ['image/gif', 'gif'], IMAGETYPE_WEBP => ['image/webp', 'webp']];
-    private const FORMAT = 'Y-m-d H:i:s';
+    private const array TYPES = [IMAGETYPE_JPEG => ['image/jpeg', 'jpg'], IMAGETYPE_PNG => ['image/png', 'png'], IMAGETYPE_GIF => ['image/gif', 'gif'], IMAGETYPE_WEBP => ['image/webp', 'webp']];
+    private const string FORMAT = 'Y-m-d H:i:s';
 
     public function __construct(
         private readonly Connection $connection,
@@ -61,11 +61,11 @@ class AttachmentStore
         $this->purge($now);
 
         $id = self::uuid();
-        $filename = $id . '.' . $extension;
-        if (!is_dir($this->attachmentsDirectory) && !@mkdir($this->attachmentsDirectory, 0700, true) && !is_dir($this->attachmentsDirectory)) {
+        $filename = $id.'.'.$extension;
+        if (!is_dir($this->attachmentsDirectory) && !@mkdir($this->attachmentsDirectory, 0o700, true) && !is_dir($this->attachmentsDirectory)) {
             throw new AttachmentRejectedException('The image could not be kept.');
         }
-        if (!@copy($tmpPath, $this->attachmentsDirectory . '/' . $filename)) {
+        if (!@copy($tmpPath, $this->attachmentsDirectory.'/'.$filename)) {
             throw new AttachmentRejectedException('The image could not be kept.');
         }
 
@@ -88,7 +88,7 @@ class AttachmentStore
     /** The user's attachment, or null (none by this id, or someone else's). */
     public function find(string $id, int $userId): ?Attachment
     {
-        $row = $this->connection->fetchAssociative('SELECT * FROM ' . self::TABLE . ' WHERE id = ? AND user_id = ?', [$id, $userId]);
+        $row = $this->connection->fetchAssociative('SELECT * FROM '.self::TABLE.' WHERE id = ? AND user_id = ?', [$id, $userId]);
 
         return $row === false ? null : new Attachment(
             (string) $row['id'],
@@ -105,7 +105,7 @@ class AttachmentStore
     public function path(Attachment $attachment): string
     {
         // The file name is one the store made itself: nothing of the user's reaches the path.
-        return $this->attachmentsDirectory . '/' . basename($attachment->filename);
+        return $this->attachmentsDirectory.'/'.basename($attachment->filename);
     }
 
     /** What an attachment looks like when it is shown by its id: only a well-formed id is looked up. */
@@ -124,9 +124,9 @@ class AttachmentStore
     private function purge(DateTimeImmutable $now): void
     {
         $limit = $now->modify(sprintf('-%d days', self::KEEP_DAYS))->format(self::FORMAT);
-        $old = $this->connection->fetchAllAssociative('SELECT id, filename FROM ' . self::TABLE . ' WHERE created_at < ?', [$limit]);
+        $old = $this->connection->fetchAllAssociative('SELECT id, filename FROM '.self::TABLE.' WHERE created_at < ?', [$limit]);
         foreach ($old as $row) {
-            @unlink($this->attachmentsDirectory . '/' . basename((string) $row['filename']));
+            @unlink($this->attachmentsDirectory.'/'.basename((string) $row['filename']));
             $this->connection->delete(self::TABLE, ['id' => $row['id']]);
         }
     }

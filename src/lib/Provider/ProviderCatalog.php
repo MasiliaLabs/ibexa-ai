@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace Masilia\IbexaAi\Provider;
 
 use Doctrine\ORM\EntityManagerInterface;
+use InvalidArgumentException;
 use Masilia\IbexaAi\Persistence\Entity\AiModel;
 use Masilia\IbexaAi\Persistence\Entity\AiProvider;
 use Masilia\IbexaAi\Persistence\Entity\AiProviderSiteaccess;
 use Masilia\IbexaAi\Persistence\Repository\AiModelRepository;
 use Masilia\IbexaAi\Persistence\Repository\AiProviderRepository;
-use Masilia\IbexaAi\Provider\ProviderId;
 use Masilia\IbexaAi\Security\ProviderKeys;
 
 /**
@@ -18,11 +18,11 @@ use Masilia\IbexaAi\Security\ProviderKeys;
  *
  * Validation messages are returned to the admin as they are (they are user-facing).
  *
- * @throws \InvalidArgumentException with a message when the input cannot be applied
+ * @throws InvalidArgumentException with a message when the input cannot be applied
  */
 final readonly class ProviderCatalog
 {
-    public const KEY_MASK = '••••••••';
+    public const string KEY_MASK = '••••••••';
 
     public function __construct(
         private EntityManagerInterface $entities,
@@ -80,16 +80,16 @@ final readonly class ProviderCatalog
     {
         $id = isset($data['id']) ? (int) $data['id'] : null;
         $provider = $id !== null
-            ? ($this->providers->find($id) ?? throw new \InvalidArgumentException('Provider not found.'))
+            ? ($this->providers->find($id) ?? throw new InvalidArgumentException('Provider not found.'))
             : new AiProvider();
 
         $name = trim((string) ($data['name'] ?? ''));
         $identifier = trim((string) ($data['identifier'] ?? ''));
         if ($name === '') {
-            throw new \InvalidArgumentException('Name is required.');
+            throw new InvalidArgumentException('Name is required.');
         }
         if ($identifier === '') {
-            throw new \InvalidArgumentException('Identifier is required.');
+            throw new InvalidArgumentException('Identifier is required.');
         }
 
         $provider->setName($name);
@@ -115,7 +115,7 @@ final readonly class ProviderCatalog
 
     public function deleteProvider(int $id): void
     {
-        $provider = $this->providers->find($id) ?? throw new \InvalidArgumentException('Provider not found.');
+        $provider = $this->providers->find($id) ?? throw new InvalidArgumentException('Provider not found.');
 
         $this->entities->remove($provider);
         $this->entities->flush();
@@ -129,7 +129,7 @@ final readonly class ProviderCatalog
      */
     public function setSiteaccesses(int $providerId, array $siteaccesses): void
     {
-        $provider = $this->providers->find($providerId) ?? throw new \InvalidArgumentException('Provider not found.');
+        $provider = $this->providers->find($providerId) ?? throw new InvalidArgumentException('Provider not found.');
 
         $names = [];
         foreach ($siteaccesses as $name) {
@@ -147,7 +147,7 @@ final readonly class ProviderCatalog
 
         if ($names !== []) {
             $this->entities->createQuery(
-                'DELETE ' . AiProviderSiteaccess::class . ' a WHERE a.siteaccess IN (:names) AND a.provider <> :provider',
+                'DELETE '.AiProviderSiteaccess::class.' a WHERE a.siteaccess IN (:names) AND a.provider <> :provider',
             )->setParameter('names', $names)->setParameter('provider', $provider)->execute();
         }
 
@@ -159,14 +159,14 @@ final readonly class ProviderCatalog
 
     public function setActiveChatModel(int $providerId, ?int $modelId): void
     {
-        $provider = $this->providers->find($providerId) ?? throw new \InvalidArgumentException('Provider not found.');
+        $provider = $this->providers->find($providerId) ?? throw new InvalidArgumentException('Provider not found.');
         $provider->setActiveChatModel($this->modelOf($provider, $modelId));
         $this->entities->flush();
     }
 
     public function setActiveImageModel(int $providerId, ?int $modelId): void
     {
-        $provider = $this->providers->find($providerId) ?? throw new \InvalidArgumentException('Provider not found.');
+        $provider = $this->providers->find($providerId) ?? throw new InvalidArgumentException('Provider not found.');
         $provider->setActiveImageModel($this->modelOf($provider, $modelId));
         $this->entities->flush();
     }
@@ -179,32 +179,32 @@ final readonly class ProviderCatalog
         $id = isset($data['id']) ? (int) $data['id'] : null;
         $providerId = (int) ($data['providerId'] ?? 0);
         $provider = $this->providers->find($providerId)
-            ?? throw new \InvalidArgumentException('Selected provider does not exist.');
+            ?? throw new InvalidArgumentException('Selected provider does not exist.');
 
         $name = trim((string) ($data['name'] ?? ''));
         $identifier = trim((string) ($data['identifier'] ?? ''));
         if ($name === '') {
-            throw new \InvalidArgumentException('Name is required.');
+            throw new InvalidArgumentException('Name is required.');
         }
         if ($identifier === '') {
-            throw new \InvalidArgumentException('Identifier is required.');
+            throw new InvalidArgumentException('Identifier is required.');
         }
 
         $model = $id !== null
-            ? ($this->models->find($id) ?? throw new \InvalidArgumentException('Model not found.'))
+            ? ($this->models->find($id) ?? throw new InvalidArgumentException('Model not found.'))
             : new AiModel($provider);
 
         if ($id !== null && $model->getProvider()->getId() !== $provider->getId()) {
-            throw new \InvalidArgumentException('Model does not belong to this provider.');
+            throw new InvalidArgumentException('Model does not belong to this provider.');
         }
 
         $temperature = (float) ($data['temperature'] ?? 0.7);
         $maxTokens = (int) ($data['maxTokens'] ?? 4096);
         if ($temperature < 0.0 || $temperature > 2.0) {
-            throw new \InvalidArgumentException('Temperature must be between 0 and 2.');
+            throw new InvalidArgumentException('Temperature must be between 0 and 2.');
         }
         if ($maxTokens < 1) {
-            throw new \InvalidArgumentException('Max tokens must be at least 1.');
+            throw new InvalidArgumentException('Max tokens must be at least 1.');
         }
 
         $model->setName($name);
@@ -222,7 +222,7 @@ final readonly class ProviderCatalog
 
     public function deleteModel(int $id): void
     {
-        $model = $this->models->find($id) ?? throw new \InvalidArgumentException('Model not found.');
+        $model = $this->models->find($id) ?? throw new InvalidArgumentException('Model not found.');
         $provider = $model->getProvider();
 
         if ($provider->getActiveChatModel() === $model) {
@@ -242,9 +242,9 @@ final readonly class ProviderCatalog
             return null;
         }
 
-        $model = $this->models->find($modelId) ?? throw new \InvalidArgumentException('Model not found.');
+        $model = $this->models->find($modelId) ?? throw new InvalidArgumentException('Model not found.');
         if ($model->getProvider()->getId() !== $provider->getId()) {
-            throw new \InvalidArgumentException('Model does not belong to this provider.');
+            throw new InvalidArgumentException('Model does not belong to this provider.');
         }
 
         return $model;

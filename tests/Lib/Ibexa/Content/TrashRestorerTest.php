@@ -7,9 +7,9 @@ namespace Masilia\IbexaAi\Tests\Lib\Ibexa\Content;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\TrashService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query;
+use Ibexa\Contracts\Core\Repository\Values\Content\Trash\SearchResult as TrashSearchResult;
 use Ibexa\Core\Repository\Values\Content\Location;
 use Ibexa\Core\Repository\Values\Content\TrashItem;
-use Ibexa\Contracts\Core\Repository\Values\Content\Trash\SearchResult as TrashSearchResult;
 use Masilia\IbexaAi\Ibexa\Content\Trash\TrashRestorer;
 use PHPUnit\Framework\TestCase;
 
@@ -20,7 +20,7 @@ final class TrashRestorerTest extends TestCase
 {
     public function testItFindsTheWantedItemsAcrossPagesAndRecoversOnlyThose(): void
     {
-        $page1 = array_map(fn (int $id): TrashItem => $this->item($id), range(1, 100));
+        $page1 = array_map($this->item(...), range(1, 100));
         $page2 = [$this->item(1341), $this->item(2000)];
 
         $recovered = [];

@@ -5,13 +5,12 @@ declare(strict_types=1);
 namespace Masilia\IbexaAi\Os\Neuron;
 
 use Ibexa\Contracts\Core\Repository\Repository;
-use Masilia\IbexaAi\Os\Neuron\ToolResult;
-use Masilia\IbexaAi\Os\Execution\CapabilityRunner;
 use Masilia\Contracts\IbexaAi\Os\Capability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
-use Masilia\IbexaAi\Os\References;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Os\Execution\CapabilityRunner;
+use Masilia\IbexaAi\Os\References;
 use NeuronAI\Tools\Tool;
 use RuntimeException;
 use Throwable;
@@ -22,8 +21,8 @@ use Throwable;
  */
 final class ProposeChangesTool extends Tool
 {
-    public const MAX_STEPS = 15;
-    private const ID = '/^[a-z][a-z0-9_]*$/';
+    public const int MAX_STEPS = 15;
+    private const string ID = '/^[a-z][a-z0-9_]*$/';
 
     public function __construct(
         private readonly CapabilityRunner $runner,
@@ -37,9 +36,9 @@ final class ProposeChangesTool extends Tool
     {
         return sprintf(
             'Apply several capabilities as one change: the user approves the whole list once, and if a step fails none of them is kept. '
-            . 'Each step is {capability, arguments, id?}. A step can use what an earlier step answered: write "$id.field" (for example '
-            . '"$folder.location_id", where the step with id "folder" created a folder) instead of a value. At most %d steps. '
-            . 'For a single change, call its own tool.',
+            .'Each step is {capability, arguments, id?}. A step can use what an earlier step answered: write "$id.field" (for example '
+            .'"$folder.location_id", where the step with id "folder" created a folder) instead of a value. At most %d steps. '
+            .'For a single change, call its own tool.',
             self::MAX_STEPS,
         );
     }
@@ -85,13 +84,13 @@ final class ProposeChangesTool extends Tool
             if ($step['uses'] === []) {
                 $preview = $this->runner->preview($capability, $step['args']);
                 $detail = implode(', ', array_map(static fn (array $row): string => sprintf('%s %s', $row[0], $row[1]), array_slice($preview->rows, 0, 4)));
-                $text = $preview->title . ($detail !== '' ? ': ' . $detail : '');
+                $text = $preview->title.($detail !== '' ? ': '.$detail : '');
                 if (in_array($capability->risk(), [Risk::DESTRUCTIVE, Risk::ACCESS], true)) {
                     array_push($notes, ...$preview->notes);
                 }
             } else {
                 // A step that uses an earlier answer cannot be previewed yet: it is shown by what it is given.
-                $text = $capability->name() . ': ' . self::arguments($step['args']);
+                $text = $capability->name().': '.self::arguments($step['args']);
                 if (in_array($capability->risk(), [Risk::DESTRUCTIVE, Risk::ACCESS], true)) {
                     $notes[] = sprintf('Step %d cannot be undone.', $number + 1);
                 }
@@ -157,7 +156,7 @@ final class ProposeChangesTool extends Tool
             $this->repository->rollback();
             $this->recordAll($done, $failure);
 
-            return ToolResult::error(sprintf('Step "%s" (%s) failed: %s None of the changes was kept.', $failure[0]['id'], $failure[0]['capability']->name(), rtrim($failure[1], '.') . '.'));
+            return ToolResult::error(sprintf('Step "%s" (%s) failed: %s None of the changes was kept.', $failure[0]['id'], $failure[0]['capability']->name(), rtrim($failure[1], '.').'.'));
         }
 
         $this->repository->commit();
@@ -234,7 +233,7 @@ final class ProposeChangesTool extends Tool
             $parts[] = sprintf('%s: %s', $name, match (true) {
                 $reference !== null => sprintf('result of %s.%s', $reference[0], $reference[1]),
                 is_array($value) && array_is_list($value) => sprintf('%d item(s)', count($value)),
-                is_array($value) => implode('/', array_map('strval', array_slice(array_keys($value), 0, 5))),
+                is_array($value) => implode('/', array_map(strval(...), array_slice(array_keys($value), 0, 5))),
                 default => (string) $value,
             });
         }
@@ -253,7 +252,7 @@ final class ProposeChangesTool extends Tool
      * What ran is recorded once the transaction is over: the record is in the same database and must outlive a rollback.
      *
      * @param list<array{step: array<string, mixed>, args: array<string, mixed>, result: CapabilityResult}> $done
-     * @param array{0: array<string, mixed>, 1: string}|null                                              $failure
+     * @param array{0: array<string, mixed>, 1: string}|null                                                $failure
      */
     private function recordAll(array $done, ?array $failure): void
     {

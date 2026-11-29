@@ -10,11 +10,10 @@ namespace Masilia\Contracts\IbexaAi\Image;
 final readonly class ImageGenerationResult
 {
     public function __construct(
-        public string  $imageData,
-        public string  $mimeType,
+        public string $imageData,
+        public string $mimeType,
         public ?string $revisedPrompt = null,
-    )
-    {
+    ) {
     }
 
     /**

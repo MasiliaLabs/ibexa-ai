@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Tests\Lib\Ibexa\Field\Input;
 
-use Ibexa\Rest\Input\FieldTypeParser;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
+use Ibexa\Rest\Input\FieldTypeParser;
 use Masilia\IbexaAi\Ibexa\Field\Input\FieldInput;
 use Masilia\IbexaAi\Ibexa\Field\Input\FieldInputs;
 use PHPUnit\Framework\TestCase;
+use TypeError;
 
 final class FieldInputsTest extends TestCase
 {
@@ -42,7 +43,7 @@ final class FieldInputsTest extends TestCase
     public function testAHashTheFieldTypeRefusesIsHandedOverAsItIs(): void
     {
         $fieldTypes = $this->createMock(FieldTypeParser::class);
-        $fieldTypes->method('parseValue')->willThrowException(new \TypeError('not a hash of mine'));
+        $fieldTypes->method('parseValue')->willThrowException(new TypeError('not a hash of mine'));
 
         self::assertSame(['x' => 1], (new FieldInputs([], $fieldTypes))->transform($this->definition('acme_point'), ['x' => 1]));
     }

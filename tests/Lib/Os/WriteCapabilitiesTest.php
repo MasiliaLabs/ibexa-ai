@@ -9,18 +9,16 @@ use Ibexa\Contracts\Core\Repository\LanguageService;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
-use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\Content\Location;
-use Ibexa\Contracts\Core\Repository\Values\Content\VersionInfo;
 use Ibexa\Core\FieldType\Image\Value as ImageValue;
-use Masilia\IbexaAi\Ibexa\Content\Write\WriteChecks;
-use Masilia\IbexaAi\Os\Capability\Content\CreateCapability;
-use Masilia\IbexaAi\Os\Capability\Content\UpdateCapability;
 use Ibexa\Core\FieldType\ImageAsset\AssetMapper;
-use Masilia\IbexaAi\Os\Capability\Media\AddImageCapability;
 use Masilia\Contracts\IbexaAi\Content\ContentWriter;
 use Masilia\Contracts\IbexaAi\Content\Languages;
 use Masilia\Contracts\IbexaAi\Content\PublishedContent;
+use Masilia\IbexaAi\Ibexa\Content\Write\WriteChecks;
+use Masilia\IbexaAi\Os\Capability\Content\CreateCapability;
+use Masilia\IbexaAi\Os\Capability\Content\UpdateCapability;
+use Masilia\IbexaAi\Os\Capability\Media\AddImageCapability;
 use Masilia\IbexaAi\Tests\Lib\Ibexa\Content\WriteFixtures;
 use PHPUnit\Framework\TestCase;
 
@@ -48,8 +46,10 @@ final class WriteCapabilitiesTest extends TestCase
         $service->method('loadLanguages')->willReturn([]);
         $service->method('getDefaultLanguageCode')->willReturn('eng-GB');
 
-        return new class($service) implements Languages {
-            public function __construct(private readonly LanguageService $service) {}
+        return new readonly class($service) implements Languages {
+            public function __construct(private LanguageService $service)
+            {
+            }
 
             public function resolve(string $requested): ?string
             {
@@ -136,14 +136,14 @@ final class WriteCapabilitiesTest extends TestCase
         $checks = new WriteChecks(
             $this->createBlockCatalog([]),
             $repository,
-            $this->createMock(\Masilia\Contracts\IbexaAi\Site\SiteLocations::class),
-            $this->createMock(\Masilia\IbexaAi\Ibexa\Site\SiteLanguages::class),
-            new \Masilia\IbexaAi\Ibexa\Content\EnabledLanguages($this->createMock(LanguageService::class)),
+            $this->createStub(\Masilia\Contracts\IbexaAi\Site\SiteLocations::class),
+            $this->createStub(\Masilia\IbexaAi\Ibexa\Site\SiteLanguages::class),
+            new \Masilia\IbexaAi\Ibexa\Content\EnabledLanguages($this->createStub(LanguageService::class)),
             $this->emptyStore(),
-            $this->createMock(PermissionResolver::class),
+            $this->createStub(PermissionResolver::class),
             $this->config(),
         );
-        $capability = new UpdateCapability($checks, $this->createMock(ContentWriter::class), $this->languages(), $repository);
+        $capability = new UpdateCapability($checks, $this->createStub(ContentWriter::class), $this->languages(), $repository);
 
         self::assertSame('The content 9 does not exist.', $capability->validate(['content_id' => 9, 'fields' => ['title' => 'x']]));
     }
@@ -151,6 +151,6 @@ final class WriteCapabilitiesTest extends TestCase
     public function testTheCapabilitiesAreWriteOnes(): void
     {
         $checks = $this->checks();
-        self::assertSame(\Masilia\Contracts\IbexaAi\Os\Risk::WRITE, (new CreateCapability($checks, $this->createMock(ContentWriter::class), $this->languages()))->risk());
+        self::assertSame(\Masilia\Contracts\IbexaAi\Os\Risk::WRITE, (new CreateCapability($checks, $this->createStub(ContentWriter::class), $this->languages()))->risk());
     }
 }

@@ -12,7 +12,7 @@ namespace Masilia\Contracts\IbexaAi\Os;
  */
 final readonly class Preview
 {
-    public const CLOSING = 'The change runs only if you approve it.';
+    public const string CLOSING = 'The change runs only if you approve it.';
 
     /**
      * @param list<array{0: string, 1: string}> $rows  (label, value) pairs
@@ -35,7 +35,7 @@ final readonly class Preview
             $lines[] = sprintf('Note: %s', self::line($note));
         }
 
-        return implode("\n", $lines) . "\n\n" . self::CLOSING;
+        return implode("\n", $lines)."\n\n".self::CLOSING;
     }
 
     /** One line: what is shown is never able to start a new row of the card. */

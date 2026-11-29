@@ -35,9 +35,9 @@ readonly class SiteUrls
         private SiteAccessServiceInterface $siteAccesses,
         private ConfigResolverInterface $config,
         private NonAdminSiteaccessResolver $sites,
-        #[Autowire('%ibexa.site_access.groups_by_site_access%')]
+        #[Autowire(param: 'ibexa.site_access.groups_by_site_access')]
         private array $groups,
-        #[Autowire('%admin_group_name%')]
+        #[Autowire(param: 'admin_group_name')]
         private string $adminGroup,
     ) {
     }

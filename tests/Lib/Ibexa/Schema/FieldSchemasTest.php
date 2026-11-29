@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Tests\Lib\Ibexa\Schema;
 
-use Ibexa\Core\Repository\Values\ContentType\FieldDefinitionCollection;
 use PHPUnit\Framework\TestCase;
 
 final class FieldSchemasTest extends TestCase

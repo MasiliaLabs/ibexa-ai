@@ -8,11 +8,10 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Field;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use Ibexa\FieldTypeMatrix\FieldType\Value;
 use Masilia\IbexaAi\Ibexa\Field\FieldTypes;
-use Masilia\IbexaAi\Ibexa\Field\Text\FieldValueStringifier;
 
 final class MatrixStringifier implements FieldValueStringifier
 {
-    private const MAX_ROWS = 10;
+    private const int MAX_ROWS = 10;
 
     public static function getSupportedFieldTypes(): array
     {
@@ -32,7 +31,7 @@ final class MatrixStringifier implements FieldValueStringifier
             if (!isset($col['identifier'])) {
                 continue;
             }
-            $headers[(string)$col['identifier']] = (string)($col['name'] ?? $col['identifier']);
+            $headers[(string) $col['identifier']] = (string) ($col['name'] ?? $col['identifier']);
         }
 
         return $headers;
@@ -41,7 +40,7 @@ final class MatrixStringifier implements FieldValueStringifier
     public function toString(Field $field, FieldDefinition $fieldDefinition): string
     {
         $value = $field->getValue();
-        if (!($value instanceof Value)) {
+        if (!$value instanceof Value) {
             return '';
         }
 
@@ -55,12 +54,12 @@ final class MatrixStringifier implements FieldValueStringifier
             if (++$count > self::MAX_ROWS) {
                 break;
             }
-            $rowIndex++;
+            ++$rowIndex;
 
             $cellLines = [];
             foreach ($row->getCells() as $colId => $cellValue) {
                 $colName = $headerByIdentifier[$colId] ?? $colId;
-                $trimmed = trim((string)$cellValue);
+                $trimmed = trim((string) $cellValue);
                 if ($trimmed === '') {
                     continue;
                 }
@@ -71,7 +70,7 @@ final class MatrixStringifier implements FieldValueStringifier
                 continue;
             }
 
-            $blocks[] = sprintf('Row %d:', $rowIndex) . "\n" . implode("\n", $cellLines);
+            $blocks[] = sprintf('Row %d:', $rowIndex)."\n".implode("\n", $cellLines);
         }
 
         return implode("\n\n", $blocks);

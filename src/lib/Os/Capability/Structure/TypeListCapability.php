@@ -61,7 +61,7 @@ final class TypeListCapability extends TypeCapability
                     'name' => $type->getName(),
                     'container' => $type->isContainer(),
                     'groups' => array_map(static fn ($g): string => $g->identifier, $type->getContentTypeGroups()),
-                    'fields' => array_map(static fn ($f): string => $f->identifier . ':' . $f->fieldTypeIdentifier, iterator_to_array($type->getFieldDefinitions(), false)),
+                    'fields' => array_map(static fn ($f): string => $f->identifier.':'.$f->fieldTypeIdentifier, iterator_to_array($type->getFieldDefinitions(), false)),
                 ];
             }
         }

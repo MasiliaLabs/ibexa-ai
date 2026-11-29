@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Location;
 
-use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Ibexa\Contracts\Core\Repository\Repository;
-use Masilia\IbexaAi\Ibexa\Rules\LocationRules;
 use Ibexa\Contracts\Core\Repository\Values\Content\Location;
+use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
+use Masilia\IbexaAi\Ibexa\Rules\LocationRules;
 use Throwable;
 
 /**

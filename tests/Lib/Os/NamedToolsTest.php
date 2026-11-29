@@ -4,12 +4,9 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Tests\Lib\Os;
 
-use Masilia\IbexaAi\Os\Neuron\ConversationToolSearch;
 use Masilia\IbexaAi\Os\Neuron\OsAgentFactory;
-use NeuronAI\Chat\Messages\UserMessage;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use ReflectionMethod;
 
 /**
  * A model calls what it has read about. The prompt names capabilities ("site.conventions"), and a tool found at an earlier turn is
@@ -17,6 +14,8 @@ use ReflectionMethod;
  */
 final class NamedToolsTest extends TestCase
 {
+    use EveryCapability;
+
     /** @return iterable<string, array{string, string, bool}> */
     public static function texts(): iterable
     {
@@ -35,13 +34,18 @@ final class NamedToolsTest extends TestCase
         self::assertSame($named, OsAgentFactory::isNamedIn($text, $capability));
     }
 
-    use EveryCapability;
-
     public function testTheCapabilitiesThePromptNamesAreTheOnesExposed(): void
     {
-        $skill = new class() implements \Masilia\Contracts\IbexaAi\Os\Skill {
-            public function name(): string { return 'craft'; }
-            public function instructions(): string { return 'Read `site.explore`, then call `url.alias.list` and site__conventions.'; }
+        $skill = new class implements \Masilia\Contracts\IbexaAi\Os\Skill {
+            public function name(): string
+            {
+                return 'craft';
+            }
+
+            public function instructions(): string
+            {
+                return 'Read `site.explore`, then call `url.alias.list` and site__conventions.';
+            }
         };
         $prompt = \Masilia\IbexaAi\Os\Neuron\OsSystemPrompt::get([$skill]);
 
@@ -60,6 +64,6 @@ final class NamedToolsTest extends TestCase
         self::assertContains('url.alias.list', $named, 'named by a skill, with its dots');
         self::assertNotContains('url.wildcard.create', $named);
         self::assertNotContains('content.create_folder', $named);
-        self::assertLessThan(30, count($named), 'a handful of tools, not the whole pool: ' . implode(', ', $named));
+        self::assertLessThan(30, count($named), 'a handful of tools, not the whole pool: '.implode(', ', $named));
     }
 }

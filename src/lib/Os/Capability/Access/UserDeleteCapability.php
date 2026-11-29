@@ -7,6 +7,7 @@ namespace Masilia\IbexaAi\Os\Capability\Access;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Throwable;
 
 final class UserDeleteCapability extends AccessCapability
 {
@@ -49,7 +50,7 @@ final class UserDeleteCapability extends AccessCapability
     {
         try {
             $user = $this->repository->getUserService()->loadUser((int) $arguments['user_id']);
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return sprintf('There is no user %d.', (int) $arguments['user_id']);
         }
 

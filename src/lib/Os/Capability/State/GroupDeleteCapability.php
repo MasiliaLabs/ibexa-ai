@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\State;
 
-use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
+use Throwable;
 
 final class GroupDeleteCapability extends RepositoryCapability
 {
@@ -50,7 +51,7 @@ final class GroupDeleteCapability extends RepositoryCapability
     {
         try {
             $this->repository->getObjectStateService()->loadObjectStateGroupByIdentifier((string) $arguments['group']);
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return sprintf('There is no group of states "%s": see state.list.', $arguments['group']);
         }
 

@@ -28,8 +28,8 @@ final class FieldValueShapesTest extends TestCase
     /** @return iterable<string, array{string}> */
     public static function adapterTypes(): iterable
     {
-        foreach (glob(__DIR__ . '/../../../../src/lib/Ibexa/Field/Input/*Input.php') ?: [] as $file) {
-            $class = 'Masilia\\IbexaAi\\Ibexa\\Field\\Input\\' . basename($file, '.php');
+        foreach (glob(__DIR__.'/../../../../src/lib/Ibexa/Field/Input/*Input.php') ?: [] as $file) {
+            $class = 'Masilia\\IbexaAi\\Ibexa\\Field\\Input\\'.basename($file, '.php');
             $reflection = new ReflectionClass($class);
             if ($reflection->isInterface() || $reflection->isAbstract() || !$reflection->implementsInterface(FieldInput::class)) {
                 continue;
@@ -45,7 +45,7 @@ final class FieldValueShapesTest extends TestCase
     {
         $shape = FieldValueShapes::for($this->definition($type, ['options' => ['Dark'], 'columns' => [['identifier' => 'label']]]));
 
-        self::assertNotNull($shape, $type . ' has an adapter but the model is not told what to give');
+        self::assertNotNull($shape, $type.' has an adapter but the model is not told what to give');
         self::assertArrayHasKey('schema', $shape);
         self::assertNotNull($shape['example']);
     }
@@ -67,7 +67,7 @@ final class FieldValueShapesTest extends TestCase
         $branches = $shape['schema']['oneOf'] ?? [$shape['schema']];
         $accepted = array_filter($branches, static fn (array $branch): bool => SchemaValidator::validate($branch, $shape['example']) === []);
 
-        self::assertNotSame([], $accepted, $type . ': the example breaks its own schema');
+        self::assertNotSame([], $accepted, $type.': the example breaks its own schema');
     }
 
     public function testASelectionOffersItsOptionsAndAMatrixItsColumns(): void
@@ -91,7 +91,7 @@ final class FieldValueShapesTest extends TestCase
         $prompt = OsSystemPrompt::get();
 
         foreach (array_keys(FieldValueShapes::documented()) as $type) {
-            self::assertStringContainsString('`' . $type . '`', $prompt);
+            self::assertStringContainsString('`'.$type.'`', $prompt);
         }
         self::assertStringNotContainsString('{{FORMATS}}', $prompt);
         self::assertStringContainsString('Never DocBook XML', $prompt);

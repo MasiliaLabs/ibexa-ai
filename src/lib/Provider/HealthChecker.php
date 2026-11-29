@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Provider;
 
-use Masilia\IbexaAi\Provider\ProviderResolver;
-use Masilia\IbexaAi\Persistence\Repository\AiRequestLogRepository;
-use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
 use DateTimeImmutable;
+use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
+use Masilia\IbexaAi\Persistence\Repository\AiRequestLogRepository;
 
 /**
  * Banner state for a siteaccess, without calling the provider:
@@ -17,7 +16,7 @@ use DateTimeImmutable;
  */
 final readonly class HealthChecker
 {
-    private const WINDOW = 10;
+    private const int WINDOW = 10;
 
     public function __construct(
         private ProviderResolver $resolver,

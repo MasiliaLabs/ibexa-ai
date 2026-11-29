@@ -6,6 +6,7 @@ namespace Masilia\IbexaAi\Os\Capability\Access;
 
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Throwable;
 
 final class UserDescribeCapability extends AccessCapability
 {
@@ -51,7 +52,7 @@ final class UserDescribeCapability extends AccessCapability
         }
         try {
             isset($arguments['login']) ? $this->repository->getUserService()->loadUserByLogin((string) $arguments['login']) : $this->repository->getUserService()->loadUser((int) $arguments['user_id']);
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return 'There is no such user.';
         }
 

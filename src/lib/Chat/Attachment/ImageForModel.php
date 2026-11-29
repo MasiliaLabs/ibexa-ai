@@ -10,8 +10,8 @@ namespace Masilia\IbexaAi\Chat\Attachment;
  */
 final class ImageForModel
 {
-    public const MAX_SIDE = 1568;
-    public const MAX_BYTES = 1_500_000;
+    public const int MAX_SIDE = 1568;
+    public const int MAX_BYTES = 1_500_000;
 
     /**
      * @return array{data: string, mime: string}|null Null when the file cannot be read as an image

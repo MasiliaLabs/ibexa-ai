@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Masilia\Bundle\IbexaAi\DependencyInjection;
 
+use Masilia\IbexaAi\Ibexa\Field\Input\NovaSeoMetasInput;
+use Novactive\Bundle\eZSEOBundle\Core\FieldType\Metas\Type;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
-use Masilia\IbexaAi\Ibexa\Field\Input\NovaSeoMetasInput;
-use Novactive\Bundle\eZSEOBundle\Core\FieldType\Metas\Type;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 
 final class MasiliaIbexaAiExtension extends Extension implements PrependExtensionInterface
@@ -23,7 +23,7 @@ final class MasiliaIbexaAiExtension extends Extension implements PrependExtensio
                     'MasiliaIbexaAi' => [
                         'type' => 'attribute',
                         'is_bundle' => false,
-                        'dir' => __DIR__ . '/../../lib/Persistence/Entity',
+                        'dir' => __DIR__.'/../../lib/Persistence/Entity',
                         'prefix' => 'Masilia\IbexaAi\Persistence\Entity',
                         'alias' => 'MasiliaIbexaAi',
                     ],
@@ -36,7 +36,7 @@ final class MasiliaIbexaAiExtension extends Extension implements PrependExtensio
 
         $container->prependExtensionConfig('doctrine_migrations', [
             'migrations_paths' => [
-                'Masilia\\Bundle\\IbexaAi\\Migrations' => __DIR__ . '/../Migrations',
+                'Masilia\\Bundle\\IbexaAi\\Migrations' => __DIR__.'/../Migrations',
             ],
         ]);
     }
@@ -49,8 +49,8 @@ final class MasiliaIbexaAiExtension extends Extension implements PrependExtensio
         $container->setParameter('ibexa_ai.encryption_key', $config['encryption_key']);
         $container->setParameter('ibexa_ai.os.domains', $config['os']['domains']);
 
-        $container->setParameter('masilia_ibexa_ai.os_coverage_file', __DIR__ . '/../Resources/config/os_coverage.yaml');
-        $loader = new YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
+        $container->setParameter('masilia_ibexa_ai.os_coverage_file', __DIR__.'/../Resources/config/os_coverage.yaml');
+        $loader = new YamlFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));
         $loader->load('services.yaml');
 
         // The Nova SEO field is only handled when its bundle is there.

@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace Masilia\IbexaAi\Os\Capability\Access;
 
 use Ibexa\Contracts\Core\Repository\Values\User\Limitation\RoleLimitation;
+use InvalidArgumentException;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Throwable;
 
 final class AssignmentAddCapability extends AccessCapability
 {
@@ -56,13 +58,13 @@ final class AssignmentAddCapability extends AccessCapability
         }
         try {
             isset($arguments['user_id']) ? $this->repository->getUserService()->loadUser((int) $arguments['user_id']) : $this->repository->getUserService()->loadUserGroup((int) $arguments['user_group_id']);
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return 'That user or user group does not exist.';
         }
         if (isset($arguments['limitation'])) {
             try {
                 $this->roles()->getLimitationType((string) $arguments['limitation']['type']);
-            } catch (\Throwable) {
+            } catch (Throwable) {
                 return sprintf('There is no limitation "%s".', $arguments['limitation']['type']);
             }
             // The admin form: a section or subtree limitation must name at least one section or subtree.
@@ -76,7 +78,7 @@ final class AssignmentAddCapability extends AccessCapability
 
     public function preview(array $arguments): Preview
     {
-        return new Preview('Assign a role', [['Role', (string) $arguments['role']], isset($arguments['user_id']) ? ['User', $this->userLabel((int) $arguments['user_id'])] : ['User group', (string) (int) $arguments['user_group_id']], ['Limited to', isset($arguments['limitation']) ? $arguments['limitation']['type'] . ': ' . implode(', ', (array) $arguments['limitation']['values']) : 'nothing']], [self::NOTE]);
+        return new Preview('Assign a role', [['Role', (string) $arguments['role']], isset($arguments['user_id']) ? ['User', $this->userLabel((int) $arguments['user_id'])] : ['User group', (string) (int) $arguments['user_group_id']], ['Limited to', isset($arguments['limitation']) ? $arguments['limitation']['type'].': '.implode(', ', (array) $arguments['limitation']['values']) : 'nothing']], [self::NOTE]);
     }
 
     public function execute(array $arguments): CapabilityResult
@@ -85,7 +87,7 @@ final class AssignmentAddCapability extends AccessCapability
         $role = $roles->loadRoleByIdentifier((string) $arguments['role']);
         $limitation = isset($arguments['limitation']) ? $roles->getLimitationType((string) $arguments['limitation']['type'])->buildValue(array_values((array) $arguments['limitation']['values'])) : null;
         if ($limitation !== null && !$limitation instanceof RoleLimitation) {
-            throw new \InvalidArgumentException(sprintf('The limitation "%s" cannot limit a role assignment.', (string) $arguments['limitation']['type']));
+            throw new InvalidArgumentException(sprintf('The limitation "%s" cannot limit a role assignment.', (string) $arguments['limitation']['type']));
         }
         if (isset($arguments['user_id'])) {
             $roles->assignRoleToUser($role, $this->repository->getUserService()->loadUser((int) $arguments['user_id']), $limitation);

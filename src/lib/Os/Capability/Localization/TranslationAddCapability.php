@@ -6,10 +6,10 @@ namespace Masilia\IbexaAi\Os\Capability\Localization;
 
 use Ibexa\Contracts\Core\Repository\Repository;
 use Masilia\Contracts\IbexaAi\Content\ContentWriter;
-use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 use Throwable;
 
 /**
@@ -36,8 +36,8 @@ final class TranslationAddCapability extends RepositoryCapability
     public function description(): string
     {
         return 'Creates the translation and publishes a new version of the content. Give the values of the fields to translate (read the content with content.load first, '
-            . 'and translate what the user asked for); fields you leave out stay empty in the new language, and fall back to the main language when shown. '
-            . 'The language must be enabled (see localization.language.list) and the content must not already have it: to change an existing translation use content.update with its language.';
+            .'and translate what the user asked for); fields you leave out stay empty in the new language, and fall back to the main language when shown. '
+            .'The language must be enabled (see localization.language.list) and the content must not already have it: to change an existing translation use content.update with its language.';
     }
 
     public function inputSchema(): array
@@ -110,7 +110,7 @@ final class TranslationAddCapability extends RepositoryCapability
             [
                 ['Content', $name !== '' ? sprintf('%s (content %d)', $name, (int) $arguments['content_id']) : (string) (int) $arguments['content_id']],
                 ['Language', (string) $arguments['language_code']],
-                ['Fields', implode(', ', array_map('strval', array_slice(array_keys((array) ($arguments['fields'] ?? [])), 0, 14)))],
+                ['Fields', implode(', ', array_map(strval(...), array_slice(array_keys((array) ($arguments['fields'] ?? [])), 0, 14)))],
             ] + (isset($arguments['base_language_code']) ? [['Starts from', (string) $arguments['base_language_code']]] : []),
             ['A new version is published.'],
         );

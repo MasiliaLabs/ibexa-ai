@@ -19,13 +19,13 @@ final class RichTextStringifierTest extends TestCase
         $xml->loadXML('<section xmlns="http://docbook.org/ns/docbook"><title>A title</title><para>First <emphasis>word</emphasis>.</para><para>Second.</para></section>');
         $field = new Field(['value' => new Value($xml)]);
 
-        $text = (new RichTextStringifier())->toString($field, $this->createMock(FieldDefinition::class));
+        $text = (new RichTextStringifier())->toString($field, $this->createStub(FieldDefinition::class));
 
         self::assertSame('A title First word . Second.', $text);
     }
 
     public function testAnEmptyValueIsEmptyText(): void
     {
-        self::assertSame('', (new RichTextStringifier())->toString(new Field(['value' => null]), $this->createMock(FieldDefinition::class)));
+        self::assertSame('', (new RichTextStringifier())->toString(new Field(['value' => null]), $this->createStub(FieldDefinition::class)));
     }
 }

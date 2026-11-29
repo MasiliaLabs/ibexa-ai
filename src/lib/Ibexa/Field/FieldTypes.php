@@ -28,24 +28,24 @@ namespace Masilia\IbexaAi\Ibexa\Field;
  */
 final class FieldTypes
 {
-    public const STRING = 'ibexa_string';
-    public const TEXT = 'ibexa_text';
-    public const RICHTEXT = 'ibexa_richtext';
-    public const NOVASEOMETAS = 'novaseometas';
-    public const MATRIX = 'ibexa_matrix';
+    public const string STRING = 'ibexa_string';
+    public const string TEXT = 'ibexa_text';
+    public const string RICHTEXT = 'ibexa_richtext';
+    public const string NOVASEOMETAS = 'novaseometas';
+    public const string MATRIX = 'ibexa_matrix';
 
-    public const AUTHOR = 'ibexa_author';
-    public const COUNTRY = 'ibexa_country';
-    public const IMAGE = 'ibexa_image';
-    public const IMAGEASSET = 'ibexa_image_asset';
-    public const BINARYFILE = 'ibexa_binary_file';
-    public const MEDIA = 'ibexa_media';
-    public const KEYWORD = 'ibexa_keyword';
-    public const GMAPLOCATION = 'ibexa_gmap_location';
-    public const OBJECTRELATION = 'ibexa_object_relation';
-    public const OBJECTRELATIONLIST = 'ibexa_object_relation_list';
-    public const SELECTION = 'ibexa_selection';
-    public const TAGS = 'ibexa_taxonomy_entry_assignment';
+    public const string AUTHOR = 'ibexa_author';
+    public const string COUNTRY = 'ibexa_country';
+    public const string IMAGE = 'ibexa_image';
+    public const string IMAGEASSET = 'ibexa_image_asset';
+    public const string BINARYFILE = 'ibexa_binary_file';
+    public const string MEDIA = 'ibexa_media';
+    public const string KEYWORD = 'ibexa_keyword';
+    public const string GMAPLOCATION = 'ibexa_gmap_location';
+    public const string OBJECTRELATION = 'ibexa_object_relation';
+    public const string OBJECTRELATIONLIST = 'ibexa_object_relation_list';
+    public const string SELECTION = 'ibexa_selection';
+    public const string TAGS = 'ibexa_taxonomy_entry_assignment';
 
     /**
      * Field types the AI modal exposes the "AI" button on.

@@ -12,8 +12,8 @@ namespace Masilia\IbexaAi\Llm;
  */
 final class ReasoningFilter
 {
-    private const OPEN = '<think>';
-    private const CLOSE = '</think>';
+    private const string OPEN = '<think>';
+    private const string CLOSE = '</think>';
 
     private bool $inside = false;
     private string $pending = '';
@@ -33,7 +33,7 @@ final class ReasoningFilter
      */
     public function feed(string $chunk): string
     {
-        $buffer = $this->pending . $chunk;
+        $buffer = $this->pending.$chunk;
         $this->pending = '';
         $visible = '';
 
@@ -77,7 +77,7 @@ final class ReasoningFilter
 
     private function partialTagLength(string $buffer, string $tag): int
     {
-        for ($length = min(strlen($tag) - 1, strlen($buffer)); $length > 0; $length--) {
+        for ($length = min(strlen($tag) - 1, strlen($buffer)); $length > 0; --$length) {
             if (str_ends_with($buffer, substr($tag, 0, $length))) {
                 return $length;
             }

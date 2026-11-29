@@ -29,7 +29,7 @@ final class RichTextInputTest extends TestCase
         $handler = $this->createMock(InputHandlerInterface::class);
         $handler->expects(self::never())->method('fromString');
 
-        $value = (new RichTextInput($handler, $markdown))->transform($this->createMock(FieldDefinition::class), "# Title\n\nSome **text**");
+        $value = (new RichTextInput($handler, $markdown))->transform($this->createStub(FieldDefinition::class), "# Title\n\nSome **text**");
 
         self::assertInstanceOf(Value::class, $value);
         self::assertStringContainsString('md', (string) $value->xml->saveXML());
@@ -42,7 +42,7 @@ final class RichTextInputTest extends TestCase
         $handler = $this->createMock(InputHandlerInterface::class);
         $handler->expects(self::once())->method('fromString')->with(self::stringContains('<p>Hi</p>'))->willReturn($this->docbook('html'));
 
-        $value = (new RichTextInput($handler, $markdown))->transform($this->createMock(FieldDefinition::class), '<p>Hi</p>');
+        $value = (new RichTextInput($handler, $markdown))->transform($this->createStub(FieldDefinition::class), '<p>Hi</p>');
 
         self::assertInstanceOf(Value::class, $value);
     }
@@ -54,7 +54,7 @@ final class RichTextInputTest extends TestCase
         $handler = $this->createMock(InputHandlerInterface::class);
         $handler->expects(self::once())->method('fromString')->willReturn($this->docbook('mixed'));
 
-        self::assertInstanceOf(Value::class, (new RichTextInput($handler, $markdown))->transform($this->createMock(FieldDefinition::class), "first<br>second"));
+        self::assertInstanceOf(Value::class, (new RichTextInput($handler, $markdown))->transform($this->createStub(FieldDefinition::class), 'first<br>second'));
     }
 
     public function testWithoutTheMarkdownConverterPlainTextIsAParagraph(): void
@@ -62,6 +62,6 @@ final class RichTextInputTest extends TestCase
         $handler = $this->createMock(InputHandlerInterface::class);
         $handler->expects(self::once())->method('fromString')->with(self::stringContains('<p>a &amp; b</p>'))->willReturn($this->docbook('plain'));
 
-        self::assertInstanceOf(Value::class, (new RichTextInput($handler))->transform($this->createMock(FieldDefinition::class), 'a & b'));
+        self::assertInstanceOf(Value::class, (new RichTextInput($handler))->transform($this->createStub(FieldDefinition::class), 'a & b'));
     }
 }

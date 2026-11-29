@@ -13,8 +13,8 @@ use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use Ibexa\Core\Repository\Values\Content\VersionInfo;
 use Masilia\IbexaAi\Ibexa\Content\Read\ContentLoader;
-use Masilia\IbexaAi\Ibexa\Field\Text\FieldValueStringifier;
 use Masilia\IbexaAi\Ibexa\Field\Text\FieldTexts;
+use Masilia\IbexaAi\Ibexa\Field\Text\FieldValueStringifier;
 use PHPUnit\Framework\TestCase;
 
 final class ContentLoaderTest extends TestCase
@@ -55,7 +55,7 @@ final class ContentLoaderTest extends TestCase
         $repository = $this->createMock(Repository::class);
         $repository->method('getContentService')->willReturn($contentService);
 
-        $stringifier = new class() implements FieldValueStringifier {
+        $stringifier = new class implements FieldValueStringifier {
             public static function getSupportedFieldTypes(): array
             {
                 return ['ibexa_string'];
@@ -71,8 +71,8 @@ final class ContentLoaderTest extends TestCase
     }
 
     /**
-     * @param list<string> $languages
-     * @param array<string, string> $fields field identifier => value
+     * @param list<string>          $languages
+     * @param array<string, string> $fields    field identifier => value
      */
     private function content(array $languages, string $mainLanguage, array $fields): Content
     {

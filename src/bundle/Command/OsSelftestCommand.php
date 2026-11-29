@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace Masilia\Bundle\IbexaAi\Command;
 
+use Closure;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\UserService;
-use Masilia\IbexaAi\Os\Execution\CapabilityRunner;
 use Masilia\Contracts\IbexaAi\Os\Selftest\SelftestContext;
 use Masilia\Contracts\IbexaAi\Os\Selftest\SelftestScenario;
+use Masilia\IbexaAi\Os\Execution\CapabilityRunner;
+use stdClass;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -60,8 +62,8 @@ final class OsSelftestCommand extends Command
         /**
          * Runs a capability the way the assistant would (checked, typed, executed) and checks its answer.
          *
-         * @param array<string, mixed> $arguments
-         * @param callable(array<string, mixed>): ?string $check Returns what is wrong with the answer data
+         * @param array<string, mixed>                    $arguments
+         * @param callable(array<string, mixed>): ?string $check     Returns what is wrong with the answer data
          */
         $step = function (string $label, string $capability, array $arguments, ?callable $check = null, ?string $remember = null, bool $refused = false) use (&$contents, &$failed, &$answers, &$expectedRefusals, $io): void {
             [$cap, $typed, $problem] = $this->runner->prepare($capability, $arguments);
@@ -79,7 +81,7 @@ final class OsSelftestCommand extends Command
             $result = $this->runner->run($cap, $typed, false);
             if ($refused) {
                 ++$expectedRefusals;
-                $io->writeln($result->success ? ' <error>FAIL</error> ' . $label . ': it was allowed' : sprintf(' <info>ok</info>   %s (%s)', $label, $result->message));
+                $io->writeln($result->success ? ' <error>FAIL</error> '.$label.': it was allowed' : sprintf(' <info>ok</info>   %s (%s)', $label, $result->message));
                 $failed += $result->success ? 1 : 0;
 
                 return;
@@ -110,7 +112,7 @@ final class OsSelftestCommand extends Command
                 $step('the Markdown became text of the field', 'content.load', ['content_id' => $answers['md']['content_id']], static function (array $d): ?string {
                     $text = json_encode($d['fields'] ?? [], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
 
-                    return str_contains($text, 'bold') && !str_contains($text, '**') && !str_contains($text, '# Title') ? null : 'the Markdown was not converted: ' . $text;
+                    return str_contains($text, 'bold') && !str_contains($text, '**') && !str_contains($text, '# Title') ? null : 'the Markdown was not converted: '.$text;
                 });
             }
             $a = $answers['a'] ?? [];
@@ -143,8 +145,8 @@ final class OsSelftestCommand extends Command
             array_push($contents, ...$this->subtreeContentIds((int) ($answers['subtree']['location_id'] ?? 0)));
             $step('a folder without its name is refused by Ibexa\'s validation, before anything is written', 'content.create', ['content_type' => 'folder', 'parent_location_id' => $a['location_id'], 'fields' => ['name' => ' ', 'short_name' => 'x']], null, null, true);
             $step('nothing holds A in a relation field: unlinking it changes nothing', 'relations.unlink', ['content_id' => $a['content_id']], static fn (array $d): ?string => ($d['unlinked_from'] ?? null) === [] ? null : 'something was unlinked');
-            $step('the address of A is the one a visitor uses, on a front siteaccess', 'url.alias.list', ['location_id' => $a['location_id']], static fn (array $d): ?string => ($d['urls'] ?? []) !== [] && !array_key_exists('admin_urls', $d) && str_starts_with((string) $d['urls'][0]['url'], 'http') && !str_contains((string) $d['urls'][0]['url'], 'admin') ? null : 'no usable address: ' . json_encode($d['urls'] ?? []));
-            $step('the admin address is only given when asked for, and is on an admin siteaccess', 'url.alias.list', ['location_id' => $a['location_id'], 'admin' => true], static fn (array $d): ?string => ($d['admin_urls'] ?? []) !== [] && str_contains((string) $d['admin_urls'][0]['url'], 'admin') ? null : 'no admin address: ' . json_encode($d['admin_urls'] ?? []));
+            $step('the address of A is the one a visitor uses, on a front siteaccess', 'url.alias.list', ['location_id' => $a['location_id']], static fn (array $d): ?string => ($d['urls'] ?? []) !== [] && !array_key_exists('admin_urls', $d) && str_starts_with((string) $d['urls'][0]['url'], 'http') && !str_contains((string) $d['urls'][0]['url'], 'admin') ? null : 'no usable address: '.json_encode($d['urls'] ?? []));
+            $step('the admin address is only given when asked for, and is on an admin siteaccess', 'url.alias.list', ['location_id' => $a['location_id'], 'admin' => true], static fn (array $d): ?string => ($d['admin_urls'] ?? []) !== [] && str_contains((string) $d['admin_urls'][0]['url'], 'admin') ? null : 'no admin address: '.json_encode($d['admin_urls'] ?? []));
             $step('a root cannot be moved', 'location.move', ['location_id' => 1, 'new_parent_location_id' => $parent], null, null, true);
             $step('a root cannot be copied with its subtree', 'location.copy_subtree', ['location_id' => 1, 'target_parent_location_id' => $parent], null, null, true);
             $step('hide A everywhere', 'content.set_visibility', ['content_id' => $a['content_id'], 'visible' => false]);
@@ -170,7 +172,7 @@ final class OsSelftestCommand extends Command
             $this->access($step, $answers, $stamp, $io);
 
             $context = new SelftestContext(
-                \Closure::fromCallable($step),
+                Closure::fromCallable($step),
                 function () use (&$answers): array {
                     return $answers;
                 },
@@ -228,21 +230,20 @@ final class OsSelftestCommand extends Command
 
     private function sectionIdentifier(string $stamp): string
     {
-        return 'selftest_' . $stamp;
+        return 'selftest_'.$stamp;
     }
 
     /**
      * Sections, states, languages and the user's own spaces, on the content A.
      *
-     * @param callable $step
      * @param array<string, array<string, mixed>> $answers
      */
     private function domains(callable $step, array &$answers, int|string $contentId, string $stamp): void
     {
         $section = $this->sectionIdentifier($stamp);
-        $step('create a section', 'section.create', ['identifier' => $section, 'name' => 'Selftest ' . $stamp], null, 'section');
+        $step('create a section', 'section.create', ['identifier' => $section, 'name' => 'Selftest '.$stamp], null, 'section');
         $sectionId = (int) ($answers['section']['section_id'] ?? 0);
-        $step('rename the section', 'section.update', ['section_id' => $sectionId, 'name' => 'Selftest renamed ' . $stamp]);
+        $step('rename the section', 'section.update', ['section_id' => $sectionId, 'name' => 'Selftest renamed '.$stamp]);
         $step('put A in the section', 'section.assign', ['section_id' => $sectionId, 'content_id' => $contentId]);
         $step('the section holds A', 'section.list', [], static fn (array $d): ?string => array_filter($d['sections'], static fn (array $s): bool => $s['section_id'] === $sectionId && $s['contents'] === 1) !== [] ? null : 'the section does not hold exactly A', 'sections');
         $step('a used section cannot be deleted', 'section.delete', ['section_id' => $sectionId], null, null, true);
@@ -280,7 +281,7 @@ final class OsSelftestCommand extends Command
         $step('a translation cannot start from a language the content lacks', 'localization.translation.add', ['content_id' => $contentId, 'language_code' => 'tst-ZZ', 'base_language_code' => 'ara-MA'], null, null, true);
         $step('translate A into it, starting from its own language', 'localization.translation.add', ['content_id' => $contentId, 'language_code' => 'tst-ZZ', 'base_language_code' => 'eng-GB', 'fields' => ['name' => 'Selftest translated']]);
         $step('A cannot be translated twice into it', 'localization.translation.add', ['content_id' => $contentId, 'language_code' => 'tst-ZZ', 'fields' => ['name' => 'Again']], null, null, true);
-        $step('an empty translation is refused', 'localization.translation.add', ['content_id' => $contentId, 'language_code' => 'tst-ZZ', 'fields' => new \stdClass()], null, null, true);
+        $step('an empty translation is refused', 'localization.translation.add', ['content_id' => $contentId, 'language_code' => 'tst-ZZ', 'fields' => new stdClass()], null, null, true);
         $step('remove the translation', 'localization.translation.remove', ['content_id' => $contentId, 'language_code' => 'tst-ZZ']);
         $step('disable the language', 'localization.language.update', ['language_code' => 'tst-ZZ', 'enabled' => false]);
         $step('a disabled language takes no translation', 'localization.translation.add', ['content_id' => $contentId, 'language_code' => 'tst-ZZ', 'fields' => ['name' => 'No']], null, null, true);
@@ -293,14 +294,14 @@ final class OsSelftestCommand extends Command
         // Where A is now (the swap moved contents between locations).
         $step('where A is', 'location.list', ['content_id' => $contentId], null, 'where');
         $locationId = (int) ($answers['where']['locations'][0]['location_id'] ?? 0);
-        $path = '/selftest-' . $stamp;
+        $path = '/selftest-'.$stamp;
         $step('add a custom URL to A', 'url.alias.add', ['location_id' => $locationId, 'path' => $path, 'language_code' => 'eng-GB'], null, 'alias');
         $step('the same URL cannot be added twice', 'url.alias.add', ['location_id' => $locationId, 'path' => $path, 'language_code' => 'eng-GB'], null, null, true);
         $step('the URL is listed as custom', 'url.alias.list', ['location_id' => $locationId], static fn (array $d): ?string => array_filter($d['aliases'], static fn (array $a): bool => $a['custom'] && str_contains($a['path'], 'selftest-')) !== [] ? null : 'not listed');
         $step('a system alias cannot be removed', 'url.alias.remove', ['alias_id' => $this->systemAliasId($locationId)], null, null, true);
         $step('remove the custom URL', 'url.alias.remove', ['alias_id' => $answers['alias']['alias_id'] ?? 'none']);
 
-        $step('create a wildcard', 'url.wildcard.create', ['source_url' => '/selftest-old-' . $stamp . '/*', 'destination_url' => '/selftest-new-' . $stamp . '/{1}', 'forward' => true], null, 'wildcard');
+        $step('create a wildcard', 'url.wildcard.create', ['source_url' => '/selftest-old-'.$stamp.'/*', 'destination_url' => '/selftest-new-'.$stamp.'/{1}', 'forward' => true], null, 'wildcard');
         $step('change the wildcard', 'url.wildcard.update', ['wildcard_id' => $answers['wildcard']['wildcard_id'] ?? 0, 'forward' => false]);
         $step('the wildcard is listed, as a rewrite', 'url.wildcard.list', [], static fn (array $d): ?string => array_filter($d['wildcards'], static fn (array $w): bool => str_contains($w['source_url'], 'selftest-old-') && !$w['forward']) !== [] ? null : 'not listed as a rewrite');
         $step('delete the wildcard', 'url.wildcard.delete', ['wildcard_id' => $answers['wildcard']['wildcard_id'] ?? 0]);
@@ -334,7 +335,6 @@ final class OsSelftestCommand extends Command
      * Roles, policies, assignments and users, on a throwaway user group. Skipped when the access domain is turned off
      * (it is off by default): turn it on with masilia_ibexa_ai.os.domains.access to test it.
      *
-     * @param callable                            $step
      * @param array<string, array<string, mixed>> $answers
      */
     private function access(callable $step, array &$answers, string $stamp, SymfonyStyle $io): void
@@ -346,23 +346,23 @@ final class OsSelftestCommand extends Command
             return;
         }
 
-        $role = 'selftest_role_' . $stamp;
-        $renamed = $role . '_renamed';
-        $copy = $role . '_copy';
-        $login = 'selftest_' . $stamp;
+        $role = 'selftest_role_'.$stamp;
+        $renamed = $role.'_renamed';
+        $copy = $role.'_copy';
+        $login = 'selftest_'.$stamp;
         $users = $this->repository->getUserService();
 
         // The throwaway group the role is assigned to and the user goes in (users and groups are made directly: the assistant
         // makes users, not groups).
         $groupStruct = $users->newUserGroupCreateStruct('eng-GB');
-        $groupStruct->setField('name', 'Selftest group ' . $stamp);
+        $groupStruct->setField('name', 'Selftest group '.$stamp);
         $group = $users->createUserGroup($groupStruct, $users->loadUserGroup(4));
         $groupId = $group->id;
 
         $limits = ['Section' => [1]];
         $step('create a role', 'access.role.create', ['name' => $role, 'policies' => [['module' => 'content', 'function' => 'read'], ['module' => 'content', 'function' => 'create', 'limitations' => $limits]]]);
         $step('a role with that name exists', 'access.role.create', ['name' => $role], null, null, true);
-        $step('an unknown policy is refused', 'access.role.create', ['name' => $role . '_x', 'policies' => [['module' => 'nope', 'function' => 'nope']]], null, null, true);
+        $step('an unknown policy is refused', 'access.role.create', ['name' => $role.'_x', 'policies' => [['module' => 'nope', 'function' => 'nope']]], null, null, true);
         $step('the role is listed', 'access.role.list', [], static fn (array $d): ?string => in_array($role, array_column($d['roles'], 'name'), true) ? null : 'not listed');
         $step('describe the role', 'access.role.describe', ['role' => $role], static fn (array $d): ?string => count($d['policies']) === 2 && array_filter($d['policies'], static fn (array $p): bool => $p['function'] === 'create' && $p['limitations'] === ['Section' => [1]]) !== [] ? null : 'unexpected policies', 'described');
         $createId = 0;
@@ -380,7 +380,7 @@ final class OsSelftestCommand extends Command
             }
         }
         $step('widen a policy', 'access.policy.update', ['role' => $role, 'policy_id' => $createId, 'limitations' => ['Section' => [1, 2]]]);
-        $step('the policies are as set', 'access.role.describe', ['role' => $role], static fn (array $d): ?string => count($d['policies']) === 3 && array_filter($d['policies'], static fn (array $p): bool => $p['function'] === 'create' && $p['limitations'] === ['Section' => [1, 2]]) !== [] ? null : 'unexpected policies: ' . json_encode($d['policies']), 'described');
+        $step('the policies are as set', 'access.role.describe', ['role' => $role], static fn (array $d): ?string => count($d['policies']) === 3 && array_filter($d['policies'], static fn (array $p): bool => $p['function'] === 'create' && $p['limitations'] === ['Section' => [1, 2]]) !== [] ? null : 'unexpected policies: '.json_encode($d['policies']), 'described');
         $editId = 0;
         foreach ($answers['described']['policies'] ?? [] as $policy) {
             if ($policy['function'] === 'edit') {
@@ -392,11 +392,11 @@ final class OsSelftestCommand extends Command
         $step('rename the role', 'access.role.update', ['role' => $role, 'new_name' => $renamed]);
         $step('copy the role', 'access.role.copy', ['role' => $renamed, 'new_name' => $copy]);
         $step('assign the role to the group', 'access.assignment.add', ['role' => $renamed, 'user_group_id' => $groupId, 'limitation' => ['type' => 'Section', 'values' => ['1']]], null, 'assignment');
-        $step('the assignment is described', 'access.role.describe', ['role' => $renamed], static fn (array $d): ?string => count($d['assignments']) === 1 && $d['assignments'][0]['user_group_id'] === $groupId ? null : 'unexpected assignments: ' . json_encode($d['assignments']));
+        $step('the assignment is described', 'access.role.describe', ['role' => $renamed], static fn (array $d): ?string => count($d['assignments']) === 1 && $d['assignments'][0]['user_group_id'] === $groupId ? null : 'unexpected assignments: '.json_encode($d['assignments']));
 
-        $step('create a user', 'access.user.create', ['login' => $login, 'email' => $login . '@example.org', 'first_name' => 'Self', 'last_name' => 'Test', 'user_group_id' => $groupId], null, 'user');
+        $step('create a user', 'access.user.create', ['login' => $login, 'email' => $login.'@example.org', 'first_name' => 'Self', 'last_name' => 'Test', 'user_group_id' => $groupId], null, 'user');
         $step('that login is taken', 'access.user.create', ['login' => $login, 'email' => 'other@example.org', 'first_name' => 'A', 'last_name' => 'B', 'user_group_id' => $groupId], null, null, true);
-        $step('describe the user, with the role of the group', 'access.user.describe', ['login' => $login], static fn (array $d): ?string => in_array($renamed, $d['roles'], true) && $d['enabled'] ? null : 'roles: ' . implode(',', $d['roles']));
+        $step('describe the user, with the role of the group', 'access.user.describe', ['login' => $login], static fn (array $d): ?string => in_array($renamed, $d['roles'], true) && $d['enabled'] ? null : 'roles: '.implode(',', $d['roles']));
         $step('lock the account', 'access.user.update', ['user_id' => $answers['user']['user_id'] ?? 0, 'enabled' => false, 'first_name' => 'Renamed']);
         $step('the account is locked', 'access.user.describe', ['user_id' => $answers['user']['user_id'] ?? 0], static fn (array $d): ?string => $d['enabled'] ? 'still enabled' : null);
         $step('you cannot lock your own account', 'access.user.update', ['user_id' => $this->repository->getPermissionResolver()->getCurrentUserReference()->getUserId(), 'enabled' => false], null, null, true);
@@ -416,15 +416,15 @@ final class OsSelftestCommand extends Command
         $users = $this->repository->getUserService();
         $roles = $this->repository->getRoleService();
         $attempts = [
-            fn () => $users->deleteUser($users->loadUserByLogin('selftest_' . $stamp)),
+            fn () => $users->deleteUser($users->loadUserByLogin('selftest_'.$stamp)),
         ];
         foreach ($users->loadSubUserGroups($users->loadUserGroup(4), 0, 200) as $group) {
-            if ($group->getName() === 'Selftest group ' . $stamp) {
+            if ($group->getName() === 'Selftest group '.$stamp) {
                 $attempts[] = fn () => $users->deleteUserGroup($group);
             }
         }
         foreach ($roles->loadRoles() as $role) {
-            if (str_starts_with($role->identifier, 'selftest_role_' . $stamp)) {
+            if (str_starts_with($role->identifier, 'selftest_role_'.$stamp)) {
                 $attempts[] = fn () => $roles->deleteRole($role);
             }
         }
@@ -440,14 +440,13 @@ final class OsSelftestCommand extends Command
     /**
      * Content types: a group, a type with fields, its changes, a content of it, and their deletion.
      *
-     * @param callable                             $step
-     * @param array<string, array<string, mixed>>  $answers
-     * @param list<int>                            $contents
+     * @param array<string, array<string, mixed>> $answers
+     * @param list<int>                           $contents
      */
     private function structure(callable $step, array &$answers, array &$contents, int $parent, string $stamp, SymfonyStyle $io): void
     {
-        $group = 'selftest_' . $stamp;
-        $type = 'selftest_type_' . $stamp;
+        $group = 'selftest_'.$stamp;
+        $type = 'selftest_type_'.$stamp;
         $fieldIds = static fn (array $d): array => array_column($d['fields'], 'identifier');
 
         $step('create a group of types', 'structure.group.create', ['identifier' => $group]);
@@ -458,11 +457,11 @@ final class OsSelftestCommand extends Command
             ['identifier' => 'title', 'field_type' => 'ibexa_string', 'name' => 'Title', 'required' => true],
             ['identifier' => 'body', 'field_type' => 'ibexa_text', 'name' => 'Body'],
         ]]);
-        $step('describe it', 'structure.type.describe', ['type' => $type], static fn (array $d): ?string => $fieldIds($d) === ['title', 'body'] && $d['name_schema'] === '<title>' && $d['container'] ? null : 'unexpected fields or schema: ' . implode(',', $fieldIds($d)));
+        $step('describe it', 'structure.type.describe', ['type' => $type], static fn (array $d): ?string => $fieldIds($d) === ['title', 'body'] && $d['name_schema'] === '<title>' && $d['container'] ? null : 'unexpected fields or schema: '.implode(',', $fieldIds($d)));
         $step('add a field', 'structure.field.add', ['type' => $type, 'field' => ['identifier' => 'summary', 'field_type' => 'ibexa_text', 'name' => 'Summary']]);
         $step('the same field cannot be added twice', 'structure.field.add', ['type' => $type, 'field' => ['identifier' => 'summary', 'field_type' => 'ibexa_text']], null, null, true);
         $step('reorder the fields', 'structure.field.reorder', ['type' => $type, 'order' => ['body']]);
-        $step('the order changed', 'structure.type.describe', ['type' => $type], static fn (array $d): ?string => $fieldIds($d) === ['body', 'title', 'summary'] ? null : 'order is ' . implode(',', $fieldIds($d)));
+        $step('the order changed', 'structure.type.describe', ['type' => $type], static fn (array $d): ?string => $fieldIds($d) === ['body', 'title', 'summary'] ? null : 'order is '.implode(',', $fieldIds($d)));
         $step('remove a field', 'structure.field.remove', ['type' => $type, 'field' => 'summary']);
         $step('a missing field cannot be removed', 'structure.field.remove', ['type' => $type, 'field' => 'summary'], null, null, true);
         $step('rename the type', 'structure.type.update', ['type' => $type, 'name' => 'Selftest renamed']);
@@ -484,7 +483,7 @@ final class OsSelftestCommand extends Command
         $step('the type is listed in its group', 'structure.type.list', ['group' => $group], static fn (array $d): ?string => count($d['types']) === 1 && $d['types'][0]['fields'] === ['body:ibexa_text', 'title:ibexa_string'] ? null : 'unexpected list');
         $step('a non-empty group cannot be deleted', 'structure.group.delete', ['group' => $group], null, null, true);
 
-        $contents[] = $this->createContentOfType($type, $parent, 'Selftest content ' . $stamp);
+        $contents[] = $this->createContentOfType($type, $parent, 'Selftest content '.$stamp);
         $step('a used type cannot be deleted', 'structure.type.delete', ['type' => $type], null, null, true);
         $step('copy the type', 'structure.type.copy', ['type' => $type], null, 'typecopy');
         $step('delete the copy', 'structure.type.delete', ['type' => $answers['typecopy']['type'] ?? 'none']);
@@ -530,7 +529,7 @@ final class OsSelftestCommand extends Command
                 $types->deleteContentTypeGroup($types->loadContentTypeGroupByIdentifier($identifier));
             },
             function () use ($types, $stamp): void {
-                $copy = $types->loadContentTypeByIdentifier('copy_of_selftest_type_' . $stamp);
+                $copy = $types->loadContentTypeByIdentifier('copy_of_selftest_type_'.$stamp);
                 $types->deleteContentType($copy);
             },
             fn () => $this->repository->getSectionService()->deleteSection($this->repository->getSectionService()->loadSectionByIdentifier($identifier)),
@@ -539,7 +538,7 @@ final class OsSelftestCommand extends Command
         ];
         $wildcards = $this->repository->getURLWildcardService();
         foreach ($wildcards->loadAll(0, 500) as $wildcard) {
-            if (str_starts_with($wildcard->sourceUrl, '/selftest-old-' . $stamp)) {
+            if (str_starts_with($wildcard->sourceUrl, '/selftest-old-'.$stamp)) {
                 $attempts[] = fn () => $wildcards->remove($wildcard);
             }
         }

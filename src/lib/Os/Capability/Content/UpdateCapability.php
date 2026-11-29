@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Content;
 
+use Ibexa\AdminUi\Specification\Content\ContentDraftHasConflict;
 use Ibexa\Contracts\Core\Repository\Repository;
-use Masilia\IbexaAi\Ibexa\Content\Write\WriteChecks;
 use Masilia\Contracts\IbexaAi\Content\ContentWriter;
 use Masilia\Contracts\IbexaAi\Content\Languages;
-use Ibexa\AdminUi\Specification\Content\ContentDraftHasConflict;
 use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Ibexa\Content\Write\WriteChecks;
 use Throwable;
 
 final class UpdateCapability extends AbstractCapability
@@ -38,9 +38,9 @@ final class UpdateCapability extends AbstractCapability
     public function description(): string
     {
         return 'Sets the given fields of an existing content in one language and publishes the new version. Only the fields given change. '
-            . 'Without a language, the content is changed in its own main language. To write a translation that does not exist yet, '
-            . 'give the language: it is created, and the other languages are left as they are. Field values follow the formats of the '
-            . 'content type (read the content first to see them).';
+            .'Without a language, the content is changed in its own main language. To write a translation that does not exist yet, '
+            .'give the language: it is created, and the other languages are left as they are. Field values follow the formats of the '
+            .'content type (read the content first to see them).';
     }
 
     public function inputSchema(): array
@@ -90,7 +90,7 @@ final class UpdateCapability extends AbstractCapability
         return new Preview('Update content', [
             ['Content', $name !== '' ? sprintf('%s (%d)', $name, $id) : (string) $id],
             ['Language', isset($arguments['language']) ? (string) $arguments['language'] : 'its own language'],
-            ['Fields', implode(', ', array_map('strval', array_keys((array) $arguments['fields'])))],
+            ['Fields', implode(', ', array_map(strval(...), array_keys((array) $arguments['fields'])))],
         ], $notes);
     }
 
@@ -132,7 +132,7 @@ final class UpdateCapability extends AbstractCapability
             return CapabilityResult::error(sprintf('Update of content %d failed: %s', $id, $e->getMessage()));
         }
 
-        return CapabilityResult::ok(sprintf('%s content %d', self::flag($arguments, 'publish', true) ? 'Updated' : 'Saved a draft of', $id) . (self::flag($arguments, 'publish', true) ? '' : ': publish it with content.publish'), [
+        return CapabilityResult::ok(sprintf('%s content %d', self::flag($arguments, 'publish', true) ? 'Updated' : 'Saved a draft of', $id).(self::flag($arguments, 'publish', true) ? '' : ': publish it with content.publish'), [
             'content_id' => $published->getId(),
             'version_no' => $published->getVersionInfo()->getVersionNo(),
         ]);

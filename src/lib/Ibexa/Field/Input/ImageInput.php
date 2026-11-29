@@ -6,10 +6,9 @@ namespace Masilia\IbexaAi\Ibexa\Field\Input;
 
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use Ibexa\Core\FieldType\Image\Value as ImageValue;
-use Masilia\IbexaAi\Ibexa\Field\Input\FieldInput;
+use Masilia\Contracts\IbexaAi\Image\ImageGenerator;
 use Masilia\IbexaAi\Ibexa\Media\ImageFileHelper;
 use Masilia\IbexaAi\Ibexa\Media\TempFileRegistry;
-use Masilia\Contracts\IbexaAi\Image\ImageGenerator;
 use Psr\Log\LoggerInterface;
 use Throwable;
 

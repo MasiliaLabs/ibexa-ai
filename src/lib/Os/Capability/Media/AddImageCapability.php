@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Media;
 
+use Ibexa\Contracts\Core\Repository\PermissionResolver;
 use Ibexa\Core\FieldType\Image\Value as ImageValue;
 use Ibexa\Core\FieldType\ImageAsset\AssetMapper;
-use Ibexa\Contracts\Core\Repository\PermissionResolver;
-use Masilia\IbexaAi\Chat\Attachment\AttachmentStore;
-use Masilia\IbexaAi\Ibexa\Content\Write\WriteChecks;
 use Masilia\Contracts\IbexaAi\Content\Languages;
 use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Chat\Attachment\AttachmentStore;
+use Masilia\IbexaAi\Ibexa\Content\Write\WriteChecks;
 use Throwable;
 
 final class AddImageCapability extends AbstractCapability
@@ -40,8 +40,8 @@ final class AddImageCapability extends AbstractCapability
     public function description(): string
     {
         return 'Adds an image the user attached (its id is in the <attachment-image> tag of the message) to the media library, where the admin puts the images it uploads: '
-            . 'the folder and the content type are the ones the project configured for image assets (fieldtypes.ibexa_image_asset.mappings). '
-            . 'The title is the name of the content (by default the file name without its extension). The answer has content_id and location_id.';
+            .'the folder and the content type are the ones the project configured for image assets (fieldtypes.ibexa_image_asset.mappings). '
+            .'The title is the name of the content (by default the file name without its extension). The answer has content_id and location_id.';
     }
 
     public function inputSchema(): array

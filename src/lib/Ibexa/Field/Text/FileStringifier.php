@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Ibexa\Field\Text;
 
-use Ibexa\AdminUi\Form\DataTransformer\FieldType\ImageValueTransformer;
 use Ibexa\Contracts\Core\Repository\Values\Content\Field;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use Masilia\IbexaAi\Ibexa\Field\FieldTypes;
-use Masilia\IbexaAi\Ibexa\Field\Text\FieldValueStringifier;
 
 final class FileStringifier implements FieldValueStringifier
 {
@@ -29,6 +27,6 @@ final class FileStringifier implements FieldValueStringifier
 
         $alternativeText = property_exists($value, 'alternativeText') && is_string($value->alternativeText) ? $value->alternativeText : '';
 
-        return $alternativeText !== '' ? $fileName . ' (alt: ' . $alternativeText . ')' : $fileName;
+        return $alternativeText !== '' ? $fileName.' (alt: '.$alternativeText.')' : $fileName;
     }
 }
