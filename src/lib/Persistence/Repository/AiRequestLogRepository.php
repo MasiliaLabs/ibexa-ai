@@ -84,6 +84,6 @@ class AiRequestLogRepository extends ServiceEntityRepository
             ->getQuery()
             ->getScalarResult();
 
-        return array_map(static fn (array $row): bool => (bool) $row['success'], $rows);
+        return array_values(array_map(static fn (array $row): bool => (bool) $row['success'], $rows));
     }
 }

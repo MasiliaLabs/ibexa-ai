@@ -62,7 +62,7 @@ final class WildcardUpdateCapability extends RepositoryCapability
 
     public function preview(array $arguments): Preview
     {
-        return new Preview('Update a URL wildcard', array_values(array_filter([['Wildcard', (string) (int) $arguments['wildcard_id']], isset($arguments['source_url']) ? ['Pattern', (string) $arguments['source_url']] : null, isset($arguments['destination_url']) ? ['Goes to', (string) $arguments['destination_url']] : null, isset($arguments['forward']) ? ['Redirect', $arguments['forward'] ? 'yes' : 'no (rewrite)'] : null])));
+        return new Preview('Update a URL wildcard', array_values(array_filter([['Wildcard', (string) (int) $arguments['wildcard_id']], isset($arguments['source_url']) ? ['Pattern', (string) $arguments['source_url']] : null, isset($arguments['destination_url']) ? ['Goes to', (string) $arguments['destination_url']] : null, isset($arguments['forward']) ? ['Redirect', self::flag($arguments, 'forward') ? 'yes' : 'no (rewrite)'] : null])));
     }
 
     public function execute(array $arguments): CapabilityResult

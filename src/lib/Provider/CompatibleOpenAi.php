@@ -13,9 +13,7 @@ use NeuronAI\Providers\OpenAILike;
  */
 final class CompatibleOpenAi extends OpenAILike
 {
-    /**
-     * @param array<string, mixed> $message
-     */
+    /** @param array<mixed, mixed> $message */
     protected function createAssistantMessage(array $message): AssistantMessage
     {
         return new AssistantMessage($message['content'] ?? '');

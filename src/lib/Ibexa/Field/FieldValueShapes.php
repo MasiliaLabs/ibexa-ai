@@ -104,7 +104,7 @@ final class FieldValueShapes
      */
     private static function matrix(array $columns): array
     {
-        $identifiers = array_values(array_filter(array_map(static fn (array $column): string => (string) ($column['identifier'] ?? ''), $columns)));
+        $identifiers = array_values(array_filter(array_map(static fn (array $column): string => (string) ($column['identifier'] ?? ''), $columns), static fn (string $identifier): bool => $identifier !== ''));
         $row = array_fill_keys($identifiers, 'text');
 
         return [

@@ -48,7 +48,7 @@ final class WildcardCreateCapability extends RepositoryCapability
 
     public function preview(array $arguments): Preview
     {
-        return new Preview('Create a URL wildcard', [['Pattern', (string) $arguments['source_url']], ['Goes to', (string) $arguments['destination_url']], ['Redirect', ($arguments['forward'] ?? false) ? 'yes' : 'no (rewrite)']]);
+        return new Preview('Create a URL wildcard', [['Pattern', (string) $arguments['source_url']], ['Goes to', (string) $arguments['destination_url']], ['Redirect', self::flag($arguments, 'forward') ? 'yes' : 'no (rewrite)']]);
     }
 
     public function execute(array $arguments): CapabilityResult

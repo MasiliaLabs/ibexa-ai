@@ -6,7 +6,7 @@ namespace Masilia\Bundle\IbexaAi\Command;
 
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
 use Ibexa\Contracts\Core\Repository\Repository;
-use Ibexa\Core\Repository\Values\User\UserReference;
+use Ibexa\Contracts\Core\Repository\UserService;
 use Masilia\IbexaAi\Os\Execution\CapabilityRunner;
 use Masilia\Contracts\IbexaAi\Os\Selftest\SelftestContext;
 use Masilia\Contracts\IbexaAi\Os\Selftest\SelftestScenario;
@@ -30,6 +30,7 @@ final class OsSelftestCommand extends Command
         private readonly CapabilityRunner $runner,
         private readonly Repository $repository,
         private readonly PermissionResolver $permissions,
+        private readonly UserService $users,
         /** @var iterable<SelftestScenario> The steps that packages on the OS add for their own capabilities */
         #[AutowireIterator('masilia.ibexa_ai.selftest')]
         private readonly iterable $scenarios = [],
@@ -48,7 +49,8 @@ final class OsSelftestCommand extends Command
     {
         $io = new SymfonyStyle($input, $output);
         $parent = (int) $input->getArgument('parent_location_id');
-        $this->permissions->setCurrentUserReference(new UserReference((int) $input->getOption('user')));
+        // A user loaded through the API is a user reference: no need for Ibexa's internal implementation of one.
+        $this->permissions->setCurrentUserReference($this->users->loadUser((int) $input->getOption('user')));
 
         $contents = [];
         $failed = 0;
@@ -105,7 +107,11 @@ final class OsSelftestCommand extends Command
             $step('create folder B', 'content.create', ['content_type' => 'folder', 'parent_location_id' => $parent, 'fields' => ['name' => "Selftest B $stamp"]], null, 'b');
             $step('a folder with a Markdown description is written as rich text', 'content.create', ['content_type' => 'folder', 'parent_location_id' => $parent, 'fields' => ['name' => "Selftest MD $stamp", 'description' => "# Title\n\nSome **bold** words"]], null, 'md');
             if (isset($answers['md']['content_id'])) {
-                $step('the Markdown became text of the field', 'content.load', ['content_id' => $answers['md']['content_id']], static fn (array $d): ?string => (($text = json_encode($d['fields'] ?? [], JSON_UNESCAPED_UNICODE) ?: '') !== '' && str_contains($text, 'bold') && !str_contains($text, '**') && !str_contains($text, '# Title')) ? null : 'the Markdown was not converted: ' . json_encode($d['fields'] ?? []));
+                $step('the Markdown became text of the field', 'content.load', ['content_id' => $answers['md']['content_id']], static function (array $d): ?string {
+                    $text = json_encode($d['fields'] ?? [], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+
+                    return str_contains($text, 'bold') && !str_contains($text, '**') && !str_contains($text, '# Title') ? null : 'the Markdown was not converted: ' . $text;
+                });
             }
             $a = $answers['a'] ?? [];
             $b = $answers['b'] ?? [];
@@ -516,7 +522,7 @@ final class OsSelftestCommand extends Command
         $identifier = $this->sectionIdentifier($stamp);
         $types = $this->repository->getContentTypeService();
         $attempts = [
-            function () use ($types, $identifier, $stamp): void {
+            function () use ($types, $identifier): void {
                 // The type, and the copies of it that a failed run may have left.
                 foreach ($types->loadContentTypes($types->loadContentTypeGroupByIdentifier($identifier)) as $type) {
                     $types->deleteContentType($type);

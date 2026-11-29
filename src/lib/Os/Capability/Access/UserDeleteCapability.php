@@ -53,7 +53,7 @@ final class UserDeleteCapability extends AccessCapability
             return sprintf('There is no user %d.', (int) $arguments['user_id']);
         }
 
-        if ((int) $arguments['user_id'] === (int) $this->repository->getPermissionResolver()->getCurrentUserReference()->getUserId()) {
+        if ((int) $arguments['user_id'] === $this->repository->getPermissionResolver()->getCurrentUserReference()->getUserId()) {
             return 'You cannot delete your own account.';
         }
 

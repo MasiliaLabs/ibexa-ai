@@ -109,8 +109,8 @@ final class TrashCapability extends AbstractCapability
             $assets = [];
         }
         if ($assets !== []) {
-            $names = implode(', ', array_map(static fn ($asset): string => (string) $asset->getName(), $assets));
-            $notes[] = !empty($arguments['with_assets'])
+            $names = implode(', ', array_map(static fn ($asset): string => $asset->getName(), $assets));
+            $notes[] = self::flag($arguments, 'with_assets')
                 ? sprintf('The images only used here go to the trash too: %s.', $names)
                 : sprintf('The images only used here stay in the media (%s): with_assets also trashes them.', $names);
         }
@@ -121,7 +121,7 @@ final class TrashCapability extends AbstractCapability
     public function execute(array $arguments): CapabilityResult
     {
         try {
-            $trashed = $this->trasher->trash((int) $arguments['content_id'], !empty($arguments['with_assets']));
+            $trashed = $this->trasher->trash((int) $arguments['content_id'], self::flag($arguments, 'with_assets'));
         } catch (Throwable $e) {
             return CapabilityResult::error(sprintf('Trashing content %d failed: %s', (int) $arguments['content_id'], $e->getMessage()));
         }

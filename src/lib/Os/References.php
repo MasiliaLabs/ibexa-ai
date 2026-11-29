@@ -14,7 +14,11 @@ final class References
 {
     private const PATTERN = '/^\$([a-z][a-z0-9_]*)\.([a-z][a-z0-9_]*)$/';
 
-    /** Whether a value is a reference, and to what: [step, field], or null. */
+    /**
+     * Whether a value is a reference, and to what: [step, field], or null.
+     *
+     * @return array{0: string, 1: string}|null
+     */
     public static function parse(mixed $value): ?array
     {
         return is_string($value) && preg_match(self::PATTERN, $value, $m) === 1 ? [$m[1], $m[2]] : null;
@@ -59,7 +63,7 @@ final class References
             throw new RuntimeException(sprintf('"%s" refers to step "%s", which has not run.', $value, $step));
         }
         if (!array_key_exists($field, $answers[$step])) {
-            throw new RuntimeException(sprintf('"%s": step "%s" did not answer a field "%s" (it answered: %s).', $value, $step, $field, implode(', ', array_keys($answers[$step])) ?: 'nothing'));
+            throw new RuntimeException(sprintf('"%s": step "%s" did not answer a field "%s" (it answered: %s).', $value, $step, $field, $answers[$step] === [] ? 'nothing' : implode(', ', array_keys($answers[$step]))));
         }
 
         return $answers[$step][$field];

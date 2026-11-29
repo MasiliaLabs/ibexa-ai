@@ -37,7 +37,7 @@ readonly class RelationUnlinker
             if ($relation->type !== Relation::FIELD) {
                 continue;
             }
-            $field = (string) $relation->sourceFieldDefinitionIdentifier;
+            $field = $relation->sourceFieldDefinitionIdentifier;
             $sourceId = $relation->getSourceContentInfo()->getId();
             if (!in_array($field, $sources[$sourceId] ?? [], true)) {
                 $sources[$sourceId][] = $field;

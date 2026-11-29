@@ -220,7 +220,7 @@ readonly class WriteChecks
     /** The attachment is one of the user's, and still kept. */
     public function attachment(string $attachmentId): ?string
     {
-        $userId = (int) $this->permissions->getCurrentUserReference()->getUserId();
+        $userId = $this->permissions->getCurrentUserReference()->getUserId();
         if (!AttachmentStore::isValidId($attachmentId) || $this->attachments->find($attachmentId, $userId) === null) {
             return 'That image is not available (it is kept for a week). Ask the user to attach it again.';
         }

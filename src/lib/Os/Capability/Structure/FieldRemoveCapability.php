@@ -64,7 +64,8 @@ final class FieldRemoveCapability extends TypeCapability
     {
         $service = $this->types();
         $this->edit((string) $arguments['type'], static function ($draft) use ($service, $arguments): void {
-            $service->removeFieldDefinition($draft, $draft->getFieldDefinition((string) $arguments['field']));
+            $field = $draft->getFieldDefinition((string) $arguments['field']) ?? throw new \InvalidArgumentException(sprintf('The type has no field "%s".', (string) $arguments['field']));
+            $service->removeFieldDefinition($draft, $field);
         });
 
         return CapabilityResult::ok(sprintf('Field "%s" removed from "%s"', $arguments['field'], $arguments['type']), ['type' => $arguments['type']]);

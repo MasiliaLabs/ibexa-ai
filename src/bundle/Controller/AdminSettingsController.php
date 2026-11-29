@@ -50,7 +50,7 @@ final class AdminSettingsController extends Controller implements CsrfProtectedC
 
         return new JsonResponse($this->catalog->snapshot() + [
             'siteaccesses' => $siteaccesses,
-            'currentSiteaccess' => $this->siteAccess->getCurrent()->name,
+            'currentSiteaccess' => $this->currentSiteaccess(),
         ]);
     }
 
@@ -120,7 +120,7 @@ final class AdminSettingsController extends Controller implements CsrfProtectedC
     #[Route('/ai/settings/api/health', name: 'masilia.ibexa_ai.admin.health', methods: ['GET'], options: ['expose' => true])]
     public function healthCheck(): JsonResponse
     {
-        return new JsonResponse($this->health->check($this->siteAccess->getCurrent()->name));
+        return new JsonResponse($this->health->check($this->currentSiteaccess()));
     }
 
     #[Route('/ai/usage/api/data', name: 'masilia.ibexa_ai.admin.usage', methods: ['GET'], options: ['expose' => true])]
@@ -157,5 +157,16 @@ final class AdminSettingsController extends Controller implements CsrfProtectedC
     private function error(string $message, int $status): JsonResponse
     {
         return new JsonResponse(ApiError::validation($message)->toArray(), $status);
+    }
+
+    /** The name of the siteaccess that answers the request: the one whose providers are shown and checked. */
+    private function currentSiteaccess(): string
+    {
+        $siteAccess = $this->siteAccess->getCurrent();
+        if ($siteAccess === null) {
+            throw new \RuntimeException('No siteaccess matched the request.');
+        }
+
+        return $siteAccess->name;
     }
 }

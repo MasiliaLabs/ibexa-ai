@@ -53,14 +53,14 @@ final class NotificationsMarkReadCapability extends RepositoryCapability
 
     public function preview(array $arguments): Preview
     {
-        return new Preview(($arguments['read'] ?? true) ? 'Mark notifications as read' : 'Mark notifications as unread', [['Notifications', ($arguments['all'] ?? false) ? 'all' : implode(', ', (array) $arguments['notification_ids'])]]);
+        return new Preview(self::flag($arguments, 'read', true) ? 'Mark notifications as read' : 'Mark notifications as unread', [['Notifications', self::flag($arguments, 'all') ? 'all' : implode(', ', (array) $arguments['notification_ids'])]]);
     }
 
     public function execute(array $arguments): CapabilityResult
     {
         $service = $this->repository->getNotificationService();
         $read = (bool) ($arguments['read'] ?? true);
-        if ($arguments['all'] ?? false) {
+        if (self::flag($arguments, 'all')) {
             $service->markUserNotificationsAsRead();
 
             return CapabilityResult::ok('All notifications are marked as read', []);

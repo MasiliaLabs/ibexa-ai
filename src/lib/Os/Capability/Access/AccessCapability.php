@@ -65,7 +65,7 @@ abstract class AccessCapability extends RepositoryCapability
                 return 'A policy on every function (*) cannot have limitations.';
             }
             if (!isset($this->policyMap[$module][$function][$identifier])) {
-                return sprintf('The policy %s/%s cannot be limited by "%s" (it accepts: %s).', $module, $function, $identifier, implode(', ', array_keys($this->policyMap[$module][$function])) ?: 'no limitation');
+                return sprintf('The policy %s/%s cannot be limited by "%s" (it accepts: %s).', $module, $function, $identifier, implode(', ', array_keys($this->policyMap[$module][$function])) === '' ? 'no limitation' : implode(', ', array_keys($this->policyMap[$module][$function])));
             }
         }
 
@@ -81,7 +81,7 @@ abstract class AccessCapability extends RepositoryCapability
     {
         $built = [];
         foreach ($limitations as $identifier => $values) {
-            $built[] = $this->roles()->getLimitationType((string) $identifier)->buildValue(array_values((array) $values));
+            $built[] = $this->roles()->getLimitationType($identifier)->buildValue(array_values((array) $values));
         }
 
         return $built;
@@ -100,7 +100,11 @@ abstract class AccessCapability extends RepositoryCapability
         return $struct;
     }
 
-    /** "Section: 1; Class: 5,7" */
+    /**
+     * "Section: 1; Class: 5,7"
+     *
+     * @param array<string, mixed> $limitations
+     */
     protected static function limitationsLabel(array $limitations): string
     {
         $parts = [];
@@ -111,7 +115,11 @@ abstract class AccessCapability extends RepositoryCapability
         return $parts === [] ? 'none' : implode('; ', $parts);
     }
 
-    /** "content/read [Section: 1]" */
+    /**
+     * "content/read [Section: 1]"
+     *
+     * @param array<string, mixed> $policy
+     */
     protected static function policyLabel(array $policy): string
     {
         $limits = [];

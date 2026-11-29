@@ -73,7 +73,7 @@ final readonly class CoverageMatrix
                 continue;
             }
             $reason = $this->reasonFor($route, $key);
-            if ($reason !== null) {
+            if ($reason !== null && $key !== null) {
                 $used[$key] = true;
                 $result['out_of_scope'][$route] = $reason;
                 continue;

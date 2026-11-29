@@ -40,7 +40,6 @@ final class MatrixStringifier implements FieldValueStringifier
 
     public function toString(Field $field, FieldDefinition $fieldDefinition): string
     {
-        /** @var Value $value */
         $value = $field->getValue();
         if (!($value instanceof Value)) {
             return '';
@@ -68,7 +67,7 @@ final class MatrixStringifier implements FieldValueStringifier
                 $cellLines[] = sprintf('  - [%s]: %s', $colName, $trimmed);
             }
 
-            if (empty($cellLines)) {
+            if ($cellLines === []) {
                 continue;
             }
 

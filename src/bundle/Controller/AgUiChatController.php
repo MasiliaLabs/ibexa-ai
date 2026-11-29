@@ -182,7 +182,7 @@ final class AgUiChatController extends Controller implements CsrfProtectedContro
     #[Route('/api/ai/agent/mentions', name: 'masilia.ibexa_ai.agent.mentions', methods: ['GET'], options: ['expose' => true])]
     public function mentions(Request $request): JsonResponse
     {
-        return new JsonResponse(['contents' => $this->mentions->search((string) $request->query->get('q', ''))]);
+        return new JsonResponse(['contents' => $this->mentions->search($request->query->get('q', ''))]);
     }
 
     #[Route('/api/ai/agent/threads', name: 'masilia.ibexa_ai.agent.threads', methods: ['GET'], options: ['expose' => true])]
@@ -227,11 +227,16 @@ final class AgUiChatController extends Controller implements CsrfProtectedContro
 
     private function siteaccess(): string
     {
-        return $this->siteAccess->getCurrent()->name;
+        $siteAccess = $this->siteAccess->getCurrent();
+        if ($siteAccess === null) {
+            throw new \RuntimeException('No siteaccess matched the request.');
+        }
+
+        return $siteAccess->name;
     }
 
     private function userId(): int
     {
-        return (int) $this->permissions->getCurrentUserReference()->getUserId();
+        return $this->permissions->getCurrentUserReference()->getUserId();
     }
 }

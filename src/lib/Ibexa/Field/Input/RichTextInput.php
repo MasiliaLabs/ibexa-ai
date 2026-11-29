@@ -44,11 +44,6 @@ readonly class RichTextInput implements FieldInput
             return $value;
         }
 
-        // If already a Value object, pass through
-        if ($value instanceof Value) {
-            return $value;
-        }
-
         // If already DocBook XML (has DocBook namespace), wrap and let InputHandler pass it through
         $trimmed = ltrim($value);
         if (str_starts_with($trimmed, '<')

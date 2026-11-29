@@ -77,7 +77,7 @@ final class ListCapability extends AbstractCapability
     }
 
     /**
-     * @param list<RelationListItemInterface> $items
+     * @param array<RelationListItemInterface> $items
      *
      * @return list<array<string, mixed>>
      */

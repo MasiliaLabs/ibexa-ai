@@ -90,7 +90,7 @@ final class PublishCapability extends RepositoryCapability
         } catch (Throwable) {
             throw new \RuntimeException(sprintf('The content %d does not exist.', (int) $arguments['content_id']));
         }
-        $drafts = $service->loadVersions($info, VersionInfo::STATUS_DRAFT);
+        $drafts = iterator_to_array($service->loadVersions($info, VersionInfo::STATUS_DRAFT), false);
         if ($drafts === []) {
             throw new \RuntimeException(sprintf('"%s" has no draft to publish. Start one with content.draft.create.', $info->name));
         }

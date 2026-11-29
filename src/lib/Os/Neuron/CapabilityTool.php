@@ -80,7 +80,7 @@ final class CapabilityTool extends Tool
         }
         $example = $capability->examples()[0] ?? null;
         if ($example !== null) {
-            $text .= sprintf(' Example (%s): %s', $example['description'], json_encode($example['arguments'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+            $text .= sprintf(' Example (%s): %s', $example['description'], json_encode($example['arguments'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
         }
 
         return $text;

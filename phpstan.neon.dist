@@ -1,10 +1,44 @@
 includes:
-    - phpstan-baseline.neon
+    - vendor/masilia/ibexa-dev-tools/config/phpstan.neon
 
 parameters:
-    level: 5
     paths:
         - src
-    # The remarks that existed when the baseline was made are in phpstan-baseline.neon: fix them and remove them from it,
-    # never add to it. A new remark fails the build.
     reportUnmatchedIgnoredErrors: true
+    ignoreErrors:
+        # What this package does is what the admin of Ibexa does, with the same rules: the few services of the admin and of the rich text
+        # that Ibexa marks @internal are the way to do it the same way (and to read a rich text as the search index does).
+        -
+            identifier: new.internalClass
+            path: src/lib/Ibexa/Rules/LocationRules.php
+        -
+            identifier: method.internalClass
+            path: src/lib/Ibexa/Rules/LocationRules.php
+        -
+            identifier: new.internalClass
+            path: src/lib/Ibexa/Field/Text/RichTextStringifier.php
+        -
+            identifier: parameter.internalClass
+            path: src/lib/Ibexa/Field/Text/RichTextStringifier.php
+        -
+            identifier: property.internalClass
+            path: src/lib/Ibexa/Field/Text/RichTextStringifier.php
+        -
+            identifier: method.internalClass
+            path: src/lib/Ibexa/Field/Text/RichTextStringifier.php
+        -
+            identifier: parameter.internalInterface
+            path: src/lib/Os/Capability/Structure/TypeCreateCapability.php
+        -
+            identifier: property.internalInterface
+            path: src/lib/Os/Capability/Structure/TypeCreateCapability.php
+        -
+            identifier: method.internalInterface
+            path: src/lib/Os/Capability/Structure/TypeCreateCapability.php
+        # Doctrine gives the identifier of an entity and reads the columns that nothing in PHP reads: it does it by reflection.
+        -
+            identifier: property.unusedType
+            path: src/lib/Persistence/Entity/*
+        -
+            identifier: property.onlyWritten
+            path: src/lib/Persistence/Entity/*

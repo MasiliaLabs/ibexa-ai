@@ -4,6 +4,26 @@ All notable changes to `masilia/ibexa-ai` are documented here. The format follow
 
 ## [Unreleased]
 
+### Added
+- `AbstractCapability::flag($arguments, $key, $default)`: reads an argument that is a flag (a boolean, or what says so: "true", "false", "yes", "no", 1, 0), the default for anything else. The capabilities of this package use it where they used PHP truthiness.
+
+### Changed
+- PHPStan runs at level 8 with the strict rules (the shared configuration of `masilia/ibexa-dev-tools`, a development dependency), with no baseline. What stays is in `phpstan.neon.dist`, each with its reason: the Ibexa classes that are marked `@internal` and that the admin itself uses (the copy limit of a subtree, the meta fields of a content type, the rich text extractor), and the Doctrine entities.
+- `os:selftest` loads its user with the user service instead of building Ibexa's internal `UserReference`; the command takes the `UserService` (autowired).
+- A content type with no name in the language is shown under its identifier.
+- The tools, the chat and the audit no longer cast what the API already types (user ids, names).
+
+### Fixed
+- `role.describe` no longer fails on an assignment that is neither to a user nor to a group: it lists it without a name. It called `getUser()` on any assignment that was not to a group.
+- `access.policy.update` and `access.policy.remove` find the policy of a role draft by its original id only on a draft of a policy (the property exists on `PolicyDraft` only).
+- `access.assignment.add` refuses a limitation that cannot limit a role assignment, with a message (it was a `TypeError`).
+- `structure.field.remove` and `structure.field.reorder` say that the type has no such field (it was a `TypeError`).
+- `content.trash` says that the content has no location when it has none (it was a `TypeError`).
+- `content.load` leaves out a field whose definition is missing.
+- The AG-UI encoder skips what is not a protocol event instead of failing on it; a text chunk without an id keeps an empty one.
+- A connection without an API key for a provider that needs none is no longer passed as `null` where a string is expected.
+- The dead `reset()` of `ReasoningFilteredAGUIAdapter` is gone: nothing called it, and the Neuron AI that is installed has no `reset()` to call.
+
 ## [3.0.0] - 2026-11-26
 
 ### Changed

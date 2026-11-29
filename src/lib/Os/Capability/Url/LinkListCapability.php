@@ -48,14 +48,14 @@ final class LinkListCapability extends RepositoryCapability
     public function execute(array $arguments): CapabilityResult
     {
         $query = new \Ibexa\Contracts\Core\Repository\Values\URL\URLQuery();
-        $query->filter = ($arguments['only_broken'] ?? false) ? new \Ibexa\Contracts\Core\Repository\Values\URL\Query\Criterion\Validity(false) : new \Ibexa\Contracts\Core\Repository\Values\URL\Query\Criterion\MatchAll();
+        $query->filter = self::flag($arguments, 'only_broken') ? new \Ibexa\Contracts\Core\Repository\Values\URL\Query\Criterion\Validity(false) : new \Ibexa\Contracts\Core\Repository\Values\URL\Query\Criterion\MatchAll();
         $query->limit = (int) ($arguments['limit'] ?? 50);
         $result = $this->repository->getURLService()->findUrls($query);
         $rows = [];
         foreach ($result->items as $url) {
-            $rows[] = ['url_id' => $url->id, 'url' => $url->url, 'valid' => $url->isValid];
+            $rows[] = ['url_id' => $url->getId(), 'url' => $url->getUrl(), 'valid' => $url->isValid()];
         }
 
-        return CapabilityResult::ok(sprintf('%d link(s)', $result->totalCount), ['links' => $rows, 'total' => $result->totalCount]);
+        return CapabilityResult::ok(sprintf('%d link(s)', $result->totalCount ?? 0), ['links' => $rows, 'total' => $result->totalCount]);
     }
 }

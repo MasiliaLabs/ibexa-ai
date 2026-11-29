@@ -8,6 +8,7 @@ use NeuronAI\Tools\ToolOutput;
 
 readonly class ToolResult
 {
+    /** @param array<string, mixed> $data */
     public function __construct(
         public bool   $success,
         public string $message = '',
@@ -15,6 +16,7 @@ readonly class ToolResult
     ) {
     }
 
+    /** @param array<string, mixed> $data */
     public static function ok(string $message = '', array $data = []): self
     {
         return new self(success: true, message: $message, data: $data);
@@ -37,7 +39,7 @@ readonly class ToolResult
     }
 
     /**
-     * @return array{success: bool, message: string, data: array}
+     * @return array{success: bool, message: string, data: array<string, mixed>}
      */
     public function toArray(): array
     {
