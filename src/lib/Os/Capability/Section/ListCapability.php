@@ -9,6 +9,7 @@ use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 use stdClass;
 
+/** @internal */
 final class ListCapability extends RepositoryCapability
 {
     public function name(): string

@@ -10,6 +10,8 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Images attached to the messages of the content agent (app_ai_attachment), and whether a model can read images
  * (app_ai_model.supports_vision: not the same as supports_image, which is for generating them).
+ *
+ * @internal
  */
 final class Version20261113100000 extends AbstractMigration
 {

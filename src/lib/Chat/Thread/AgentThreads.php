@@ -15,6 +15,8 @@ use Masilia\IbexaAi\Chat\DTO\AgentThread;
  * Neuron's own store, under the same id.
  *
  * Every read and write is for one user: a conversation of someone else is not found, and cannot be claimed.
+ *
+ * @internal
  */
 readonly class AgentThreads
 {

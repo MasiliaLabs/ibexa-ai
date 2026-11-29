@@ -18,6 +18,8 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  * Two API shapes are supported, as in the previous package:
  *  - OpenAI images (/images/generations), also used by OpenAI-compatible gateways;
  *  - MiniMax image generation (/v1/image_generation).
+ *
+ * @internal
  */
 final readonly class ProviderImageGenerator implements ImageGenerator
 {

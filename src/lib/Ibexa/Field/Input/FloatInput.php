@@ -12,6 +12,8 @@ use Ibexa\Core\FieldType\Float\Value as FloatValue;
  *
  * Accepts: float, int, numeric strings.
  * Returns: FloatValue object.
+ *
+ * @internal
  */
 readonly class FloatInput implements FieldInput
 {

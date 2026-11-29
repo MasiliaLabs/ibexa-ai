@@ -9,7 +9,11 @@ use Masilia\IbexaAi\Os\Access\CapabilityAccess;
 use Masilia\IbexaAi\Os\CapabilityRegistry;
 use Masilia\IbexaAi\Os\Execution\CapabilityRunner;
 
-/** The capabilities the current user may use, as Neuron tools. */
+/**
+ * The capabilities the current user may use, as Neuron tools.
+ *
+ * @internal
+ */
 readonly class CapabilityToolPool
 {
     public function __construct(

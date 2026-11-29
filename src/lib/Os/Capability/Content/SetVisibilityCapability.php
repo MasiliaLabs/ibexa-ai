@@ -10,7 +10,11 @@ use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 use Throwable;
 
-/** What "Hide" and "Reveal" do in the admin on a content: it is hidden or shown in every one of its locations at once. */
+/**
+ * What "Hide" and "Reveal" do in the admin on a content: it is hidden or shown in every one of its locations at once.
+ *
+ * @internal
+ */
 final class SetVisibilityCapability extends RepositoryCapability
 {
     public function name(): string

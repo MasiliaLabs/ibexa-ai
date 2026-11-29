@@ -10,6 +10,8 @@ namespace Masilia\IbexaAi\Chat\Attachment;
  *   <attachment-image name="photo.jpg" id="3f2b…" width="1200" height="800" bytes="123456"/>
  *
  * The id is what the server looks up (for its owner only); the rest is for whoever reads the message.
+ *
+ * @internal
  */
 final class ImageTags
 {

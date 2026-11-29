@@ -22,6 +22,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Throwable;
 
+/** @internal */
 #[AsCommand(
     name: 'masilia:ai:os:selftest',
     description: 'Run capabilities end to end on throwaway folders created under a location, then delete them.',

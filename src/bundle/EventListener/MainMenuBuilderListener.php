@@ -14,6 +14,8 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
  * The menu keys 'main__admin' and 'main__admin__ai_settings' are Ibexa internal conventions,
  * not a public API: if they change, the entry silently disappears (the null check below
  * keeps the rest of the menu working).
+ *
+ * @internal
  */
 final class MainMenuBuilderListener implements EventSubscriberInterface
 {

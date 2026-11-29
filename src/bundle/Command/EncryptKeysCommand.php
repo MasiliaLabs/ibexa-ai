@@ -12,6 +12,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
+/** @internal */
 #[AsCommand(
     name: 'masilia:ai:encrypt-keys',
     description: 'Encrypt the provider API keys that are still stored as plain text.',

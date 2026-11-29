@@ -15,6 +15,8 @@ use Throwable;
 /**
  * Writes a content in a language it does not have yet, and publishes it. The values are written with the same
  * converters as content.update, so a field takes the same formats.
+ *
+ * @internal
  */
 final class TranslationAddCapability extends RepositoryCapability
 {

@@ -44,6 +44,8 @@ use Throwable;
  *
  * The conversation is the server's: the thread belongs to the current user and siteaccess, the client only
  * sends its last message or its decision.
+ *
+ * @internal
  */
 final class AgUiChatController extends Controller implements CsrfProtectedController
 {

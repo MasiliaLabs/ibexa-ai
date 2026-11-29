@@ -7,6 +7,8 @@ namespace Masilia\IbexaAi\Content;
 /**
  * Matches language codes that may come in different shapes: the admin front
  * sends "fr" or "en", Ibexa stores "fre-FR" or "eng-GB" (ISO 639-2 + region).
+ *
+ * @internal
  */
 final class LanguageCode
 {

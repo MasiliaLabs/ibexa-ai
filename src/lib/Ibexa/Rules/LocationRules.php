@@ -15,6 +15,8 @@ use Throwable;
 /**
  * The rules the Ibexa admin applies before it moves, copies or removes a location, so that the assistant refuses what the
  * admin interface would refuse, with the same reasons. The specifications are the admin's own.
+ *
+ * @internal
  */
 readonly class LocationRules
 {

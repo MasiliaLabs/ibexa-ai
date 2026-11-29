@@ -18,6 +18,8 @@ use Throwable;
 /**
  * Finds contents by type, name, full text and subtree, in every language of the repository, for the search capability and
  * the browsing of a location. It only reads.
+ *
+ * @internal
  */
 readonly class ContentSearch
 {

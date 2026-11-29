@@ -15,6 +15,8 @@ use Throwable;
  * 1. Explicit location ID (if provided)
  * 2. Resolve from siteaccess name via ConfigResolver
  * 3. Current request siteaccess fallback
+ *
+ * @internal
  */
 readonly class SiteaccessLocationResolver implements SiteLocations
 {

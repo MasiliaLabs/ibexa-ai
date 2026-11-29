@@ -18,6 +18,8 @@ use Doctrine\Migrations\AbstractMigration;
  *  - the active chat (and image) model is set, for a provider that this migration has just created.
  * It never changes or removes a row that exists, so running it on a project that has its own providers, keys and models adds only
  * what is missing. The catalog is written here, not read from a class of the package: a migration stays what it was on the day it was written.
+ *
+ * @internal
  */
 final class Version20261120000000 extends AbstractMigration
 {

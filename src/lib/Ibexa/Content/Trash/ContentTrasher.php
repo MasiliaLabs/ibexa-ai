@@ -16,6 +16,8 @@ use RuntimeException;
  * Moves a content to the trash the way the admin's trash form does: its main location is trashed (what is under it goes with it,
  * and the image assets only it uses when asked). Nothing else changes, nothing is deleted for good; trash.restore brings it back.
  * The contents that point at it are only counted (see warnings()): unlinking them is the explicit relations.unlink.
+ *
+ * @internal
  */
 readonly class ContentTrasher
 {

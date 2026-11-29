@@ -8,7 +8,11 @@ use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use Masilia\IbexaAi\Ibexa\Field\FieldTypes;
 
-/** What a model must know to fill the fields of a content type: per field its type, whether it is required, and the constraints of its settings. */
+/**
+ * What a model must know to fill the fields of a content type: per field its type, whether it is required, and the constraints of its settings.
+ *
+ * @internal
+ */
 final readonly class FieldSchemas
 {
     /**

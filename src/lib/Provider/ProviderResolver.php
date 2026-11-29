@@ -12,6 +12,8 @@ use Masilia\IbexaAi\Security\ProviderKeys;
  * Chooses the chat connection for a siteaccess, in the same order as the previous package:
  *  1. the provider assigned to the siteaccess in the admin, with its active chat model;
  *  2. the YAML connection (masilia_ibexa_ai.connection), which reads the AI_* environment variables.
+ *
+ * @internal
  */
 final readonly class ProviderResolver
 {

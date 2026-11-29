@@ -9,6 +9,8 @@ use RuntimeException;
 /**
  * Steps of a batch can use what an earlier step produced: a value written "$step.field" stands for the field of the
  * answer of that step ("$folder.location_id"). The value is known only when the step has run.
+ *
+ * @internal
  */
 final class References
 {

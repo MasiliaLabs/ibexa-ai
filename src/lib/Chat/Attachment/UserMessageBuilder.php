@@ -12,6 +12,8 @@ use NeuronAI\Chat\Messages\UserMessage;
 /**
  * The user's message for the agent. The text keeps the tags of the images it names, so that the conversation shows
  * them and the agent can refer to them. When the model reads images, the images the user owns go with the message.
+ *
+ * @internal
  */
 readonly class UserMessageBuilder
 {

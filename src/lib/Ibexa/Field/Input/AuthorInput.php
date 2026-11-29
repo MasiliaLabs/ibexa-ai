@@ -13,6 +13,8 @@ use Ibexa\Core\FieldType\Author\Value as AuthorValue;
  *
  * Accepts: "Name <email>", "email" or "Name"; an object {name, email}; or a list of any of those.
  * Returns: an Author\Value holding an Author for each.
+ *
+ * @internal
  */
 readonly class AuthorInput implements FieldInput
 {

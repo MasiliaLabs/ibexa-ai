@@ -9,6 +9,8 @@ namespace Masilia\IbexaAi\Os;
  * object (`{"item": [...]}`, or keys "0", "1"…). A value that means
  * what the schema asks for, without doubt, is turned into it before it is checked; anything else is left as it is,
  * and the validation says what is wrong.
+ *
+ * @internal
  */
 final class SchemaCoercer
 {

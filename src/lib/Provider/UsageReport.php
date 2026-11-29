@@ -9,6 +9,8 @@ use Masilia\IbexaAi\Persistence\Repository\AiRequestLogRepository;
 
 /**
  * Usage for the three windows of the admin usage tab.
+ *
+ * @internal
  */
 final readonly class UsageReport
 {

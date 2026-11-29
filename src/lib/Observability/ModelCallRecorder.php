@@ -20,6 +20,8 @@ use Throwable;
 /**
  * {@see UsageRecorder} on Neuron's own events: an inference starts, it stops with its usage, or the run fails. One call of the
  * model is one record.
+ *
+ * @internal
  */
 final readonly class ModelCallRecorder implements UsageRecorder
 {

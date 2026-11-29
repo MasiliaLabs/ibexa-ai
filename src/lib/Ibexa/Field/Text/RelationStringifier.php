@@ -10,6 +10,7 @@ use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use Masilia\IbexaAi\Ibexa\Field\FieldTypes;
 use Throwable;
 
+/** @internal */
 final readonly class RelationStringifier implements FieldValueStringifier
 {
     public function __construct(

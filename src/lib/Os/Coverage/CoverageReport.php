@@ -10,6 +10,8 @@ use Symfony\Component\Routing\RouterInterface;
 /**
  * The admin routes of Ibexa against the capabilities of the AI OS (see {@see CoverageMatrix}): what is covered, what is
  * planned, what is not an action of an administrator, and what nobody has answered for.
+ *
+ * @internal
  */
 final readonly class CoverageReport
 {

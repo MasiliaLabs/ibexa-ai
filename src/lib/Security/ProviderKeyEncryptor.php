@@ -10,6 +10,8 @@ use Masilia\IbexaAi\Persistence\Repository\AiProviderRepository;
 /**
  * Encrypts the provider keys that are still stored as plain text. Safe to run again: a key already encrypted
  * is left as it is.
+ *
+ * @internal
  */
 final readonly class ProviderKeyEncryptor
 {

@@ -11,6 +11,8 @@ use Symfony\Component\Routing\Attribute\Route;
 
 /**
  * The AI settings page (providers, models, siteaccesses, health and usage).
+ *
+ * @internal
  */
 final class AdminPageController extends Controller
 {

@@ -15,6 +15,8 @@ use Doctrine\Migrations\AbstractMigration;
  * They are created as they were when the later migrations start from: api_key is widened by 20261112000000 and
  * app_ai_model.supports_vision is added by 20261113100000. Nothing is done on a database that already has the
  * provider table, so projects that made these tables themselves are not touched.
+ *
+ * @internal
  */
 final class Version20261110000000 extends AbstractMigration
 {

@@ -11,6 +11,8 @@ use Masilia\IbexaAi\Ibexa\Field\FieldValueShapes;
  * System prompt of the content agent: what an Ibexa administrator can do, through capabilities, and the rules that
  * hold on any site. How a given site or team builds its pages is not here: it comes from the skills that other
  * packages register (see Skill), added after this text.
+ *
+ * @internal
  */
 final class OsSystemPrompt
 {

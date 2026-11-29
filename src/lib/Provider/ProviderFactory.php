@@ -27,6 +27,8 @@ use NeuronAI\Providers\OpenAILike;
  * - Anthropic takes `max_tokens` as a constructor argument and accepts
  *   temperature only in 0.0–1.0.
  * - Gemini nests both values under `generationConfig`.
+ *
+ * @internal
  */
 final class ProviderFactory
 {

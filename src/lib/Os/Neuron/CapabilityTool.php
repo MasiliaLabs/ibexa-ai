@@ -15,6 +15,8 @@ use NeuronAI\Tools\Tool;
  *
  * The tool is named after the capability with "__" for the dots ("content.update" is content__update): providers accept
  * letters, digits, "_" and "-" in a tool name.
+ *
+ * @internal
  */
 final class CapabilityTool extends Tool
 {

@@ -22,6 +22,8 @@ use Throwable;
  * Prepares, previews and runs a capability call: the one place where a call is checked (it exists, the user may use
  * it, its arguments follow its schema), where an exception becomes an answer, and where what changed is recorded.
  * The tool of a capability and propose_changes both go through it.
+ *
+ * @internal
  */
 final readonly class CapabilityRunner
 {

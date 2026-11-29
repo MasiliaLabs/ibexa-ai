@@ -10,6 +10,7 @@ use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use Ibexa\FieldTypeRichText\RichText\TextExtractor\FullTextExtractor;
 use Masilia\IbexaAi\Ibexa\Field\FieldTypes;
 
+/** @internal */
 final readonly class RichTextStringifier implements FieldValueStringifier
 {
     public function __construct(private FullTextExtractor $extractor = new FullTextExtractor())

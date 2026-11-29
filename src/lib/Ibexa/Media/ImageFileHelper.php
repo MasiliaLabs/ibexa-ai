@@ -8,6 +8,8 @@ use RuntimeException;
 
 /**
  * Shared utility for saving base64-encoded image data to temporary files.
+ *
+ * @internal
  */
 final class ImageFileHelper
 {

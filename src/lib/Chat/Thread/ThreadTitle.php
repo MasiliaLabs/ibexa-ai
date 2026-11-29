@@ -6,6 +6,8 @@ namespace Masilia\IbexaAi\Chat\Thread;
 
 /**
  * The title of a conversation: its first message, on one line and not too long.
+ *
+ * @internal
  */
 final class ThreadTitle
 {

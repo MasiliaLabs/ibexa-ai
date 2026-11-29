@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Chat;
 
-/** A chat run that is under way: the headers of its answer and its AG-UI frames, produced as the agent works. */
+/**
+ * A chat run that is under way: the headers of its answer and its AG-UI frames, produced as the agent works.
+ *
+ * @internal
+ */
 final readonly class StartedRun
 {
     /**

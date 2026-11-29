@@ -8,6 +8,8 @@ use RuntimeException;
 
 /**
  * The model ended its turn with reasoning only: no text and no tool call.
+ *
+ * @internal
  */
 final class NoAnswerException extends RuntimeException
 {

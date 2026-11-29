@@ -11,6 +11,7 @@ use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 
+/** @internal */
 final class ListCapability extends AbstractCapability
 {
     private const array TYPES = [Relation::COMMON => 'common', Relation::EMBED => 'embed', Relation::LINK => 'link', Relation::FIELD => 'field', Relation::ASSET => 'asset'];

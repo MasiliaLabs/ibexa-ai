@@ -12,6 +12,8 @@ use Masilia\Contracts\IbexaAi\Os\Risk;
 /**
  * Who had the assistant do what, with what result: one row per capability that changes something, and per failure.
  * What a call carried is kept so that it can be understood later, cut when it is long.
+ *
+ * @internal
  */
 final readonly class AuditLog
 {

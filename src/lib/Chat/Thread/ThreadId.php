@@ -8,6 +8,8 @@ namespace Masilia\IbexaAi\Chat\Thread;
  * The identifier of a conversation. The client makes one up for a new conversation (a UUID), so it is checked
  * before it is used as a key: letters, digits, dash and underscore. Whose conversation it is, is a separate matter
  * (see AgentThreads).
+ *
+ * @internal
  */
 final class ThreadId
 {

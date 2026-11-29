@@ -14,6 +14,8 @@ use Masilia\IbexaAi\Os\CapabilityRegistry;
  * touches, the permission of its risk, and the one of the content model for the "structure" domain.
  *
  * It decides what is shown to the model. The repository stays the authority: it refuses again what it must.
+ *
+ * @internal
  */
 final readonly class CapabilityAccess
 {

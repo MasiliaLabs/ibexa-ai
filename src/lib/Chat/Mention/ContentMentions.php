@@ -15,6 +15,8 @@ use Throwable;
  * account can read.
  *
  * @phpstan-type Mention array{contentId: int, locationId: int|null, name: string, type: string}
+ *
+ * @internal
  */
 final readonly class ContentMentions
 {

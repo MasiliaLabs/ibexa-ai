@@ -10,6 +10,8 @@ use Ibexa\Contracts\Core\Repository\PermissionResolver;
 /**
  * Tells the admin's scripts whether the user may use the assistant (window.ibexa.adminUiConfig.masiliaAi), so that its button is only
  * there for whoever can use it.
+ *
+ * @internal
  */
 readonly class ChatAccessConfig implements ProviderInterface
 {

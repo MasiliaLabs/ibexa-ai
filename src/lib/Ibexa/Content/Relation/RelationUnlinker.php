@@ -14,6 +14,8 @@ use Throwable;
  * Removes a content from the relation fields of the other contents that point at it, so that no field is left pointing at what
  * is about to go. The admin only warns about those contents when a content is trashed; this is the explicit step that the
  * assistant takes when the user wants them unlinked (each one gets a new version, written with the user's rights).
+ *
+ * @internal
  */
 readonly class RelationUnlinker
 {

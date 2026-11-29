@@ -17,6 +17,8 @@ use Throwable;
  * The adapters that remain exist for what a model says and Ibexa does not read: a label of a selection, "yes" for a boolean, HTML or
  * Markdown for a rich text, a list of words, a matrix with controlled columns, an image attached to the chat. The other values
  * (dates, urls, relations, floats…) are Ibexa's own reading: see NativeEquivalenceTest.
+ *
+ * @internal
  */
 readonly class FieldInputs
 {

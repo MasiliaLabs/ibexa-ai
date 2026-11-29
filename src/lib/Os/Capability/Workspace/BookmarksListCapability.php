@@ -8,6 +8,7 @@ use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 
+/** @internal */
 final class BookmarksListCapability extends RepositoryCapability
 {
     public function name(): string

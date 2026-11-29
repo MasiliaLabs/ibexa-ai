@@ -16,6 +16,8 @@ use Throwable;
 /**
  * Lists what is under a location: its contents, a page at a time, with the filters the model cannot apply itself (a missing
  * translation, the hidden ones) applied over the whole subtree, so that the count is exact. It only reads.
+ *
+ * @internal
  */
 readonly class LocationBrowser
 {

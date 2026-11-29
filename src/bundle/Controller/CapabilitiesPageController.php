@@ -17,6 +17,8 @@ use Throwable;
 /**
  * "What the assistant can do": the capabilities by domain, what the current user may use, the coverage of the admin and the
  * latest things the assistant did. Reading it needs the permission to use the assistant; the activity needs setup/administrate.
+ *
+ * @internal
  */
 final class CapabilitiesPageController extends Controller
 {

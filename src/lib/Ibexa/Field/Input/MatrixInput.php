@@ -34,6 +34,8 @@ use Ibexa\FieldTypeMatrix\FieldType\Value\Row;
  *   - JSON-wrapped in single cell:      [{item: "[{col1:...},{...}]"}]
  *
  * Returns: array<Row>
+ *
+ * @internal
  */
 readonly class MatrixInput implements FieldInput
 {

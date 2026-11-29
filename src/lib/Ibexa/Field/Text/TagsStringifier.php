@@ -8,6 +8,7 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Field;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use Masilia\IbexaAi\Ibexa\Field\FieldTypes;
 
+/** @internal */
 final class TagsStringifier implements FieldValueStringifier
 {
     public static function getSupportedFieldTypes(): array

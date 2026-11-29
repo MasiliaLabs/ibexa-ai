@@ -16,6 +16,7 @@ use Masilia\IbexaAi\Chat\Attachment\AttachmentStore;
 use Masilia\IbexaAi\Ibexa\Content\Write\WriteChecks;
 use Throwable;
 
+/** @internal */
 final class AddImageCapability extends AbstractCapability
 {
     public function __construct(

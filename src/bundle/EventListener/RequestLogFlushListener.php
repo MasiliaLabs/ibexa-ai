@@ -9,6 +9,7 @@ use Symfony\Component\Console\Event\ConsoleTerminateEvent;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
 use Symfony\Component\HttpKernel\Event\TerminateEvent;
 
+/** @internal */
 final readonly class RequestLogFlushListener
 {
     public function __construct(

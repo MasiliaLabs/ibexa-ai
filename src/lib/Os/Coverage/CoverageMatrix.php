@@ -13,6 +13,8 @@ use Symfony\Component\Yaml\Yaml;
  *
  * The file has two sections: "capabilities" (route => capability name; the capability may not exist yet, then the route
  * is "planned") and "out_of_scope" (route, or prefix ending in "*", => the reason).
+ *
+ * @internal
  */
 final readonly class CoverageMatrix
 {

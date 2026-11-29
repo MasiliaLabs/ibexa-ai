@@ -12,6 +12,8 @@ use Throwable;
 
 /**
  * What the location capabilities share: loading a location, and naming one for the person who approves.
+ *
+ * @internal
  */
 abstract class LocationCapability extends AbstractCapability
 {

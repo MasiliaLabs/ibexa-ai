@@ -14,6 +14,8 @@ use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
  * Each implementation declares which field-type identifiers it handles via
  * {@see getSupportedFieldTypes()}. The {@see FieldTexts}
  * indexes them for O(1) dispatch.
+ *
+ * @internal
  */
 interface FieldValueStringifier
 {

@@ -13,6 +13,8 @@ use Masilia\IbexaAi\Persistence\Entity\AiProvider;
  *
  * A key written before the encryption existed is plain text; it keeps working until
  * `masilia:ai:encrypt-keys` (or the next save of its provider) encrypts it.
+ *
+ * @internal
  */
 final readonly class ProviderKeys
 {

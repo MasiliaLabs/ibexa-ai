@@ -12,6 +12,7 @@ use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 
+/** @internal */
 final class MasiliaIbexaAiExtension extends Extension implements PrependExtensionInterface
 {
     public function prepend(ContainerBuilder $container): void

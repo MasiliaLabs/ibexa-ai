@@ -12,7 +12,11 @@ use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 use RuntimeException;
 use Throwable;
 
-/** What "Publish" does in the editing form of the admin: a draft becomes the published version. */
+/**
+ * What "Publish" does in the editing form of the admin: a draft becomes the published version.
+ *
+ * @internal
+ */
 final class PublishCapability extends RepositoryCapability
 {
     public function name(): string

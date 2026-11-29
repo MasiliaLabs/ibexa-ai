@@ -11,6 +11,8 @@ use Masilia\IbexaAi\Ibexa\Field\FieldTypes;
 /**
  * ezselection: options = [0 => 'Label A', 1 => 'Label B', ...],
  *              selection = [0, 2] (selected numeric indices).
+ *
+ * @internal
  */
 final class SelectionStringifier implements FieldValueStringifier
 {

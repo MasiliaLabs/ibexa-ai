@@ -15,6 +15,8 @@ use Throwable;
  * shop in English, shop_fr in French). The languages a site can be written in are the ones
  * of all the siteaccesses that share its tree root, the siteaccess asked for first: its own language is the
  * site's language for that siteaccess.
+ *
+ * @internal
  */
 readonly class SiteLanguages
 {

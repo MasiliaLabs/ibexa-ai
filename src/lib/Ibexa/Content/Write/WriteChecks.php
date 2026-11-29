@@ -23,6 +23,8 @@ use Throwable;
  * the site is served in, the image is the user's own. Each check answers the problem to show the model, or null.
  *
  * The capabilities that write call these in their validate(), in the order the problems are best explained in.
+ *
+ * @internal
  */
 readonly class WriteChecks
 {

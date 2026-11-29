@@ -9,6 +9,7 @@ use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\IbexaAi\Ibexa\Content\Read\ContentSearch;
 
+/** @internal */
 final class SearchCapability extends AbstractCapability
 {
     public function __construct(private readonly ContentSearch $search)

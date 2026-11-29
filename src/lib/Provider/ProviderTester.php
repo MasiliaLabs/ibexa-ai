@@ -14,6 +14,8 @@ use Throwable;
 /**
  * "Test connection" from the admin: one short completion, optionally one streamed chunk.
  * Test calls are not written to the usage log.
+ *
+ * @internal
  */
 final readonly class ProviderTester
 {

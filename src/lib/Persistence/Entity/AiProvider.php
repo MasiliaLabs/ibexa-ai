@@ -12,6 +12,8 @@ use Masilia\IbexaAi\Persistence\Repository\AiProviderRepository;
 
 /**
  * A configured AI provider account (table app_ai_provider, shared with the previous package).
+ *
+ * @internal
  */
 #[ORM\Entity(repositoryClass: AiProviderRepository::class)]
 #[ORM\Table(name: 'app_ai_provider')]

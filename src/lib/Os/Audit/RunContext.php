@@ -6,6 +6,8 @@ namespace Masilia\IbexaAi\Os\Audit;
 
 /**
  * Where the current run comes from, so that what it does can be recorded with it. Set once per request by the chat.
+ *
+ * @internal
  */
 class RunContext
 {

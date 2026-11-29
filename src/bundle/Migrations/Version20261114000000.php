@@ -9,6 +9,8 @@ use Doctrine\Migrations\AbstractMigration;
 
 /**
  * The audit log of the assistant (app_ai_audit): what it was asked to change, by whom, with what result.
+ *
+ * @internal
  */
 final class Version20261114000000 extends AbstractMigration
 {

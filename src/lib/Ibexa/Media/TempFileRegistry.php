@@ -11,6 +11,8 @@ namespace Masilia\IbexaAi\Ibexa\Media;
  * TempFileFlushListener on kernel.terminate / kernel.exception so that
  * temp files don't outlive a single request even if content creation
  * fails partway through.
+ *
+ * @internal
  */
 final class TempFileRegistry
 {

@@ -9,6 +9,8 @@ namespace Masilia\IbexaAi\Chat;
  *
  * The client sends it as an AG-UI context entry. It is read as data: only whole numbers are taken from it,
  * and the agent's text is written here, so nothing the client sends can reach the prompt as text.
+ *
+ * @internal
  */
 final readonly class PageContext
 {

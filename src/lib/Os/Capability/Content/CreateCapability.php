@@ -13,6 +13,7 @@ use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\IbexaAi\Ibexa\Content\Write\WriteChecks;
 use Throwable;
 
+/** @internal */
 final class CreateCapability extends AbstractCapability
 {
     public function __construct(

@@ -9,6 +9,7 @@ use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use Ibexa\FieldTypeMatrix\FieldType\Value;
 use Masilia\IbexaAi\Ibexa\Field\FieldTypes;
 
+/** @internal */
 final class MatrixStringifier implements FieldValueStringifier
 {
     private const int MAX_ROWS = 10;

@@ -6,6 +6,7 @@ namespace Masilia\IbexaAi\Os\Neuron;
 
 use NeuronAI\Tools\ToolOutput;
 
+/** @internal */
 readonly class ToolResult
 {
     /** @param array<string, mixed> $data */

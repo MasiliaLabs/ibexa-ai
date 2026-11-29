@@ -23,6 +23,8 @@ use Throwable;
 
 /**
  * Admin API behind the AI settings dashboard and the usage tab. Every route requires setup/administrate, and its writes the CSRF token of the admin.
+ *
+ * @internal
  */
 final class AdminSettingsController extends Controller implements CsrfProtectedController
 {

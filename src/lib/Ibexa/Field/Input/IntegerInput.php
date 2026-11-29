@@ -12,6 +12,8 @@ use Ibexa\Core\FieldType\Integer\Value as IntegerValue;
  *
  * Accepts: int, float, numeric strings.
  * Returns: IntegerValue object.
+ *
+ * @internal
  */
 readonly class IntegerInput implements FieldInput
 {
