@@ -11,6 +11,8 @@ use Masilia\IbexaAi\Persistence\Entity\AiRequestLog;
 
 /**
  * @extends ServiceEntityRepository<AiRequestLog>
+ *
+ * @internal
  */
 class AiRequestLogRepository extends ServiceEntityRepository
 {

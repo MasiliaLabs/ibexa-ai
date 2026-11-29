@@ -14,6 +14,8 @@ use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
  * field identifier ({@see FieldDefinition::identifier}), plus settings for
  * transformers that need configuration context (e.g. SelectionInput
  * resolving labels against the field's option list).
+ *
+ * @internal
  */
 interface FieldInput
 {

@@ -15,6 +15,8 @@ use Masilia\IbexaAi\Chat\DTO\Attachment;
  * What is accepted is decided here, from the file itself and not from what the browser says it is: a real
  * JPEG, PNG, GIF or WebP, not too heavy, not too large in pixels. Every read is for one user. Old attachments are
  * removed when a new one comes in.
+ *
+ * @internal
  */
 class AttachmentStore
 {

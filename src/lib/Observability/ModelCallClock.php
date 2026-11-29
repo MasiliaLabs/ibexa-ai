@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Observability;
 
-/** The start of the call to the model that is in flight, to give its latency when it ends. */
+/**
+ * The start of the call to the model that is in flight, to give its latency when it ends.
+ *
+ * @internal
+ */
 final class ModelCallClock
 {
     private ?int $startedAt = null;

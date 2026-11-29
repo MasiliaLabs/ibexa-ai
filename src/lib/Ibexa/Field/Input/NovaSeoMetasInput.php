@@ -16,6 +16,8 @@ use Novactive\Bundle\eZSEOBundle\Core\Meta;
  * choosing an image is the editor's, this does not search the library for one.
  *
  * Only registered when the Nova SEO bundle is installed (see MasiliaIbexaAiExtension).
+ *
+ * @internal
  */
 readonly class NovaSeoMetasInput implements FieldInput
 {

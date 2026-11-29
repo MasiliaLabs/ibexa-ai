@@ -36,6 +36,8 @@ use Throwable;
  *
  * Temp files are tracked via {@see TempFileRegistry} and cleaned up
  * by TempFileFlushListener on kernel.terminate / kernel.exception.
+ *
+ * @internal
  */
 readonly class ImageInput implements FieldInput
 {

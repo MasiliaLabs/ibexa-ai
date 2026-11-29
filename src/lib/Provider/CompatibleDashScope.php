@@ -9,6 +9,8 @@ use NeuronAI\Providers\Alibaba\DashScopeOpenAI;
 
 /**
  * DashScope (Qwen) provider with the same tolerance as {@see CompatibleOpenAi}.
+ *
+ * @internal
  */
 final class CompatibleDashScope extends DashScopeOpenAI
 {

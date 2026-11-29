@@ -13,6 +13,8 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 /**
  * What the assistant can do, for the page of the admin that says it: the capabilities by domain, which are turned on,
  * what the current user may use of them and why not, and which packages brought them.
+ *
+ * @internal
  */
 final readonly class CapabilityOverview
 {

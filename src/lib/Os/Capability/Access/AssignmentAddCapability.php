@@ -11,6 +11,7 @@ use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 use Throwable;
 
+/** @internal */
 final class AssignmentAddCapability extends AccessCapability
 {
     public function name(): string

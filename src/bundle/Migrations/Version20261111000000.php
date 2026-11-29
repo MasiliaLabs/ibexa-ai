@@ -11,6 +11,8 @@ use Doctrine\Migrations\AbstractMigration;
  * Tables of the content agent: conversation messages and suspended workflow state.
  *
  * Column layout is the one Neuron's PDO stores expect (see SQLMessageStore and DatabasePersistence).
+ *
+ * @internal
  */
 final class Version20261111000000 extends AbstractMigration
 {

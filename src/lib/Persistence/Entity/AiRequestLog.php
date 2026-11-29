@@ -11,6 +11,8 @@ use Masilia\IbexaAi\Persistence\Repository\AiRequestLogRepository;
 
 /**
  * One model call (table app_ai_request_log, shared with the previous package).
+ *
+ * @internal
  */
 #[ORM\Entity(repositoryClass: AiRequestLogRepository::class)]
 #[ORM\Table(name: 'app_ai_request_log')]

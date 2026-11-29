@@ -11,6 +11,8 @@ use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
  *
  * Accepts: {lat, lng/lon, address} or {latitude, longitude, address}.
  * Returns: ['latitude' => float, 'longitude' => float, 'address' => string].
+ *
+ * @internal
  */
 readonly class MapLocationInput implements FieldInput
 {

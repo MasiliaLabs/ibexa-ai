@@ -10,6 +10,8 @@ use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
  * The value a model gives for a field of each type: a JSON Schema and an example. It is what the field adapters
  * (Input\FieldInput) accept; it is told to the model in the description of every field, and in the system prompt for the types
  * that have no setting to read.
+ *
+ * @internal
  */
 final class FieldValueShapes
 {

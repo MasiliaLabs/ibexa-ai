@@ -13,6 +13,8 @@ use Throwable;
 /**
  * Buffers request logs during the request and writes them once the response is sent
  * (see {@see RequestLogFlushListener}), so streamed answers are not slowed by database writes.
+ *
+ * @internal
  */
 final class DoctrineRequestLogger implements RequestLogger
 {

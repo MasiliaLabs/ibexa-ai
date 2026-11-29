@@ -8,6 +8,8 @@ use RuntimeException;
 
 /**
  * A decision arrived for a change that is no longer waiting: it was decided already, typically in another window.
+ *
+ * @internal
  */
 final class AlreadyDecidedException extends RuntimeException
 {

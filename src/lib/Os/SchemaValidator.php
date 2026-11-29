@@ -7,6 +7,8 @@ namespace Masilia\IbexaAi\Os;
 /**
  * Checks arguments against the part of JSON Schema the capabilities use: type, required, properties, enum, minimum,
  * maximum, minLength, maxLength, items. Unknown keys are accepted. Returns the problems, in words for the model.
+ *
+ * @internal
  */
 final class SchemaValidator
 {

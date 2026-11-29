@@ -26,6 +26,8 @@ use Throwable;
  * Creates and updates contents the way the editing form of the admin does: a draft is made, filled and published, with the
  * rights of the current user. Each value is turned into the one of its field type first (see FieldInputs). A write is one
  * transaction: when Ibexa refuses a value, no draft is left behind.
+ *
+ * @internal
  */
 final readonly class RepositoryContentWriter implements ContentWriter
 {

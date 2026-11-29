@@ -29,6 +29,8 @@ use Throwable;
  *   before it (clients show the approval on the call);
  * - a run that ends without anything to show is an error, not an empty answer;
  * - failures say what the user can do about them instead of a neutral text.
+ *
+ * @internal
  */
 final class ReasoningFilteredAGUIAdapter extends AGUIAdapter
 {

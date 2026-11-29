@@ -9,6 +9,8 @@ namespace Masilia\IbexaAi\Ibexa\Field\Text;
  *
  * Returned by {@see FieldContextExtractor::getFieldValueInLanguage()} to
  * replace the loose `array{value: string, label: string}` shape.
+ *
+ * @internal
  */
 final readonly class FieldStringValue
 {

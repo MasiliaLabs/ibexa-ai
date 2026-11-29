@@ -25,6 +25,8 @@ namespace Masilia\IbexaAi\Ibexa\Field;
  * `FieldDefinition::fieldTypeIdentifier` and that
  * {@see FieldValueStringifier::getSupportedFieldTypes()}
  * returns). Drift here breaks stringifier dispatch.
+ *
+ * @internal
  */
 final class FieldTypes
 {

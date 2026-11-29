@@ -16,6 +16,8 @@ use Throwable;
 /**
  * What the capabilities on content types share. A change to an existing type goes through a draft of the type that
  * is published at the end, all in one repository transaction: a failure leaves no draft behind and the type as it was.
+ *
+ * @internal
  */
 abstract class TypeCapability extends RepositoryCapability
 {

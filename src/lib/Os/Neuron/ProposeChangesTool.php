@@ -18,6 +18,8 @@ use Throwable;
 /**
  * Several capabilities that belong together, approved once and applied together: if a step fails, none of the changes
  * is kept (the repository transaction is rolled back). A step can use what an earlier one produced ("$folder.location_id").
+ *
+ * @internal
  */
 final class ProposeChangesTool extends Tool
 {

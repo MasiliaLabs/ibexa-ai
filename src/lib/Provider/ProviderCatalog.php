@@ -19,6 +19,8 @@ use Masilia\IbexaAi\Security\ProviderKeys;
  * Validation messages are returned to the admin as they are (they are user-facing).
  *
  * @throws InvalidArgumentException with a message when the input cannot be applied
+ *
+ * @internal
  */
 final readonly class ProviderCatalog
 {

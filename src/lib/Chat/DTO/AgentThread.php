@@ -6,6 +6,8 @@ namespace Masilia\IbexaAi\Chat\DTO;
 
 /**
  * One conversation of a user with the agent, as the history lists it.
+ *
+ * @internal
  */
 final readonly class AgentThread
 {

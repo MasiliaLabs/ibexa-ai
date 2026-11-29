@@ -9,6 +9,8 @@ use Ibexa\Bundle\Core\DependencyInjection\Security\PolicyProvider\YamlPolicyProv
 /**
  * The permissions of the assistant, as Ibexa policies of the module "masilia_ai", so that they are given by role in
  * the admin like any other: use (read), write, destructive, structure, access.
+ *
+ * @internal
  */
 final class OsPolicyProvider extends YamlPolicyProvider
 {

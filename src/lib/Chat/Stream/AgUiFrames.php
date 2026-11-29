@@ -12,6 +12,8 @@ use NeuronAI\Workflow\Streaming\SSEEncoder;
 /**
  * Server-Sent Events framing of an AG-UI run: Neuron's own encoder, plus the keep-alive comment (a line starting
  * with a colon, which clients ignore and proxies count as activity).
+ *
+ * @internal
  */
 final class AgUiFrames
 {

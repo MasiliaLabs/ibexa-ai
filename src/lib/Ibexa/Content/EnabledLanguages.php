@@ -8,6 +8,7 @@ use Ibexa\Contracts\Core\Repository\LanguageService;
 use Masilia\Contracts\IbexaAi\Content\Languages;
 use Masilia\IbexaAi\Content\LanguageCode;
 
+/** @internal */
 final readonly class EnabledLanguages implements Languages
 {
     public function __construct(private LanguageService $languages)

@@ -15,6 +15,8 @@ use Throwable;
 
 /**
  * What the capabilities on roles, policies and users share. Everything here is ACCESS: it changes who can do what.
+ *
+ * @internal
  */
 abstract class AccessCapability extends RepositoryCapability
 {

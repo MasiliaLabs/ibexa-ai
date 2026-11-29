@@ -8,6 +8,8 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * A model offered by a provider (table app_ai_model).
+ *
+ * @internal
  */
 #[ORM\Entity]
 #[ORM\Table(name: 'app_ai_model')]

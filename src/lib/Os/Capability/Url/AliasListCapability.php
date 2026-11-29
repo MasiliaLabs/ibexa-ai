@@ -10,6 +10,7 @@ use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\IbexaAi\Ibexa\Site\SiteUrls;
 use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 
+/** @internal */
 final class AliasListCapability extends RepositoryCapability
 {
     public function __construct(Repository $repository, private readonly SiteUrls $urls)

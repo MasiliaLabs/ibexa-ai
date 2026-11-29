@@ -12,6 +12,8 @@ use Masilia\IbexaAi\Ibexa\Field\FieldTypes;
  *
  * Accepts: array of content IDs or ['destinationContentIds' => [...]].
  * Returns: array of content IDs ( Ibexa accepts a flat array for relation lists).
+ *
+ * @internal
  */
 readonly class RelationListInput implements FieldInput
 {

@@ -13,6 +13,8 @@ use Masilia\IbexaAi\Persistence\Repository\AiRequestLogRepository;
  *  - not_configured: no provider, model or key for this siteaccess;
  *  - offline: the last requests to this provider all failed;
  *  - online: otherwise.
+ *
+ * @internal
  */
 final readonly class HealthChecker
 {

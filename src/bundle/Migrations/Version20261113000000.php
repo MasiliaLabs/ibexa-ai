@@ -11,6 +11,8 @@ use Doctrine\Migrations\AbstractMigration;
  * Conversations of the content agent: one row per conversation, with its owner, title and last use. Until now a
  * user had a single conversation per siteaccess, stored under the id "agent-<user id>-<siteaccess>": each of them
  * becomes a row, so nothing already written is lost.
+ *
+ * @internal
  */
 final class Version20261113000000 extends AbstractMigration
 {

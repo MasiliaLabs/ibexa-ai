@@ -9,6 +9,8 @@ namespace Masilia\IbexaAi\Llm;
  *
  * {@see strip()} is for complete answers. {@see feed()} / {@see flush()} are for streams, where a tag can
  * be split across chunks: text that might be the start of a tag is held back until the next chunk.
+ *
+ * @internal
  */
 final class ReasoningFilter
 {

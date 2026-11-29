@@ -13,7 +13,11 @@ use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\IbexaAi\Ibexa\Content\Relation\RelationUnlinker;
 use Throwable;
 
-/** Removes a content from the relation fields that hold it: what the admin leaves to the editor when it warns that contents point at what is trashed. */
+/**
+ * Removes a content from the relation fields that hold it: what the admin leaves to the editor when it warns that contents point at what is trashed.
+ *
+ * @internal
+ */
 final class UnlinkCapability extends AbstractCapability
 {
     public function __construct(

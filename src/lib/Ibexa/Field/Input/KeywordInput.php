@@ -11,6 +11,8 @@ use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
  *
  * Accepts: a comma-separated string or an array of strings.
  * Returns: array of keyword strings.
+ *
+ * @internal
  */
 readonly class KeywordInput implements FieldInput
 {

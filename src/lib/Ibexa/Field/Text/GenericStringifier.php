@@ -14,6 +14,8 @@ use Throwable;
  *
  * Registered with the special `_fallback` pseudo-type so the registry uses it
  * when no field-type-specific stringifier matches.
+ *
+ * @internal
  */
 final readonly class GenericStringifier implements FieldValueStringifier
 {

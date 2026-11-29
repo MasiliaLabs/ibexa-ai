@@ -23,6 +23,8 @@ use Throwable;
  * The content agent. Conversation history and suspended approvals are stored in the database
  * (Neuron's PDO stores, tables created by the bundle migration), so a page reload or a second
  * request continues the same thread.
+ *
+ * @internal
  */
 class OsAgent extends Agent
 {

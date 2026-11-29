@@ -9,6 +9,8 @@ use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 
 /**
  * A capability written directly on the repository services.
+ *
+ * @internal
  */
 abstract class RepositoryCapability extends AbstractCapability
 {

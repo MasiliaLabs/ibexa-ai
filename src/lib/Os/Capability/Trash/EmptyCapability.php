@@ -12,6 +12,7 @@ use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 use stdClass;
 
+/** @internal */
 final class EmptyCapability extends AbstractCapability
 {
     public function __construct(private readonly Repository $repository)

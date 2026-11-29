@@ -22,6 +22,8 @@ use Throwable;
  * Stringifier exceptions are caught and logged (warning level) so a misbehaving
  * custom stringifier cannot crash the whole AI prompt pipeline, but operators
  * can still see what went wrong.
+ *
+ * @internal
  */
 class FieldTexts implements FieldTextsContract
 {

@@ -8,6 +8,8 @@ use RuntimeException;
 
 /**
  * The conversation exists and belongs to another user.
+ *
+ * @internal
  */
 final class ThreadAccessDeniedException extends RuntimeException
 {

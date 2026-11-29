@@ -21,6 +21,8 @@ use Ibexa\FieldTypeRichText\FieldType\RichText\Value;
  *
  * Returning a Value object (instead of a string) prevents double-processing
  * by acceptValue(), which would otherwise re-parse the XML string.
+ *
+ * @internal
  */
 readonly class RichTextInput implements FieldInput
 {

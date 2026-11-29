@@ -18,6 +18,8 @@ use Throwable;
  * The model has propose_changes, the capabilities that look around, and tool_search to find the rest of what the user may do:
  * every capability is a tool of its own (see CapabilityTool). The system prompt is the OS's text and the skills of the packages
  * built on it.
+ *
+ * @internal
  */
 readonly class OsAgentFactory
 {

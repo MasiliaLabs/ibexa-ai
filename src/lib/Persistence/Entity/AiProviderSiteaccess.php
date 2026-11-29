@@ -8,6 +8,8 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * Links a provider to a siteaccess (table app_ai_provider_siteaccess, composite key).
+ *
+ * @internal
  */
 #[ORM\Entity]
 #[ORM\Table(name: 'app_ai_provider_siteaccess')]

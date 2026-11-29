@@ -8,6 +8,7 @@ use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 use stdClass;
 
+/** @internal */
 final class RoleListCapability extends AccessCapability
 {
     public function name(): string

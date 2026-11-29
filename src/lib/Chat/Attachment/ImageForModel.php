@@ -7,6 +7,8 @@ namespace Masilia\IbexaAi\Chat\Attachment;
 /**
  * An image as it is sent to the model: not larger than what a model reads, so that it does not weigh on every
  * request of the conversation (it stays in the history).
+ *
+ * @internal
  */
 final class ImageForModel
 {

@@ -12,6 +12,8 @@ use Ibexa\Core\FieldType\Checkbox\Value as CheckboxValue;
  *
  * Accepts: bool, "true"/"false" strings, 0/1 integers.
  * Returns: CheckboxValue object.
+ *
+ * @internal
  */
 readonly class BooleanInput implements FieldInput
 {

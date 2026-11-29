@@ -7,6 +7,8 @@ namespace Masilia\IbexaAi\Provider;
 /**
  * Providers supported by the assistant. Values are the identifiers stored in
  * `ibexa_ai_provider.identifier` and used in YAML configuration.
+ *
+ * @internal
  */
 enum ProviderId: string
 {

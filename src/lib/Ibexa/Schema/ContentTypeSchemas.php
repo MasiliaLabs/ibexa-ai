@@ -12,6 +12,8 @@ use Throwable;
 /**
  * The schema of any content type, read from the repository (what the content model says, with no convention about which
  * types are blocks or pages).
+ *
+ * @internal
  */
 final class ContentTypeSchemas implements ContentTypeSchemaSource
 {

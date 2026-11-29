@@ -10,6 +10,8 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * The provider API key is now stored encrypted (enc:v1: + base64), which is longer than the key itself and
  * does not fit in 255 characters. Existing keys are encrypted by `masilia:ai:encrypt-keys`.
+ *
+ * @internal
  */
 final class Version20261112000000 extends AbstractMigration
 {

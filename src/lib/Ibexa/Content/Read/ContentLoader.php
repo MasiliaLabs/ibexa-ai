@@ -11,6 +11,8 @@ use Masilia\IbexaAi\Ibexa\Field\Text\FieldTexts;
 /**
  * Reads one content by id, remote id or location, with the value of each field as text, in one language: the one asked for,
  * or the content's main language (not the repository default, which may not have its fields).
+ *
+ * @internal
  */
 readonly class ContentLoader
 {

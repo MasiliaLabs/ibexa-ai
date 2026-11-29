@@ -10,6 +10,7 @@ use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 
+/** @internal */
 final class ListCapability extends AbstractCapability
 {
     public function __construct(private readonly Repository $repository)

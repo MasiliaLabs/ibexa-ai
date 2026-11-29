@@ -7,6 +7,7 @@ namespace Masilia\IbexaAi\Os\Capability\Structure;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 
+/** @internal */
 final class TypeDescribeCapability extends TypeCapability
 {
     public function name(): string

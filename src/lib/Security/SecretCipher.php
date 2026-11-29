@@ -15,6 +15,8 @@ use SensitiveParameter;
  * version prefix allows a later change of algorithm, and tells encrypted values from legacy plain text.
  *
  * The key is either configured (32 random bytes, base64) or derived from the application secret.
+ *
+ * @internal
  */
 final readonly class SecretCipher
 {

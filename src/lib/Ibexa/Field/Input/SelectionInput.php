@@ -15,6 +15,8 @@ use Masilia\IbexaAi\Ibexa\Field\FieldTypes;
  *
  * Uses the field definition's option list (field settings) to resolve
  * labels to their index values.
+ *
+ * @internal
  */
 readonly class SelectionInput implements FieldInput
 {

@@ -10,6 +10,7 @@ use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 use RuntimeException;
 
+/** @internal */
 final class PolicyUpdateCapability extends AccessCapability
 {
     public function name(): string

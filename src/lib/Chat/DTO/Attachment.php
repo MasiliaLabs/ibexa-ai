@@ -6,6 +6,8 @@ namespace Masilia\IbexaAi\Chat\DTO;
 
 /**
  * An image the user attached to a message, kept on the server for the conversation.
+ *
+ * @internal
  */
 final readonly class Attachment
 {

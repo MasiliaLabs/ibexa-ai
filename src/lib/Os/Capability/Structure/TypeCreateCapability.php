@@ -14,6 +14,7 @@ use Masilia\Contracts\IbexaAi\Os\Risk;
 use RuntimeException;
 use Throwable;
 
+/** @internal */
 final class TypeCreateCapability extends TypeCapability
 {
     public function __construct(

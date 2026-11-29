@@ -15,7 +15,11 @@ use Masilia\IbexaAi\Ibexa\Content\Write\WriteChecks;
 use Masilia\IbexaAi\Ibexa\Rules\LocationRules;
 use Throwable;
 
-/** Moves a content to the trash: it can be restored with trash.restore, nothing is deleted for good. */
+/**
+ * Moves a content to the trash: it can be restored with trash.restore, nothing is deleted for good.
+ *
+ * @internal
+ */
 final class TrashCapability extends AbstractCapability
 {
     public function __construct(

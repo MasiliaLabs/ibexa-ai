@@ -8,6 +8,7 @@ use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 use stdClass;
 
+/** @internal */
 final class GroupListCapability extends TypeCapability
 {
     public function name(): string

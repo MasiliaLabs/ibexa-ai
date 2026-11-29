@@ -10,6 +10,8 @@ use Masilia\IbexaAi\Persistence\Entity\AiModel;
 
 /**
  * @extends ServiceEntityRepository<AiModel>
+ *
+ * @internal
  */
 class AiModelRepository extends ServiceEntityRepository
 {

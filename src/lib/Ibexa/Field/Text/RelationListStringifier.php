@@ -10,6 +10,7 @@ use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use Masilia\IbexaAi\Ibexa\Field\FieldTypes;
 use Throwable;
 
+/** @internal */
 final readonly class RelationListStringifier implements FieldValueStringifier
 {
     /** Maximum related items to resolve (avoids huge payloads on large relations). */

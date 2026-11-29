@@ -10,6 +10,7 @@ use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 use Throwable;
 
+/** @internal */
 final class DeleteCapability extends RepositoryCapability
 {
     public function name(): string

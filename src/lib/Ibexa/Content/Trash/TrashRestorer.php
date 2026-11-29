@@ -15,6 +15,8 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Query;
  * The trash cannot be searched by content id: the criterion is not implemented for the trash by the
  * search engines this project uses (it throws NotImplementedException), and a trashed content no longer
  * has a main location to load the trash item from. So the trash is read page by page and filtered here.
+ *
+ * @internal
  */
 class TrashRestorer
 {

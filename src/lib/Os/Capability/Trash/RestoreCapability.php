@@ -11,7 +11,11 @@ use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\IbexaAi\Ibexa\Content\Trash\TrashRestorer;
 use Throwable;
 
-/** Puts trashed contents back where they were. Writes through the trash service, with the rights of the current user. */
+/**
+ * Puts trashed contents back where they were. Writes through the trash service, with the rights of the current user.
+ *
+ * @internal
+ */
 final class RestoreCapability extends AbstractCapability
 {
     public function __construct(private readonly TrashRestorer $restorer)

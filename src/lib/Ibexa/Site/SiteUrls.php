@@ -24,6 +24,8 @@ use Throwable;
  * The admin is the one the user is in. A siteaccess and the admin dedicated to it share the domain of their session cookie (the
  * contributor logs in once, on the admin of the site): a user in such an admin only gets the sites of that domain; in the global
  * admin, every site. The languages of a site are its child siteaccesses (one per language), each given its own address.
+ *
+ * @internal
  */
 readonly class SiteUrls
 {
