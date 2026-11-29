@@ -6,23 +6,24 @@ namespace Masilia\IbexaAi\Tests\Lib\Os;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
-use Ibexa\Core\Base\Exceptions\UnauthorizedException;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
+use Ibexa\Core\Base\Exceptions\UnauthorizedException;
 use Ibexa\Core\Repository\Values\User\UserReference;
-use Masilia\IbexaAi\Os\Access\CapabilityAccess;
-use Masilia\IbexaAi\Os\Audit\AuditLog;
-use Masilia\IbexaAi\Os\Audit\RunContext;
-use Masilia\IbexaAi\Os\Execution\CapabilityRunner;
-use Masilia\IbexaAi\Os\Neuron\CapabilityTool;
-use Masilia\IbexaAi\Os\Neuron\CapabilityToolPool;
 use Masilia\Contracts\IbexaAi\Os\Capability;
-use Masilia\IbexaAi\Os\CapabilityRegistry;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
-use PHPUnit\Framework\TestCase;
+use Masilia\IbexaAi\Os\Access\CapabilityAccess;
+use Masilia\IbexaAi\Os\Audit\AuditLog;
+use Masilia\IbexaAi\Os\Audit\RunContext;
+use Masilia\IbexaAi\Os\CapabilityRegistry;
+use Masilia\IbexaAi\Os\Execution\CapabilityRunner;
+use Masilia\IbexaAi\Os\Neuron\CapabilityTool;
+use Masilia\IbexaAi\Os\Neuron\CapabilityToolPool;
 use NeuronAI\Agent\Middleware\ToolSearchTool;
+use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
+use RuntimeException;
 
 final class OsToolsTest extends TestCase
 {
@@ -47,24 +48,57 @@ final class OsToolsTest extends TestCase
         $ran = &$this->ran;
 
         return new class($name, $risk, $behaviour, $ran) implements Capability {
-            public function __construct(private string $name, private Risk $risk, private array $behaviour, private array &$ran) {}
+            public function __construct(private readonly string $name, private readonly Risk $risk, private array $behaviour, private array &$ran)
+            {
+            }
 
-            public function name(): string { return $this->name; }
-            public function summary(): string { return 'Summary of ' . $this->name; }
-            public function description(): string { return 'Description of ' . $this->name; }
-            public function inputSchema(): array { return ['type' => 'object', 'required' => ['id'], 'properties' => ['id' => ['type' => 'integer', 'minimum' => 1]]]; }
-            public function risk(): Risk { return $this->risk; }
-            public function requires(): array { return $this->behaviour['requires'] ?? []; }
-            public function examples(): array { return [['description' => 'Example', 'arguments' => ['id' => 1]]]; }
-            public function validate(array $arguments): ?string { return $this->behaviour['problem'] ?? null; }
+            public function name(): string
+            {
+                return $this->name;
+            }
+
+            public function summary(): string
+            {
+                return 'Summary of '.$this->name;
+            }
+
+            public function description(): string
+            {
+                return 'Description of '.$this->name;
+            }
+
+            public function inputSchema(): array
+            {
+                return ['type' => 'object', 'required' => ['id'], 'properties' => ['id' => ['type' => 'integer', 'minimum' => 1]]];
+            }
+
+            public function risk(): Risk
+            {
+                return $this->risk;
+            }
+
+            public function requires(): array
+            {
+                return $this->behaviour['requires'] ?? [];
+            }
+
+            public function examples(): array
+            {
+                return [['description' => 'Example', 'arguments' => ['id' => 1]]];
+            }
+
+            public function validate(array $arguments): ?string
+            {
+                return $this->behaviour['problem'] ?? null;
+            }
 
             public function preview(array $arguments): Preview
             {
                 if ($this->behaviour['previewFails'] ?? false) {
-                    throw new \RuntimeException('no preview');
+                    throw new RuntimeException('no preview');
                 }
 
-                return new Preview('Do ' . $this->name, [['Id', (string) $arguments['id']]]);
+                return new Preview('Do '.$this->name, [['Id', (string) $arguments['id']]]);
             }
 
             public function execute(array $arguments): CapabilityResult
@@ -74,22 +108,22 @@ final class OsToolsTest extends TestCase
                     throw $this->behaviour['throws'];
                 }
 
-                return CapabilityResult::ok('Done ' . $this->name, ['id' => $arguments['id']]);
+                return CapabilityResult::ok('Done '.$this->name, ['id' => $arguments['id']]);
             }
         };
     }
 
     /**
-     * @param list<Capability>     $capabilities
-     * @param array<string, bool>  $domains
-     * @param list<string>         $denied "module/function" the user does not have
+     * @param list<Capability>    $capabilities
+     * @param array<string, bool> $domains
+     * @param list<string>        $denied       "module/function" the user does not have
      *
      * @return array{CapabilityToolPool, CapabilityRunner}
      */
     private function os(array $capabilities, array $domains = [], array $denied = []): array
     {
         $permissions = $this->createMock(PermissionResolver::class);
-        $permissions->method('hasAccess')->willReturnCallback(static fn (string $module, string $function): bool => !in_array($module . '/' . $function, $denied, true));
+        $permissions->method('hasAccess')->willReturnCallback(static fn (string $module, string $function): bool => !in_array($module.'/'.$function, $denied, true));
         $permissions->method('getCurrentUserReference')->willReturn(new UserReference(14));
 
         $registry = new CapabilityRegistry($capabilities);
@@ -134,7 +168,7 @@ final class OsToolsTest extends TestCase
 
         self::assertSame('location__set_main', $tool->getName());
         self::assertSame('location.set_main', CapabilityTool::capabilityName($tool->getName()));
-        self::assertSame(1, preg_match('/^[a-zA-Z0-9_-]{1,64}$/', $tool->getName()), 'a name every provider accepts');
+        self::assertMatchesRegularExpression('/^[a-zA-Z0-9_-]{1,64}$/', $tool->getName(), 'a name every provider accepts');
         self::assertSame('integer', $tool->getInputSchema()['properties']['id']['type']);
         self::assertStringContainsString('Summary of location.set_main Description of location.set_main', (string) $tool->getDescription());
         self::assertStringContainsString('the user approves it first', (string) $tool->getDescription());
@@ -272,7 +306,7 @@ final class OsToolsTest extends TestCase
 
     public function testAFailureOfTheCapabilityIsAnsweredAndRecordedWithoutLeakingAnException(): void
     {
-        [, $result] = $this->call($this->tool($this->capability('content.change', Risk::WRITE, ['throws' => new \RuntimeException('database is gone')])), ['id' => 5]);
+        [, $result] = $this->call($this->tool($this->capability('content.change', Risk::WRITE, ['throws' => new RuntimeException('database is gone')])), ['id' => 5]);
 
         self::assertFalse($result['success']);
         self::assertStringContainsString('content.change failed: database is gone', $result['message']);

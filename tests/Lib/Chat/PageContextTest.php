@@ -33,9 +33,6 @@ final class PageContextTest extends TestCase
         self::assertStringNotContainsString('Ignore', $page->toPrompt());
     }
 
-    /**
-     * @param mixed $context
-     */
     #[DataProvider('unusable')]
     public function testAnUnusableContextGivesNoPage(mixed $context): void
     {

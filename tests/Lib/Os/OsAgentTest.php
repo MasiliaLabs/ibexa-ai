@@ -8,17 +8,17 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
 use Ibexa\Core\Repository\Values\User\UserReference;
-use Masilia\IbexaAi\Os\Access\CapabilityAccess;
-use Masilia\IbexaAi\Os\Audit\AuditLog;
-use Masilia\IbexaAi\Os\Audit\RunContext;
-use Masilia\IbexaAi\Os\Execution\CapabilityRunner;
-use Masilia\IbexaAi\Os\Neuron\CapabilityToolPool;
-use Masilia\IbexaAi\Os\Neuron\OsAgent;
 use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Os\Access\CapabilityAccess;
+use Masilia\IbexaAi\Os\Audit\AuditLog;
+use Masilia\IbexaAi\Os\Audit\RunContext;
 use Masilia\IbexaAi\Os\CapabilityRegistry;
+use Masilia\IbexaAi\Os\Execution\CapabilityRunner;
+use Masilia\IbexaAi\Os\Neuron\CapabilityToolPool;
+use Masilia\IbexaAi\Os\Neuron\OsAgent;
 use NeuronAI\Chat\History\InMemoryMessageStore;
 use NeuronAI\Chat\History\MessageStoreInterface;
 use NeuronAI\Chat\Messages\AssistantMessage;
@@ -57,17 +57,44 @@ final class OsAgentTest extends TestCase
         $ran = &$this->ran;
 
         return new class($name, $summary, $risk, $ran) extends AbstractCapability {
-            public function __construct(private string $name, private string $summary, private Risk $risk, private array &$ran)
+            public function __construct(private readonly string $name, private readonly string $summary, private readonly Risk $risk, private array &$ran)
             {
             }
 
-            public function name(): string { return $this->name; }
-            public function summary(): string { return $this->summary; }
-            public function description(): string { return $this->summary . ' (details)'; }
-            public function inputSchema(): array { return ['type' => 'object', 'required' => ['id'], 'properties' => ['id' => ['type' => 'integer']]]; }
-            public function risk(): Risk { return $this->risk; }
-            public function examples(): array { return [['description' => 'Example', 'arguments' => ['id' => 1]]]; }
-            public function preview(array $arguments): Preview { return new Preview('Do ' . $this->name, [['Id', (string) $arguments['id']]]); }
+            public function name(): string
+            {
+                return $this->name;
+            }
+
+            public function summary(): string
+            {
+                return $this->summary;
+            }
+
+            public function description(): string
+            {
+                return $this->summary.' (details)';
+            }
+
+            public function inputSchema(): array
+            {
+                return ['type' => 'object', 'required' => ['id'], 'properties' => ['id' => ['type' => 'integer']]];
+            }
+
+            public function risk(): Risk
+            {
+                return $this->risk;
+            }
+
+            public function examples(): array
+            {
+                return [['description' => 'Example', 'arguments' => ['id' => 1]]];
+            }
+
+            public function preview(array $arguments): Preview
+            {
+                return new Preview('Do '.$this->name, [['Id', (string) $arguments['id']]]);
+            }
 
             public function execute(array $arguments): CapabilityResult
             {
@@ -173,7 +200,7 @@ final class OsAgentTest extends TestCase
         // The model keeps calling the same tool, one call per message, one more time than it may.
         $script = [];
         for ($call = 1; $call <= OsAgent::CALL_BUDGET + 1; ++$call) {
-            $script[] = new ToolCallMessage('Again.', [new ToolCall('content__look', 'call-' . $call, ['id' => $call])]);
+            $script[] = new ToolCallMessage('Again.', [new ToolCall('content__look', 'call-'.$call, ['id' => $call])]);
         }
         $script[] = new AssistantMessage('Here is what I found.');
         $agent = $this->agent(new FakeAIProvider(...$script), []);

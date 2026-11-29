@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Masilia\IbexaAi\Tests\Lib\Ibexa\Content;
 
 use Doctrine\DBAL\DriverManager;
-use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\LanguageService;
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
@@ -14,11 +13,11 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Language;
 use Ibexa\Core\Base\Exceptions\NotFoundException;
 use Ibexa\Core\Repository\Values\Content\Location;
 use Ibexa\Core\Repository\Values\User\UserReference;
+use Masilia\Contracts\IbexaAi\Site\SiteLocations;
 use Masilia\IbexaAi\Chat\Attachment\AttachmentStore;
-use Masilia\IbexaAi\Ibexa\Site\SiteLanguages;
 use Masilia\IbexaAi\Ibexa\Content\EnabledLanguages;
 use Masilia\IbexaAi\Ibexa\Content\Write\WriteChecks;
-use Masilia\Contracts\IbexaAi\Site\SiteLocations;
+use Masilia\IbexaAi\Ibexa\Site\SiteLanguages;
 use Masilia\IbexaAi\Tests\Lib\Ibexa\Schema\BlockCatalogFactoryTrait;
 
 /**
@@ -108,7 +107,7 @@ trait WriteFixtures
         $connection->executeStatement('CREATE TABLE app_ai_attachment (
             id CHAR(36) PRIMARY KEY, user_id INT NOT NULL, name VARCHAR(160) NOT NULL, mime VARCHAR(40) NOT NULL, size INT NOT NULL,
             width INT NOT NULL, height INT NOT NULL, filename VARCHAR(80) NOT NULL, created_at DATETIME NOT NULL)');
-        $store = new AttachmentStore($connection, sys_get_temp_dir() . '/ai-plan-test-' . bin2hex(random_bytes(4)));
+        $store = new AttachmentStore($connection, sys_get_temp_dir().'/ai-plan-test-'.bin2hex(random_bytes(4)));
         $path = tempnam(sys_get_temp_dir(), 'img') ?: '';
         imagepng(imagecreatetruecolor(20, 20), $path);
 

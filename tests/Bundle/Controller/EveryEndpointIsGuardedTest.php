@@ -22,8 +22,8 @@ final class EveryEndpointIsGuardedTest extends TestCase
     private function controllers(): array
     {
         $controllers = [];
-        foreach (glob(__DIR__ . '/../../../src/bundle/Controller/*Controller.php') ?: [] as $file) {
-            $controllers[] = new ReflectionClass('Masilia\\Bundle\\IbexaAi\\Controller\\' . basename($file, '.php'));
+        foreach (glob(__DIR__.'/../../../src/bundle/Controller/*Controller.php') ?: [] as $file) {
+            $controllers[] = new ReflectionClass('Masilia\\Bundle\\IbexaAi\\Controller\\'.basename($file, '.php'));
         }
 
         return $controllers;
@@ -39,7 +39,7 @@ final class EveryEndpointIsGuardedTest extends TestCase
             }
         }
 
-        self::assertSame([], $unguarded, "These controllers do not check an access of their own:\n" . implode("\n", $unguarded));
+        self::assertSame([], $unguarded, "These controllers do not check an access of their own:\n".implode("\n", $unguarded));
     }
 
     public function testWhatChangesSomethingAsksForTheCsrfTokenOfTheAdmin(): void
@@ -50,13 +50,13 @@ final class EveryEndpointIsGuardedTest extends TestCase
                 foreach ($method->getAttributes(Route::class) as $attribute) {
                     $methods = (array) ($attribute->newInstance()->getMethods() ?: []);
                     if (array_diff($methods, ['GET', 'HEAD']) !== [] && !$class->implementsInterface(CsrfProtectedController::class)) {
-                        $open[] = $class->getShortName() . '::' . $method->getName();
+                        $open[] = $class->getShortName().'::'.$method->getName();
                     }
                 }
             }
         }
 
-        self::assertSame([], $open, "These routes change something without the CSRF token of the admin:\n" . implode("\n", $open));
+        self::assertSame([], $open, "These routes change something without the CSRF token of the admin:\n".implode("\n", $open));
     }
 
     public function testTheBundleHasTheEndpointsThisTestCovers(): void

@@ -6,7 +6,6 @@ namespace Masilia\IbexaAi\Ibexa\Field\Input;
 
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use Ibexa\FieldTypeMatrix\FieldType\Value\Row;
-use Masilia\IbexaAi\Ibexa\Field\Input\FieldInput;
 
 /**
  * Normalizes LLM output into the format expected by ezmatrix fields.
@@ -61,6 +60,7 @@ readonly class MatrixInput implements FieldInput
             if ($unwrapped !== null) {
                 return $this->rowsFromArray($unwrapped);
             }
+
             return $this->rowsFromArray($value);
         }
 
@@ -70,6 +70,7 @@ readonly class MatrixInput implements FieldInput
             if ($unwrapped !== null) {
                 return $this->rowsFromArray($unwrapped);
             }
+
             return $this->rowsFromArray([$value]);
         }
 
@@ -78,6 +79,7 @@ readonly class MatrixInput implements FieldInput
 
     /**
      * @param array<int, mixed> $items
+     *
      * @return list<Row>
      */
     private function rowsFromArray(array $items): array
@@ -92,6 +94,7 @@ readonly class MatrixInput implements FieldInput
                 $rows[] = new Row($this->sanitizeCells($item));
             }
         }
+
         return $rows;
     }
 
@@ -100,13 +103,12 @@ readonly class MatrixInput implements FieldInput
      * on each cell and would TypeError on arrays / non-strings.
      *
      * @param array<string, mixed> $cells
+     *
      * @return array<string, string>
      */
     private function sanitizeCells(array $cells): array
     {
-        return array_map(function ($cell) {
-            return $this->stringifyCell($cell);
-        }, $cells);
+        return array_map($this->stringifyCell(...), $cells);
     }
 
     private function stringifyCell(mixed $cell): string
@@ -122,15 +124,16 @@ readonly class MatrixInput implements FieldInput
             $isList = array_is_list($cell);
             $allScalars = $isList && array_reduce(
                 $cell,
-                static fn($carry, $v) => $carry && (is_string($v) || is_scalar($v) || $v === null),
+                static fn ($carry, $v) => $carry && (is_string($v) || is_scalar($v) || $v === null),
                 true,
             );
             if ($isList && $allScalars) {
                 return implode("\n", array_map(
-                    static fn($v) => $v === null ? '' : (string) $v,
+                    static fn ($v) => $v === null ? '' : (string) $v,
                     $cell,
                 ));
             }
+
             return (string) json_encode($cell, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         }
         if ($cell === true) {
@@ -150,6 +153,7 @@ readonly class MatrixInput implements FieldInput
                 return false;
             }
         }
+
         return $value !== [];
     }
 
@@ -165,6 +169,7 @@ readonly class MatrixInput implements FieldInput
      * decoded list; otherwise returns null.
      *
      * @param array<int, mixed> $rows
+     *
      * @return array<int, array<string, mixed>>|null
      */
     private function tryUnwrapJsonRows(FieldDefinition $fieldDef, array $rows): ?array
@@ -228,6 +233,7 @@ readonly class MatrixInput implements FieldInput
                 $ids[] = (string) $column['identifier'];
             }
         }
+
         return $ids;
     }
 }

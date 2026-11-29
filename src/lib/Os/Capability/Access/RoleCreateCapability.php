@@ -7,6 +7,7 @@ namespace Masilia\IbexaAi\Os\Capability\Access;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Throwable;
 
 final class RoleCreateCapability extends AccessCapability
 {
@@ -77,7 +78,7 @@ final class RoleCreateCapability extends AccessCapability
             }
             $roles->publishRoleDraft($draft);
             $this->repository->commit();
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             $this->repository->rollback();
             throw $e;
         }

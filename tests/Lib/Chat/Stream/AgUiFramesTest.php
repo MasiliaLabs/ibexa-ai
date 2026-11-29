@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Masilia\IbexaAi\Tests\Lib\Chat\Stream;
 
 use Generator;
+use JsonException;
 use Masilia\IbexaAi\Chat\Stream\AgUiFrames;
 use Masilia\IbexaAi\Chat\Stream\ReasoningFilteredAGUIAdapter;
 use NeuronAI\Workflow\Streaming\ProtocolEvent;
@@ -40,7 +41,7 @@ final class AgUiFramesTest extends TestCase
     {
         $frames = iterator_to_array(AgUiFrames::encode($this->events([new ProtocolEvent(ReasoningFilteredAGUIAdapter::KEEP_ALIVE)])), false);
 
-        self::assertSame([': keep-alive' . "\n\n"], $frames);
+        self::assertSame([': keep-alive'."\n\n"], $frames);
         self::assertStringNotContainsString('data:', $frames[0]);
     }
 
@@ -50,7 +51,7 @@ final class AgUiFramesTest extends TestCase
             yield new ProtocolEvent('CUSTOM', ['value' => INF]);
         })();
 
-        $this->expectException(\JsonException::class);
+        $this->expectException(JsonException::class);
         iterator_to_array(AgUiFrames::encode($run), false);
     }
 }

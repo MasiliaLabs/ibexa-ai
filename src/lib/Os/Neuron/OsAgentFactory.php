@@ -9,6 +9,8 @@ use Masilia\Contracts\IbexaAi\Observability\UsageRecorder;
 use Masilia\Contracts\IbexaAi\Provider\ChatProviders;
 use NeuronAI\Chat\History\SQLMessageStore;
 use PDO;
+use RuntimeException;
+use Throwable;
 
 /**
  * Builds the content agent for a siteaccess and a conversation thread.
@@ -20,7 +22,7 @@ use PDO;
 readonly class OsAgentFactory
 {
     /** The capabilities the model has from the start of every turn: the ones that look around. */
-    private const ALWAYS = ['content.search', 'content.load', 'tree.browse'];
+    private const array ALWAYS = ['content.search', 'content.load', 'tree.browse'];
 
     public function __construct(
         private ChatProviders $chat,
@@ -38,7 +40,7 @@ readonly class OsAgentFactory
      */
     public static function isNamedIn(string $text, string $capability): bool
     {
-        $pattern = '/(?<![a-z0-9_.])(?:' . preg_quote($capability, '/') . '|' . preg_quote(CapabilityTool::toolName($capability), '/') . ')(?![a-z0-9_])/';
+        $pattern = '/(?<![a-z0-9_.])(?:'.preg_quote($capability, '/').'|'.preg_quote(CapabilityTool::toolName($capability), '/').')(?![a-z0-9_])/';
 
         return preg_match($pattern, $text) === 1;
     }
@@ -50,7 +52,7 @@ readonly class OsAgentFactory
     {
         try {
             return $this->chat->forSiteaccess($siteaccess)->supportsVision;
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return false;
         }
     }
@@ -96,7 +98,7 @@ readonly class OsAgentFactory
         // Neuron's DatabasePersistence stores the partition (the workflow id, here the thread id) hex-encoded.
         // Exact match only: one thread id can be the prefix of another ("…-admin" and "…-admin_shop").
         $statement = $this->pdo()->prepare(
-            'DELETE FROM ' . OsAgent::WORKFLOW_TABLE . ' WHERE `partition` = ?',
+            'DELETE FROM '.OsAgent::WORKFLOW_TABLE.' WHERE `partition` = ?',
         );
         $statement->execute([bin2hex($threadId)]);
     }
@@ -105,7 +107,7 @@ readonly class OsAgentFactory
     {
         $connection = $this->entities->getConnection()->getNativeConnection();
         if (!$connection instanceof PDO) {
-            throw new \RuntimeException('The agent needs a PDO connection.');
+            throw new RuntimeException('The agent needs a PDO connection.');
         }
 
         return $connection;

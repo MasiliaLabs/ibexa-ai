@@ -18,9 +18,9 @@ use Throwable;
  */
 final readonly class ContentMentions
 {
-    public const LIMIT = 8;
-    private const CANDIDATES = 40;
-    private const MAX_QUERY = 40;
+    public const int LIMIT = 8;
+    private const int CANDIDATES = 40;
+    private const int MAX_QUERY = 40;
 
     public function __construct(private Repository $repository)
     {
@@ -74,7 +74,7 @@ final readonly class ContentMentions
 
             $result = $this->repository->getSearchService()->findContentInfo(
                 new Query([
-                    'filter' => new Criterion\ContentName('*' . $query . '*'),
+                    'filter' => new Criterion\ContentName('*'.$query.'*'),
                     'sortClauses' => [new SortClause\ContentName()],
                     'limit' => self::CANDIDATES,
                 ]),

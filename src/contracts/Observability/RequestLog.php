@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Masilia\Contracts\IbexaAi\Observability;
 
+use DateTimeImmutable;
+
 /**
  * One model call, as recorded for the usage dashboard. Contains no prompt or answer text.
  */
@@ -19,7 +21,7 @@ final readonly class RequestLog
         public ?int $tokensIn = null,
         public ?int $tokensOut = null,
         public ?string $finishReason = null,
-        public \DateTimeImmutable $createdAt = new \DateTimeImmutable(),
+        public DateTimeImmutable $createdAt = new DateTimeImmutable(),
     ) {
     }
 }

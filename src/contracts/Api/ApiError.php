@@ -9,12 +9,12 @@ namespace Masilia\Contracts\IbexaAi\Api;
  */
 final readonly class ApiError
 {
-    public const ACCESS_DENIED = 'ACCESS_DENIED';
-    public const VALIDATION_ERROR = 'VALIDATION_ERROR';
-    public const NOT_FOUND = 'NOT_FOUND';
-    public const UNSUPPORTED_FIELD_TYPE = 'UNSUPPORTED_FIELD_TYPE';
-    public const INVALID_OUTPUT = 'INVALID_OUTPUT';
-    public const SERVICE_UNAVAILABLE = 'SERVICE_UNAVAILABLE';
+    public const string ACCESS_DENIED = 'ACCESS_DENIED';
+    public const string VALIDATION_ERROR = 'VALIDATION_ERROR';
+    public const string NOT_FOUND = 'NOT_FOUND';
+    public const string UNSUPPORTED_FIELD_TYPE = 'UNSUPPORTED_FIELD_TYPE';
+    public const string INVALID_OUTPUT = 'INVALID_OUTPUT';
+    public const string SERVICE_UNAVAILABLE = 'SERVICE_UNAVAILABLE';
 
     public function __construct(
         public string $code,

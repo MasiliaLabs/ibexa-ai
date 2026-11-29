@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Localization;
 
-use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
+use Throwable;
 
 final class LanguageUpdateCapability extends RepositoryCapability
 {
@@ -53,7 +54,7 @@ final class LanguageUpdateCapability extends RepositoryCapability
         }
         try {
             $this->repository->getContentLanguageService()->loadLanguage((string) $arguments['language_code']);
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return sprintf('There is no language "%s": see localization.language.list.', $arguments['language_code']);
         }
 

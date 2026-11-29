@@ -6,7 +6,6 @@ namespace Masilia\IbexaAi\Provider;
 
 use Masilia\Contracts\IbexaAi\Provider\ChatConnection;
 use Masilia\Contracts\IbexaAi\Provider\ChatProviders;
-use Masilia\IbexaAi\Provider\ProviderFactory;
 
 /** {@see ChatProviders} from the admin settings and the bundle configuration. */
 final readonly class SiteaccessChatProviders implements ChatProviders

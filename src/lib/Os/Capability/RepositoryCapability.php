@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability;
 
-use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Ibexa\Contracts\Core\Repository\Repository;
+use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 
 /**
  * A capability written directly on the repository services.

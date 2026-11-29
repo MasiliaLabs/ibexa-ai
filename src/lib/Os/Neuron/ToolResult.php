@@ -10,9 +10,9 @@ readonly class ToolResult
 {
     /** @param array<string, mixed> $data */
     public function __construct(
-        public bool   $success,
+        public bool $success,
         public string $message = '',
-        public array  $data = [],
+        public array $data = [],
     ) {
     }
 

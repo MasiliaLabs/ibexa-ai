@@ -4,6 +4,9 @@ All notable changes to `masilia/ibexa-ai` are documented here. The format follow
 
 ## [Unreleased]
 
+### Changed
+- The code is formatted by PHP CS Fixer and refactored by Rector with the presets of `masilia/ibexa-dev-tools` (`@Symfony`, PHP 8.3, typed constants, attributes of Symfony), and the CI checks both. No behaviour changes.
+
 ### Added
 - `AbstractCapability::flag($arguments, $key, $default)`: reads an argument that is a flag (a boolean, or what says so: "true", "false", "yes", "no", 1, 0), the default for anything else. The capabilities of this package use it where they used PHP truthiness.
 

@@ -18,10 +18,6 @@ class AiModel
     #[ORM\Column(type: 'integer')]
     private ?int $id = null;
 
-    #[ORM\ManyToOne(targetEntity: AiProvider::class, inversedBy: 'models')]
-    #[ORM\JoinColumn(name: 'provider_id', nullable: false, onDelete: 'CASCADE')]
-    private AiProvider $provider;
-
     #[ORM\Column(length: 100)]
     private string $name = '';
 
@@ -40,9 +36,11 @@ class AiModel
     #[ORM\Column(name: 'max_tokens', type: 'integer')]
     private int $maxTokens = 4096;
 
-    public function __construct(AiProvider $provider)
-    {
-        $this->provider = $provider;
+    public function __construct(
+        #[ORM\ManyToOne(targetEntity: AiProvider::class, inversedBy: 'models')]
+        #[ORM\JoinColumn(name: 'provider_id', nullable: false, onDelete: 'CASCADE')]
+        private AiProvider $provider
+    ) {
     }
 
     public function getId(): ?int

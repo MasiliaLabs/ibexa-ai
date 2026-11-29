@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Masilia\IbexaAi\Tests\Lib\Provider;
 
 use Doctrine\ORM\EntityManagerInterface;
-use Masilia\IbexaAi\Provider\ProviderCatalog;
 use Masilia\IbexaAi\Persistence\Entity\AiProvider;
 use Masilia\IbexaAi\Persistence\Repository\AiModelRepository;
 use Masilia\IbexaAi\Persistence\Repository\AiProviderRepository;
+use Masilia\IbexaAi\Provider\ProviderCatalog;
 use Masilia\IbexaAi\Security\ProviderKeys;
 use Masilia\IbexaAi\Security\SecretCipher;
 use PHPUnit\Framework\TestCase;
@@ -34,7 +34,7 @@ final class ProviderCatalogKeysTest extends TestCase
         $providers->method('find')->willReturnCallback(static fn (int $id) => $existing[$id - 1] ?? null);
         $providers->method('findBy')->willReturn($existing);
 
-        return new ProviderCatalog($this->createMock(EntityManagerInterface::class), $providers, $this->createMock(AiModelRepository::class), $this->keys);
+        return new ProviderCatalog($this->createStub(EntityManagerInterface::class), $providers, $this->createStub(AiModelRepository::class), $this->keys);
     }
 
     public function testANewKeyIsStoredEncrypted(): void

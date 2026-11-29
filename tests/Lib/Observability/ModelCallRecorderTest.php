@@ -21,6 +21,7 @@ use NeuronAI\Tools\ToolCall;
 use NeuronAI\Workflow\Persistence\InMemoryPersistence;
 use NeuronAI\Workflow\Persistence\PersistenceInterface;
 use PHPUnit\Framework\TestCase;
+use Throwable;
 
 /** Every call of an agent to the model is recorded for the usage dashboard, from Neuron's own events. */
 final class ModelCallRecorderTest extends TestCase
@@ -95,7 +96,7 @@ final class ModelCallRecorderTest extends TestCase
 
         try {
             $agent->chat(new UserMessage('Hi'));
-        } catch (\Throwable) {
+        } catch (Throwable) {
             // The tool does not exist: the call of the model before it is what is counted.
         }
 
@@ -110,7 +111,7 @@ final class ModelCallRecorderTest extends TestCase
         try {
             $agent->chat(new UserMessage('Hi'));
             self::fail('the model has no answer to give');
-        } catch (\Throwable) {
+        } catch (Throwable) {
         }
 
         self::assertNotSame([], $this->logged);

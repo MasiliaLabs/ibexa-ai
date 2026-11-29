@@ -5,9 +5,7 @@ declare(strict_types=1);
 namespace Masilia\IbexaAi\Provider;
 
 use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
-
 use NeuronAI\Providers\AIProviderInterface;
-use NeuronAI\Providers\Alibaba\DashScopeOpenAI;
 use NeuronAI\Providers\Anthropic\Anthropic;
 use NeuronAI\Providers\Gemini\Gemini;
 use NeuronAI\Providers\Mistral\Mistral;
@@ -98,7 +96,7 @@ final class ProviderFactory
         $url = rtrim(trim($url), '/');
         $path = (string) parse_url($url, PHP_URL_PATH);
 
-        return $path === '' ? $url . '/v1' : $url;
+        return $path === '' ? $url.'/v1' : $url;
     }
 
     private function qwen(ProviderConnection $connection): CompatibleDashScope

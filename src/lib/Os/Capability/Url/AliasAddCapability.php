@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Url;
 
-use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
+use Throwable;
 
 final class AliasAddCapability extends RepositoryCapability
 {
@@ -50,14 +51,14 @@ final class AliasAddCapability extends RepositoryCapability
     {
         try {
             $this->repository->getLocationService()->loadLocation((int) $arguments['location_id']);
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return sprintf('The location %d does not exist.', (int) $arguments['location_id']);
         }
         try {
             $existing = $this->repository->getURLAliasService()->lookup((string) $arguments['path'], (string) $arguments['language_code']);
 
             return sprintf('The path "%s" is already taken (alias %s).', $arguments['path'], $existing->id);
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return null;
         }
     }

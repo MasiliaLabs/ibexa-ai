@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Tests\Lib\Os;
 
+use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\IbexaAi\Ibexa\Content\Trash\TrashRestorer;
 use Masilia\IbexaAi\Os\Capability\Trash\RestoreCapability;
-use Masilia\Contracts\IbexaAi\Os\Risk;
 use PHPUnit\Framework\TestCase;
 
 final class RestoreCapabilityTest extends TestCase
@@ -35,7 +35,7 @@ final class RestoreCapabilityTest extends TestCase
 
     public function testRestoringIsAWriteWithTheRestorePolicy(): void
     {
-        $capability = new RestoreCapability($this->createMock(TrashRestorer::class));
+        $capability = new RestoreCapability($this->createStub(TrashRestorer::class));
 
         self::assertSame(Risk::WRITE, $capability->risk());
         self::assertSame([['content', 'restore']], $capability->requires());

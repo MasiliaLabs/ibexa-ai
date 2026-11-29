@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Masilia\Bundle\IbexaAi\Controller;
 
-use Ibexa\Core\MVC\Symfony\Security\Authorization\Attribute;
-use Ibexa\Contracts\Core\Repository\UserService;
-use Masilia\IbexaAi\Os\CapabilityOverview;
-use Masilia\IbexaAi\Os\Audit\AuditLog;
-use Masilia\IbexaAi\Os\Coverage\CoverageReport;
 use Ibexa\Contracts\AdminUi\Controller\Controller;
+use Ibexa\Contracts\Core\Repository\UserService;
+use Ibexa\Core\MVC\Symfony\Security\Authorization\Attribute;
+use Masilia\IbexaAi\Os\Audit\AuditLog;
+use Masilia\IbexaAi\Os\CapabilityOverview;
+use Masilia\IbexaAi\Os\Coverage\CoverageReport;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Throwable;
@@ -59,7 +59,7 @@ final class CapabilitiesPageController extends Controller
                 try {
                     $logins[$userId] = $this->users->loadUser($userId)->login;
                 } catch (Throwable) {
-                    $logins[$userId] = '#' . $userId;
+                    $logins[$userId] = '#'.$userId;
                 }
             }
             $rows[] = [

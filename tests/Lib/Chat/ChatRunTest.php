@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Tests\Lib\Chat;
 
-use Masilia\IbexaAi\Os\Neuron\OsAgentFactory;
+use Generator;
+use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
 use Masilia\IbexaAi\Chat\Attachment\UserMessageBuilder;
 use Masilia\IbexaAi\Chat\ChatRun;
 use Masilia\IbexaAi\Chat\Refusal;
@@ -12,16 +13,18 @@ use Masilia\IbexaAi\Chat\RunRefused;
 use Masilia\IbexaAi\Chat\Thread\AgentThreads;
 use Masilia\IbexaAi\Chat\Thread\ThreadAccessDeniedException;
 use Masilia\IbexaAi\Os\Audit\RunContext;
-use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
+use Masilia\IbexaAi\Os\Neuron\OsAgentFactory;
 use NeuronAI\Workflow\Streaming\ProtocolEvent;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
+use RuntimeException;
+use Throwable;
 
 /** One chat run: what is refused before the agent is built, how a run that cannot start is told, how a run that fails on the way ends. */
 final class ChatRunTest extends TestCase
 {
-    private const THREAD = 'thread-0001';
+    private const string THREAD = 'thread-0001';
 
     private OsAgentFactory&MockObject $agents;
     private AgentThreads&MockObject $threads;
@@ -33,7 +36,7 @@ final class ChatRunTest extends TestCase
         $this->threads = $this->createMock(AgentThreads::class);
         $this->logger = $this->createMock(LoggerInterface::class);
 
-        return new ChatRun($this->agents, $this->threads, $this->createMock(UserMessageBuilder::class), $this->createMock(RunContext::class), $this->logger);
+        return new ChatRun($this->agents, $this->threads, $this->createStub(UserMessageBuilder::class), $this->createStub(RunContext::class), $this->logger);
     }
 
     /** @return array<string, mixed> */
@@ -117,7 +120,7 @@ final class ChatRunTest extends TestCase
     public function testAnUnexpectedFailureToStartIsLoggedButToldTheSameWay(): void
     {
         $chat = $this->chatRun();
-        $this->agents->method('create')->willThrowException(new \RuntimeException('the database is down'));
+        $this->agents->method('create')->willThrowException(new RuntimeException('the database is down'));
         $this->logger->expects(self::once())->method('error');
 
         $frames = self::all($chat->start($this->input(), 14, 'site')->frames);
@@ -126,7 +129,7 @@ final class ChatRunTest extends TestCase
     }
 
     /** @param list<ProtocolEvent> $events */
-    private function events(array $events, ?\Throwable $thenFail = null): \Generator
+    private function events(array $events, ?Throwable $thenFail = null): Generator
     {
         foreach ($events as $event) {
             yield $event;
@@ -141,7 +144,7 @@ final class ChatRunTest extends TestCase
         $chat = $this->chatRun();
         $this->logger->expects(self::once())->method('error');
 
-        $frames = self::all($chat->stream($this->events([new ProtocolEvent('TEXT_MESSAGE_CONTENT', ['delta' => 'Hel'])], new \RuntimeException('the model hung up'))));
+        $frames = self::all($chat->stream($this->events([new ProtocolEvent('TEXT_MESSAGE_CONTENT', ['delta' => 'Hel'])], new RuntimeException('the model hung up'))));
 
         self::assertCount(2, $frames);
         self::assertStringContainsString('TEXT_MESSAGE_CONTENT', $frames[0]);
@@ -164,9 +167,9 @@ final class ChatRunTest extends TestCase
         $chat = $this->chatRun();
 
         foreach (['RUN_ERROR', 'RUN_FINISHED'] as $terminal) {
-            $frames = self::all($chat->stream($this->events([new ProtocolEvent($terminal, ['message' => 'x'])], new \RuntimeException('late'))));
+            $frames = self::all($chat->stream($this->events([new ProtocolEvent($terminal, ['message' => 'x'])], new RuntimeException('late'))));
 
-            self::assertCount(1, $frames, 'after ' . $terminal);
+            self::assertCount(1, $frames, 'after '.$terminal);
         }
     }
 

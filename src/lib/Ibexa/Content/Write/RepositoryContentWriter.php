@@ -15,9 +15,11 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentCreateStruct;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentUpdateStruct;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
-use Masilia\IbexaAi\Ibexa\Field\Input\FieldInputs;
+use InvalidArgumentException;
 use Masilia\Contracts\IbexaAi\Content\ContentWriter;
 use Masilia\Contracts\IbexaAi\Content\PublishedContent;
+use Masilia\IbexaAi\Ibexa\Field\Input\FieldInputs;
+use RuntimeException;
 use Throwable;
 
 /**
@@ -38,14 +40,14 @@ final readonly class RepositoryContentWriter implements ContentWriter
         try {
             $type = $this->repository->getContentTypeService()->loadContentTypeByIdentifier($contentType);
         } catch (NotFoundException) {
-            throw new \InvalidArgumentException(sprintf('There is no content type "%s".', $contentType));
+            throw new InvalidArgumentException(sprintf('There is no content type "%s".', $contentType));
         }
 
         $contents = $this->repository->getContentService();
         $locations = $this->repository->getLocationService();
         $struct = $contents->newContentCreateStruct($type, $language);
         $this->fill($struct, $type, $fields, $language);
-        $parents = array_map(static fn (int $id) => $locations->newLocationCreateStruct($id), $parentLocationIds);
+        $parents = array_map($locations->newLocationCreateStruct(...), $parentLocationIds);
 
         $this->repository->beginTransaction();
         try {
@@ -55,7 +57,7 @@ final readonly class RepositoryContentWriter implements ContentWriter
         } catch (BadStateException|ContentFieldValidationException|ContentValidationException|IbexaInvalidArgumentException|UnauthorizedException $e) {
             $this->repository->rollback();
 
-            throw new \RuntimeException(sprintf('Failed to create content of type "%s": %s', $contentType, $this->reason($type, $e)), previous: $e);
+            throw new RuntimeException(sprintf('Failed to create content of type "%s": %s', $contentType, $this->reason($type, $e)), previous: $e);
         } catch (Throwable $e) {
             $this->repository->rollback();
 
@@ -110,7 +112,7 @@ final readonly class RepositoryContentWriter implements ContentWriter
         if ($e instanceof ContentFieldValidationException) {
             $problems = $this->problems($type, $e->getFieldErrors());
             if ($problems !== []) {
-                return $e->getMessage() . ' ' . implode('; ', $problems);
+                return $e->getMessage().' '.implode('; ', $problems);
             }
         }
 
@@ -156,7 +158,7 @@ final readonly class RepositoryContentWriter implements ContentWriter
             $set += $this->startFrom($struct, $contents->loadContent($contentId, [$baseLanguage]), $fields, $language, $baseLanguage);
         }
         if ($set === 0) {
-            throw new \InvalidArgumentException(sprintf(
+            throw new InvalidArgumentException(sprintf(
                 'No fields matched the provided attributes for content %d. Available fields: %s',
                 $contentId,
                 implode(', ', array_map(static fn ($field): string => $field->getIdentifier(), iterator_to_array($type->getFieldDefinitions()))),

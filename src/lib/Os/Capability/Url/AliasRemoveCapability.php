@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Url;
 
-use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
+use Throwable;
 
 final class AliasRemoveCapability extends RepositoryCapability
 {
@@ -50,7 +51,7 @@ final class AliasRemoveCapability extends RepositoryCapability
     {
         try {
             $alias = $this->repository->getURLAliasService()->load((string) $arguments['alias_id']);
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return sprintf('There is no alias "%s": see url.alias.list.', $arguments['alias_id']);
         }
 

@@ -42,7 +42,7 @@ final class ReasoningFilterTest extends TestCase
     {
         $filter = new ReasoningFilter();
 
-        $visible = $filter->feed('x <') . $filter->feed('b>bold</b>') . $filter->flush();
+        $visible = $filter->feed('x <').$filter->feed('b>bold</b>').$filter->flush();
 
         self::assertSame('x <b>bold</b>', $visible);
     }
@@ -51,6 +51,6 @@ final class ReasoningFilterTest extends TestCase
     {
         $filter = new ReasoningFilter();
 
-        self::assertSame('plain text', $filter->feed('plain ') . $filter->feed('text') . $filter->flush());
+        self::assertSame('plain text', $filter->feed('plain ').$filter->feed('text').$filter->flush());
     }
 }

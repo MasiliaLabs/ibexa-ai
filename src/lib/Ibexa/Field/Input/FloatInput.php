@@ -6,7 +6,6 @@ namespace Masilia\IbexaAi\Ibexa\Field\Input;
 
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use Ibexa\Core\FieldType\Float\Value as FloatValue;
-use Masilia\IbexaAi\Ibexa\Field\Input\FieldInput;
 
 /**
  * Transforms LLM output into Ibexa Float\Value. Kept because Ibexa refuses "" and " " (an empty field): see NativeEquivalenceTest.

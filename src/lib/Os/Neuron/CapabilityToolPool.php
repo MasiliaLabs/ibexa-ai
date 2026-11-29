@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Neuron;
 
-use Masilia\IbexaAi\Os\Access\CapabilityAccess;
-use Masilia\IbexaAi\Os\Execution\CapabilityRunner;
 use Masilia\Contracts\IbexaAi\Os\Capability;
+use Masilia\IbexaAi\Os\Access\CapabilityAccess;
 use Masilia\IbexaAi\Os\CapabilityRegistry;
+use Masilia\IbexaAi\Os\Execution\CapabilityRunner;
 
 /** The capabilities the current user may use, as Neuron tools. */
 readonly class CapabilityToolPool
@@ -26,7 +26,7 @@ readonly class CapabilityToolPool
     {
         return array_values(array_map(
             fn (Capability $capability): CapabilityTool => new CapabilityTool($capability, $this->runner),
-            array_filter($this->registry->all(), fn (Capability $capability): bool => $this->access->allowed($capability)),
+            array_filter($this->registry->all(), $this->access->allowed(...)),
         ));
     }
 }

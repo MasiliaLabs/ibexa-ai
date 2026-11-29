@@ -24,14 +24,14 @@ final class UserMessageBuilderTest extends TestCase
         $connection->executeStatement('CREATE TABLE app_ai_attachment (
             id CHAR(36) PRIMARY KEY, user_id INT NOT NULL, name VARCHAR(160) NOT NULL, mime VARCHAR(40) NOT NULL, size INT NOT NULL,
             width INT NOT NULL, height INT NOT NULL, filename VARCHAR(80) NOT NULL, created_at DATETIME NOT NULL)');
-        $this->directory = sys_get_temp_dir() . '/ai-message-test-' . bin2hex(random_bytes(4));
+        $this->directory = sys_get_temp_dir().'/ai-message-test-'.bin2hex(random_bytes(4));
         $this->store = new AttachmentStore($connection, $this->directory);
         $this->builder = new UserMessageBuilder($this->store);
     }
 
     protected function tearDown(): void
     {
-        foreach (glob($this->directory . '/*') ?: [] as $file) {
+        foreach (glob($this->directory.'/*') ?: [] as $file) {
             @unlink($file);
         }
         @rmdir($this->directory);
@@ -68,7 +68,7 @@ final class UserMessageBuilderTest extends TestCase
     public function testAModelThatReadsImagesGetsTheImageWithTheMessage(): void
     {
         $id = $this->attach(14);
-        $images = $this->images("What is this?\n\n" . $this->tag($id), true, 14);
+        $images = $this->images("What is this?\n\n".$this->tag($id), true, 14);
 
         self::assertCount(1, $images);
         self::assertSame('image/png', $images[0]->mediaType);
@@ -77,7 +77,7 @@ final class UserMessageBuilderTest extends TestCase
 
     public function testTheTextKeepsTheTagWhetherOrNotTheImageGoes(): void
     {
-        $text = "What is this?\n\n" . $this->tag($this->attach(14));
+        $text = "What is this?\n\n".$this->tag($this->attach(14));
 
         self::assertSame($text, $this->builder->build($text, true, 14)->getContent());
         self::assertSame($text, $this->builder->build($text, false, 14)->getContent());
@@ -104,7 +104,7 @@ final class UserMessageBuilderTest extends TestCase
     {
         $text = 'Look';
         for ($i = 0; $i < 5; ++$i) {
-            $text .= "\n" . $this->tag($this->attach(14));
+            $text .= "\n".$this->tag($this->attach(14));
         }
 
         self::assertCount(3, $this->images($text, true, 14));

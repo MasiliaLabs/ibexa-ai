@@ -8,17 +8,17 @@ use Doctrine\DBAL\DriverManager;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Core\Repository\Values\User\UserReference;
-use Masilia\IbexaAi\Os\Access\CapabilityAccess;
-use Masilia\IbexaAi\Os\Audit\AuditLog;
-use Masilia\IbexaAi\Os\Audit\RunContext;
-use Masilia\IbexaAi\Os\Execution\CapabilityRunner;
-use Masilia\IbexaAi\Os\Neuron\ProposeChangesTool;
-use Masilia\IbexaAi\Os\Neuron\ToolResult;
 use Masilia\Contracts\IbexaAi\Os\Capability;
-use Masilia\IbexaAi\Os\CapabilityRegistry;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Os\Access\CapabilityAccess;
+use Masilia\IbexaAi\Os\Audit\AuditLog;
+use Masilia\IbexaAi\Os\Audit\RunContext;
+use Masilia\IbexaAi\Os\CapabilityRegistry;
+use Masilia\IbexaAi\Os\Execution\CapabilityRunner;
+use Masilia\IbexaAi\Os\Neuron\ProposeChangesTool;
+use Masilia\IbexaAi\Os\Neuron\ToolResult;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 
@@ -48,27 +48,60 @@ final class ProposeChangesToolTest extends TestCase
         $log = &$this->log;
 
         return new class($name, $risk, $behaviour, $log) implements Capability {
-            public function __construct(private string $name, private Risk $risk, private array $behaviour, private array &$log) {}
+            public function __construct(private readonly string $name, private readonly Risk $risk, private array $behaviour, private array &$log)
+            {
+            }
 
-            public function name(): string { return $this->name; }
-            public function summary(): string { return 'Summary of ' . $this->name; }
-            public function description(): string { return ''; }
-            public function inputSchema(): array { return ['type' => 'object', 'properties' => ['parent' => ['type' => 'integer', 'minimum' => 1], 'title' => ['type' => 'string']]]; }
-            public function risk(): Risk { return $this->risk; }
-            public function requires(): array { return []; }
-            public function examples(): array { return []; }
-            public function validate(array $arguments): ?string { return $this->behaviour['problem'] ?? null; }
+            public function name(): string
+            {
+                return $this->name;
+            }
+
+            public function summary(): string
+            {
+                return 'Summary of '.$this->name;
+            }
+
+            public function description(): string
+            {
+                return '';
+            }
+
+            public function inputSchema(): array
+            {
+                return ['type' => 'object', 'properties' => ['parent' => ['type' => 'integer', 'minimum' => 1], 'title' => ['type' => 'string']]];
+            }
+
+            public function risk(): Risk
+            {
+                return $this->risk;
+            }
+
+            public function requires(): array
+            {
+                return [];
+            }
+
+            public function examples(): array
+            {
+                return [];
+            }
+
+            public function validate(array $arguments): ?string
+            {
+                return $this->behaviour['problem'] ?? null;
+            }
 
             public function preview(array $arguments): Preview
             {
-                return new Preview('Do ' . $this->name, [['Title', (string) ($arguments['title'] ?? '')]], $this->risk === Risk::DESTRUCTIVE ? ['It cannot be undone.'] : []);
+                return new Preview('Do '.$this->name, [['Title', (string) ($arguments['title'] ?? '')]], $this->risk === Risk::DESTRUCTIVE ? ['It cannot be undone.'] : []);
             }
 
             public function execute(array $arguments): CapabilityResult
             {
-                $this->log[] = $this->name . ':' . json_encode($arguments);
+                $this->log[] = $this->name.':'.json_encode($arguments);
 
-                return ($this->behaviour['fails'] ?? false) ? CapabilityResult::error('It did not work') : CapabilityResult::ok('Done ' . $this->name, $this->behaviour['data'] ?? []);
+                return ($this->behaviour['fails'] ?? false) ? CapabilityResult::error('It did not work') : CapabilityResult::ok('Done '.$this->name, $this->behaviour['data'] ?? []);
             }
         };
     }

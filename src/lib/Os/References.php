@@ -12,7 +12,7 @@ use RuntimeException;
  */
 final class References
 {
-    private const PATTERN = '/^\$([a-z][a-z0-9_]*)\.([a-z][a-z0-9_]*)$/';
+    private const string PATTERN = '/^\$([a-z][a-z0-9_]*)\.([a-z][a-z0-9_]*)$/';
 
     /**
      * Whether a value is a reference, and to what: [step, field], or null.

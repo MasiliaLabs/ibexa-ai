@@ -6,17 +6,18 @@ namespace Masilia\IbexaAi\Os\Neuron;
 
 use Masilia\IbexaAi\Chat\PageContext;
 use NeuronAI\Agent\Agent;
-use NeuronAI\Exceptions\ToolRunsExceededException;
-use NeuronAI\Tools\ToolCall;
-use NeuronAI\Tools\ToolOutput;
 use NeuronAI\Agent\Middleware\Summarization;
 use NeuronAI\Chat\History\MessageStoreInterface;
 use NeuronAI\Chat\History\SQLMessageStore;
 use NeuronAI\Chat\Messages\SystemMessage;
+use NeuronAI\Exceptions\ToolRunsExceededException;
 use NeuronAI\Providers\AIProviderInterface;
+use NeuronAI\Tools\ToolCall;
+use NeuronAI\Tools\ToolOutput;
 use NeuronAI\Workflow\Persistence\DatabasePersistence;
 use NeuronAI\Workflow\Persistence\PersistenceInterface;
 use PDO;
+use Throwable;
 
 /**
  * The content agent. Conversation history and suspended approvals are stored in the database
@@ -54,10 +55,10 @@ class OsAgent extends Agent
     ) {
         parent::__construct();
         $this->toolMaxRuns(self::CALL_BUDGET);
-        $this->toolErrorHandler(static fn (\Throwable $failure, ToolCall $call): ?ToolOutput => $failure instanceof ToolRunsExceededException
+        $this->toolErrorHandler(static fn (Throwable $failure, ToolCall $call): ?ToolOutput => $failure instanceof ToolRunsExceededException
             ? ToolResult::error(sprintf(
                 'Call budget reached: %s was already called %d times in this turn and was NOT run again. '
-                . 'Do not call it again. Answer the user now with what you found, and say plainly what you could not check.',
+                .'Do not call it again. Answer the user now with what you found, and say plainly what you could not check.',
                 $call->getName(),
                 self::CALL_BUDGET,
             ))->toOutput()
@@ -91,11 +92,11 @@ class OsAgent extends Agent
 
     protected function instructions(): SystemMessage|string
     {
-        $prompt = ($this->systemPrompt !== '' ? $this->systemPrompt : OsSystemPrompt::get()) . "\n\n" . ($this->vision
+        $prompt = ($this->systemPrompt !== '' ? $this->systemPrompt : OsSystemPrompt::get())."\n\n".($this->vision
             ? "## Images\nYou can see the images attached to a message: they come with it."
             : "## Images\nYou cannot see images. An `<attachment-image …/>` in a message only tells you the name and size of the image the user attached: if asked what is in it, say you cannot see it.");
 
-        return $this->page === null ? $prompt : $prompt . "\n\n" . $this->page->toPrompt();
+        return $this->page === null ? $prompt : $prompt."\n\n".$this->page->toPrompt();
     }
 
     protected function tools(): array

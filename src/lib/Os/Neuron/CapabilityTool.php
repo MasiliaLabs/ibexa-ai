@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Neuron;
 
-use Masilia\IbexaAi\Os\Execution\CapabilityRunner;
 use Masilia\Contracts\IbexaAi\Os\Capability;
+use Masilia\IbexaAi\Os\Execution\CapabilityRunner;
 use NeuronAI\Tools\Tool;
 
 /**
@@ -74,7 +74,7 @@ final class CapabilityTool extends Tool
 
     private static function describe(Capability $capability): string
     {
-        $text = trim($capability->summary() . ' ' . $capability->description());
+        $text = trim($capability->summary().' '.$capability->description());
         if ($capability->risk()->needsApproval()) {
             $text .= sprintf(' Changes something (%s): the user approves it first, never ask in your reply.', $capability->risk()->value);
         }

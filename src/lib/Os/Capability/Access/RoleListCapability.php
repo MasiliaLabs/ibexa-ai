@@ -6,6 +6,7 @@ namespace Masilia\IbexaAi\Os\Capability\Access;
 
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use stdClass;
 
 final class RoleListCapability extends AccessCapability
 {
@@ -26,7 +27,7 @@ final class RoleListCapability extends AccessCapability
 
     public function inputSchema(): array
     {
-        return ['type' => 'object', 'properties' => new \stdClass()];
+        return ['type' => 'object', 'properties' => new stdClass()];
     }
 
     public function risk(): Risk

@@ -17,7 +17,7 @@ use Throwable;
  */
 final class EveryClassLoadsTest extends TestCase
 {
-    private const NAMESPACES = [
+    private const array NAMESPACES = [
         'lib' => 'Masilia\\IbexaAi\\',
         'contracts' => 'Masilia\\Contracts\\IbexaAi\\',
         'bundle' => 'Masilia\\Bundle\\IbexaAi\\',
@@ -25,18 +25,18 @@ final class EveryClassLoadsTest extends TestCase
 
     public function testEveryClassInterfaceTraitAndEnumLoads(): void
     {
-        $root = dirname(__DIR__) . '/src';
+        $root = dirname(__DIR__).'/src';
         $loaded = 0;
         $failures = [];
 
         foreach (self::NAMESPACES as $directory => $namespace) {
-            $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root . '/' . $directory, FilesystemIterator::SKIP_DOTS));
+            $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root.'/'.$directory, FilesystemIterator::SKIP_DOTS));
             foreach ($files as $file) {
                 if ($file->getExtension() !== 'php') {
                     continue;
                 }
-                $relative = substr($file->getPathname(), strlen($root . '/' . $directory . '/'), -4);
-                $class = $namespace . str_replace('/', '\\', $relative);
+                $relative = substr($file->getPathname(), strlen($root.'/'.$directory.'/'), -4);
+                $class = $namespace.str_replace('/', '\\', $relative);
                 if (str_contains($class, '\\Resources\\') || str_contains($class, '\\Migrations\\')) {
                     continue;
                 }

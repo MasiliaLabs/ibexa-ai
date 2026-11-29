@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Section;
 
-use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
+use Throwable;
 
 final class UpdateCapability extends RepositoryCapability
 {
@@ -53,7 +54,7 @@ final class UpdateCapability extends RepositoryCapability
         }
         try {
             $this->repository->getSectionService()->loadSection((int) $arguments['section_id']);
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return sprintf('The section %d does not exist.', (int) $arguments['section_id']);
         }
 

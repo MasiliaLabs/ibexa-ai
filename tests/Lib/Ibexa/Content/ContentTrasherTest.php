@@ -12,9 +12,9 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\Content\Location;
 use Masilia\IbexaAi\Ibexa\Content\Trash\ContentTrasher;
+use PHPUnit\Framework\TestCase;
 use Psr\Log\AbstractLogger;
 use Stringable;
-use PHPUnit\Framework\TestCase;
 
 /** Keeps what was logged, so that a test can say nothing failed on the way. */
 final class RecordingLogger extends AbstractLogger
@@ -43,7 +43,7 @@ final class ContentTrasherTest extends TestCase
         $contents->expects(self::never())->method('createContentDraft');
         $contents->expects(self::never())->method('updateContent');
 
-        $location = $this->createMock(Location::class);
+        $location = $this->createStub(Location::class);
         $locations = $this->createMock(LocationService::class);
         $locations->method('loadLocation')->with(2000)->willReturn($location);
         $trash = $this->createMock(TrashService::class);

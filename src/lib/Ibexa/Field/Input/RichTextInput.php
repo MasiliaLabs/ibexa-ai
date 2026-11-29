@@ -8,7 +8,6 @@ use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use Ibexa\Contracts\FieldTypeRichText\RichText\InputHandlerInterface;
 use Ibexa\Contracts\GraphQL\Mutation\InputHandler\FieldType\RichText\RichTextInputConverter;
 use Ibexa\FieldTypeRichText\FieldType\RichText\Value;
-use Masilia\IbexaAi\Ibexa\Field\Input\FieldInput;
 
 /**
  * Converts LLM output into a valid ezrichtext Value for Ibexa.
@@ -25,7 +24,7 @@ use Masilia\IbexaAi\Ibexa\Field\Input\FieldInput;
  */
 readonly class RichTextInput implements FieldInput
 {
-    private const XHTML5_EDIT_NS = 'http://ibexa.co/namespaces/ezpublish5/xhtml5/edit';
+    private const string XHTML5_EDIT_NS = 'http://ibexa.co/namespaces/ezpublish5/xhtml5/edit';
 
     public function __construct(
         private InputHandlerInterface $inputHandler,

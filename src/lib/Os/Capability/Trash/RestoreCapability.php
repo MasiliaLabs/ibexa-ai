@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Trash;
 
-use Masilia\IbexaAi\Ibexa\Content\Trash\TrashRestorer;
 use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Ibexa\Content\Trash\TrashRestorer;
+use Throwable;
 
 /** Puts trashed contents back where they were. Writes through the trash service, with the rights of the current user. */
 final class RestoreCapability extends AbstractCapability
@@ -66,9 +67,9 @@ final class RestoreCapability extends AbstractCapability
 
     public function preview(array $arguments): Preview
     {
-        $rows = [['Contents', implode(', ', array_map('strval', $arguments['content_ids']))]];
+        $rows = [['Contents', implode(', ', array_map(strval(...), $arguments['content_ids']))]];
         if (isset($arguments['parent_location_id'])) {
-            $rows[] = ['Below', 'location ' . (int) $arguments['parent_location_id']];
+            $rows[] = ['Below', 'location '.(int) $arguments['parent_location_id']];
         }
 
         return new Preview('Restore from the trash', $rows);
@@ -76,7 +77,7 @@ final class RestoreCapability extends AbstractCapability
 
     public function execute(array $arguments): CapabilityResult
     {
-        $restored = $this->restorer->restore(array_values(array_map('intval', $arguments['content_ids'])), isset($arguments['parent_location_id']) ? (int) $arguments['parent_location_id'] : null);
+        $restored = $this->restorer->restore(array_values(array_map(intval(...), $arguments['content_ids'])), isset($arguments['parent_location_id']) ? (int) $arguments['parent_location_id'] : null);
 
         return CapabilityResult::ok(sprintf('Restored %d items', count($restored)), ['restored' => $restored, 'count' => count($restored)]);
     }
@@ -91,7 +92,7 @@ final class RestoreCapability extends AbstractCapability
         }
         try {
             $parent = $this->restorer->parentLocation((int) $arguments['parent_location_id']);
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return sprintf('The location %d does not exist.', (int) $arguments['parent_location_id']);
         }
 

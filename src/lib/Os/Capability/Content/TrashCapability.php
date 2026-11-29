@@ -6,13 +6,13 @@ namespace Masilia\IbexaAi\Os\Capability\Content;
 
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Repository;
-use Masilia\IbexaAi\Ibexa\Content\Trash\ContentTrasher;
-use Masilia\IbexaAi\Ibexa\Content\Write\WriteChecks;
-use Masilia\IbexaAi\Ibexa\Rules\LocationRules;
 use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Ibexa\Content\Trash\ContentTrasher;
+use Masilia\IbexaAi\Ibexa\Content\Write\WriteChecks;
+use Masilia\IbexaAi\Ibexa\Rules\LocationRules;
 use Throwable;
 
 /** Moves a content to the trash: it can be restored with trash.restore, nothing is deleted for good. */
@@ -39,7 +39,7 @@ final class TrashCapability extends AbstractCapability
     public function description(): string
     {
         return 'Moves the content, and what is under its location, to the trash, as the admin does: nothing else changes. The contents that point at it through a relation field keep '
-            . 'their link (see relations.list; relations.unlink removes it first, in the same propose_changes). Nothing is deleted for good: trash.restore brings it back.';
+            .'their link (see relations.list; relations.unlink removes it first, in the same propose_changes). Nothing is deleted for good: trash.restore brings it back.';
     }
 
     public function inputSchema(): array

@@ -36,7 +36,7 @@ final class ImageFileHelper
             throw new RuntimeException('Failed to create temp file');
         }
 
-        $path = $tmpFile . '.' . $ext;
+        $path = $tmpFile.'.'.$ext;
         rename($tmpFile, $path);
 
         if (file_put_contents($path, $decoded) === false) {

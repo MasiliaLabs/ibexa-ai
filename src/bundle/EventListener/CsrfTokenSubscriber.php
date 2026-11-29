@@ -22,11 +22,11 @@ use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
  */
 final readonly class CsrfTokenSubscriber implements EventSubscriberInterface
 {
-    public const HEADER = 'X-CSRF-Token';
+    public const string HEADER = 'X-CSRF-Token';
 
     public function __construct(
         private CsrfTokenManagerInterface $tokens,
-        #[Autowire('%ibexa.rest.csrf_token_intention%')]
+        #[Autowire(param: 'ibexa.rest.csrf_token_intention')]
         private string $intention,
     ) {
     }

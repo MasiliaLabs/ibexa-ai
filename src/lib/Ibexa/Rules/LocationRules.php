@@ -19,7 +19,7 @@ use Throwable;
 readonly class LocationRules
 {
     /** The limit the admin ships with (subtree_operations.copy_subtree.limit) when the siteaccess does not set one. */
-    private const DEFAULT_COPY_LIMIT = 100;
+    private const int DEFAULT_COPY_LIMIT = 100;
 
     public function __construct(
         private LocationService $locations,

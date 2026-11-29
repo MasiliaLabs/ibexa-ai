@@ -7,6 +7,7 @@ namespace Masilia\IbexaAi\Os\Capability\Access;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Throwable;
 
 final class UserCreateCapability extends AccessCapability
 {
@@ -53,27 +54,27 @@ final class UserCreateCapability extends AccessCapability
         $users = $this->repository->getUserService();
         try {
             $users->loadUserGroup((int) $arguments['user_group_id']);
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return sprintf('The user group %d does not exist.', (int) $arguments['user_group_id']);
         }
         try {
             $users->loadUserByLogin((string) $arguments['login']);
 
             return sprintf('The login "%s" is taken.', $arguments['login']);
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return null;
         }
     }
 
     public function preview(array $arguments): Preview
     {
-        return new Preview('Create a user', [['Login', (string) $arguments['login']], ['Email', (string) $arguments['email']], ['Name', $arguments['first_name'] . ' ' . $arguments['last_name']], ['User group', (string) (int) $arguments['user_group_id']]], ['The password is random: the person sets theirs with "forgot password".', self::NOTE]);
+        return new Preview('Create a user', [['Login', (string) $arguments['login']], ['Email', (string) $arguments['email']], ['Name', $arguments['first_name'].' '.$arguments['last_name']], ['User group', (string) (int) $arguments['user_group_id']]], ['The password is random: the person sets theirs with "forgot password".', self::NOTE]);
     }
 
     public function execute(array $arguments): CapabilityResult
     {
         $users = $this->repository->getUserService();
-        $struct = $users->newUserCreateStruct((string) $arguments['login'], (string) $arguments['email'], 'Aa1!' . bin2hex(random_bytes(12)), $this->defaultLanguage());
+        $struct = $users->newUserCreateStruct((string) $arguments['login'], (string) $arguments['email'], 'Aa1!'.bin2hex(random_bytes(12)), $this->defaultLanguage());
         $struct->setField('first_name', (string) $arguments['first_name']);
         $struct->setField('last_name', (string) $arguments['last_name']);
         $user = $users->createUser($struct, [$users->loadUserGroup((int) $arguments['user_group_id'])]);

@@ -5,12 +5,11 @@ declare(strict_types=1);
 namespace Masilia\IbexaAi\Tests\Lib\Os;
 
 use Masilia\Contracts\IbexaAi\Os\Capability;
-use Masilia\IbexaAi\Os\CapabilityRegistry;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Os\CapabilityRegistry;
 use Masilia\IbexaAi\Os\SchemaValidator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use ReflectionClass;
 
 /**
  * The rules every capability follows, checked for each one the package ships: it is found by scanning the folder, so a
@@ -25,7 +24,7 @@ final class CapabilityContractTest extends TestCase
     {
         $capability = $this->make($class);
 
-        self::assertSame(1, preg_match('/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/', $capability->name()), 'a dotted, lower case name');
+        self::assertMatchesRegularExpression('/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/', $capability->name(), 'a dotted, lower case name');
         self::assertNotSame('', trim($capability->summary()));
         self::assertLessThanOrEqual(120, mb_strlen($capability->summary()), 'a summary is one line');
         self::assertNotSame('', trim($capability->description()));

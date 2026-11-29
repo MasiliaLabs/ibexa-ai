@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Masilia\IbexaAi\Ibexa\Schema;
 
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
-use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
+use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
 use Throwable;
 
 /**

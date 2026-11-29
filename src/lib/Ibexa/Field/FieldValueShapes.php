@@ -47,7 +47,7 @@ final class FieldValueShapes
     }
 
     /** @var array<string, array{0: string, 1: array<string, mixed>, 2: mixed}> type => [description, JSON Schema, example] */
-    private const FIXED = [
+    private const array FIXED = [
         'ibexa_string' => ['plain text.', ['type' => 'string'], 'Welcome'],
         'ibexa_text' => ['plain text, line breaks allowed.', ['type' => 'string'], "First line\nSecond line"],
         'ibexa_email' => ['an e-mail address.', ['type' => 'string', 'format' => 'email'], 'contact@example.org'],

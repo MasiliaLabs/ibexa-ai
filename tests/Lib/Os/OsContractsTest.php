@@ -6,10 +6,10 @@ namespace Masilia\IbexaAi\Tests\Lib\Os;
 
 use InvalidArgumentException;
 use Masilia\Contracts\IbexaAi\Os\Capability;
-use Masilia\IbexaAi\Os\CapabilityRegistry;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Os\CapabilityRegistry;
 use Masilia\IbexaAi\Os\SchemaCoercer;
 use Masilia\IbexaAi\Os\SchemaValidator;
 use PHPUnit\Framework\TestCase;
@@ -18,19 +18,60 @@ final class OsContractsTest extends TestCase
 {
     private function capability(string $name, string $summary = 'Does something', string $description = '', Risk $risk = Risk::READ): Capability
     {
-        return new class($name, $summary, $description, $risk) implements Capability {
-            public function __construct(private string $name, private string $summary, private string $description, private Risk $risk) {}
+        return new readonly class($name, $summary, $description, $risk) implements Capability {
+            public function __construct(private string $name, private string $summary, private string $description, private Risk $risk)
+            {
+            }
 
-            public function name(): string { return $this->name; }
-            public function summary(): string { return $this->summary; }
-            public function description(): string { return $this->description; }
-            public function inputSchema(): array { return ['type' => 'object']; }
-            public function risk(): Risk { return $this->risk; }
-            public function requires(): array { return []; }
-            public function examples(): array { return []; }
-            public function validate(array $arguments): ?string { return null; }
-            public function preview(array $arguments): Preview { return new Preview($this->name); }
-            public function execute(array $arguments): CapabilityResult { return CapabilityResult::ok('ok'); }
+            public function name(): string
+            {
+                return $this->name;
+            }
+
+            public function summary(): string
+            {
+                return $this->summary;
+            }
+
+            public function description(): string
+            {
+                return $this->description;
+            }
+
+            public function inputSchema(): array
+            {
+                return ['type' => 'object'];
+            }
+
+            public function risk(): Risk
+            {
+                return $this->risk;
+            }
+
+            public function requires(): array
+            {
+                return [];
+            }
+
+            public function examples(): array
+            {
+                return [];
+            }
+
+            public function validate(array $arguments): ?string
+            {
+                return null;
+            }
+
+            public function preview(array $arguments): Preview
+            {
+                return new Preview($this->name);
+            }
+
+            public function execute(array $arguments): CapabilityResult
+            {
+                return CapabilityResult::ok('ok');
+            }
         };
     }
 

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Tree;
 
-use Masilia\IbexaAi\Ibexa\Content\Read\LocationBrowser;
 use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Ibexa\Content\Read\LocationBrowser;
 
 final class BrowseCapability extends AbstractCapability
 {
@@ -28,11 +28,11 @@ final class BrowseCapability extends AbstractCapability
     public function description(): string
     {
         return 'Lists the contents under a location, the whole subtree: for example the blocks inside a page, or the folders of the media library. '
-            . 'Filter by name (with * as a wildcard), full text, or content type. Each item has content_id, content_type, name, languages and visible '
-            . '(false when visitors cannot see it). The answer says how many levels the subtree goes below the location (max_depth_below), '
-            . 'how many contents match (total) and how many are returned: page with offset when returned is lower than total. '
-            . 'Counting is done for you: set missing_language to a language code to list the contents with no translation in it, only_hidden=true '
-            . 'to list the ones visitors cannot see, include_fields=true (with a small limit) to read the text of each item.';
+            .'Filter by name (with * as a wildcard), full text, or content type. Each item has content_id, content_type, name, languages and visible '
+            .'(false when visitors cannot see it). The answer says how many levels the subtree goes below the location (max_depth_below), '
+            .'how many contents match (total) and how many are returned: page with offset when returned is lower than total. '
+            .'Counting is done for you: set missing_language to a language code to list the contents with no translation in it, only_hidden=true '
+            .'to list the ones visitors cannot see, include_fields=true (with a small limit) to read the text of each item.';
     }
 
     public function inputSchema(): array

@@ -9,11 +9,11 @@ namespace Masilia\IbexaAi\Chat\Thread;
  */
 final class ThreadTitle
 {
-    public const DEFAULT = 'New conversation';
-    private const MAX = 60;
+    public const string DEFAULT = 'New conversation';
+    private const int MAX = 60;
 
     /** The longest title a user can give a conversation. */
-    public const MAX_USER = 100;
+    public const int MAX_USER = 100;
 
     /**
      * A title the user typed: on one line, cut at the limit. Null when there is nothing to keep.
@@ -26,10 +26,10 @@ final class ThreadTitle
     }
 
     /** A mention in a message: @[Name](content:ID) or @[Name](content:ID/LOCATION). */
-    public const MENTION = '/@\[([^\]\n]+)\]\(content:\d+(?:\/\d+)?\)/u';
+    public const string MENTION = '/@\[([^\]\n]+)\]\(content:\d+(?:\/\d+)?\)/u';
 
     /** A document attached to a message (see the chat's attachments). */
-    public const ATTACHMENT = '/\n*<attachment name="([^"]*)" bytes="\d+">\n.*?\n<\/attachment>/su';
+    public const string ATTACHMENT = '/\n*<attachment name="([^"]*)" bytes="\d+">\n.*?\n<\/attachment>/su';
 
     public static function from(string $firstMessage): string
     {
@@ -41,7 +41,7 @@ final class ThreadTitle
         }, $firstMessage);
         if (trim($firstMessage) === '' && $attached !== []) {
             // Nothing written but a document: it names the conversation.
-            $firstMessage = 'Attached: ' . $attached[0];
+            $firstMessage = 'Attached: '.$attached[0];
         }
 
         $line = trim((string) preg_replace('/\s+/u', ' ', (string) preg_replace(self::MENTION, '@$1', $firstMessage)));
@@ -49,6 +49,6 @@ final class ThreadTitle
             return self::DEFAULT;
         }
 
-        return mb_strlen($line) > self::MAX ? rtrim(mb_substr($line, 0, self::MAX - 1)) . '…' : $line;
+        return mb_strlen($line) > self::MAX ? rtrim(mb_substr($line, 0, self::MAX - 1)).'…' : $line;
     }
 }

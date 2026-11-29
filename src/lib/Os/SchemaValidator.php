@@ -52,7 +52,7 @@ final class SchemaValidator
             }
             foreach ((array) ($schema['properties'] ?? []) as $name => $propertySchema) {
                 if (array_key_exists($name, $value) && is_array($propertySchema)) {
-                    array_push($errors, ...self::validate($propertySchema, $value[$name], $path . '.' . $name));
+                    array_push($errors, ...self::validate($propertySchema, $value[$name], $path.'.'.$name));
                 }
             }
         }

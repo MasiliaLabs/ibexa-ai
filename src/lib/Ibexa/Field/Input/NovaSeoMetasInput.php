@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Masilia\IbexaAi\Ibexa\Field\Input;
 
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
-use Masilia\IbexaAi\Ibexa\Field\Input\FieldInput;
 use Novactive\Bundle\eZSEOBundle\Core\FieldType\Metas;
 use Novactive\Bundle\eZSEOBundle\Core\FieldType\Metas\Value;
 use Novactive\Bundle\eZSEOBundle\Core\Meta;

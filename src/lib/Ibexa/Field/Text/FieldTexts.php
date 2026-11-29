@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Ibexa\Field\Text;
 
-use Masilia\Contracts\IbexaAi\Content\FieldTexts as FieldTextsContract;
 use Ibexa\Contracts\Core\Repository\Values\Content\Field;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
+use Masilia\Contracts\IbexaAi\Content\FieldTexts as FieldTextsContract;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 use Throwable;
@@ -36,14 +36,14 @@ class FieldTexts implements FieldTextsContract
 
     private ?FieldValueStringifier $fallback = null;
 
-    private LoggerInterface $logger;
+    private readonly LoggerInterface $logger;
 
     /**
      * @param iterable<FieldValueStringifier> $stringifiers
-     * @param LoggerInterface|null $aiLogger
-     *        Channel-scoped logger (injected via $aiLogger parameter name
-     *        binding in services.yaml). Defaults to NullLogger if absent
-     *        so unit tests don't have to wire a logger.
+     * @param LoggerInterface|null            $aiLogger
+     *                                                      Channel-scoped logger (injected via $aiLogger parameter name
+     *                                                      binding in services.yaml). Defaults to NullLogger if absent
+     *                                                      so unit tests don't have to wire a logger.
      */
     public function __construct(iterable $stringifiers, ?LoggerInterface $aiLogger = null)
     {

@@ -18,10 +18,10 @@ use SensitiveParameter;
  */
 final readonly class SecretCipher
 {
-    public const PREFIX = 'enc:v1:';
+    public const string PREFIX = 'enc:v1:';
 
     /** Context mixed into the derivation, so this key differs from any other derived from the same secret. */
-    private const DERIVATION_CONTEXT = 'masilia/ibexa-ai:provider-api-key:v1';
+    private const string DERIVATION_CONTEXT = 'masilia/ibexa-ai:provider-api-key:v1';
 
     private function __construct(
         #[SensitiveParameter]
@@ -83,7 +83,7 @@ final readonly class SecretCipher
     {
         $nonce = random_bytes(SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
 
-        return self::PREFIX . base64_encode($nonce . sodium_crypto_secretbox($plain, $nonce, $this->key));
+        return self::PREFIX.base64_encode($nonce.sodium_crypto_secretbox($plain, $nonce, $this->key));
     }
 
     /**

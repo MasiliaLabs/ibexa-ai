@@ -6,16 +6,17 @@ namespace Masilia\IbexaAi\Tests\Lib\Os;
 
 use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\LocationService;
+use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\Content\Location;
-use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Core\Base\Exceptions\NotFoundException;
+use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\IbexaAi\Ibexa\Content\Trash\ContentTrasher;
 use Masilia\IbexaAi\Ibexa\Content\Write\WriteChecks;
 use Masilia\IbexaAi\Ibexa\Rules\LocationRules;
 use Masilia\IbexaAi\Os\Capability\Content\TrashCapability;
-use Masilia\Contracts\IbexaAi\Os\Risk;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 
 final class TrashCapabilityTest extends TestCase
 {
@@ -26,7 +27,7 @@ final class TrashCapabilityTest extends TestCase
         $contents = $this->createMock(ContentService::class);
         $contents->method('loadContentInfo')->willReturnCallback(static fn (int $id) => $exists ? $info : throw new NotFoundException('content', $id));
         $locations = $this->createMock(LocationService::class);
-        $locations->method('loadLocation')->willReturn($this->createMock(Location::class));
+        $locations->method('loadLocation')->willReturn($this->createStub(Location::class));
         $repository = $this->createMock(Repository::class);
         $repository->method('getContentService')->willReturn($contents);
         $repository->method('getLocationService')->willReturn($locations);
@@ -56,7 +57,7 @@ final class TrashCapabilityTest extends TestCase
     public function testAFailingTrashIsAnAnswerNotAnException(): void
     {
         $trasher = $this->createMock(ContentTrasher::class);
-        $trasher->method('trash')->willThrowException(new \RuntimeException('the trash is full'));
+        $trasher->method('trash')->willThrowException(new RuntimeException('the trash is full'));
 
         $result = $this->capability($trasher)->execute(['content_id' => 5]);
 
@@ -75,7 +76,7 @@ final class TrashCapabilityTest extends TestCase
 
     public function testTrashingIsAWriteAndSaysItIsReversible(): void
     {
-        $capability = $this->capability($this->createMock(ContentTrasher::class));
+        $capability = $this->capability($this->createStub(ContentTrasher::class));
 
         self::assertSame(Risk::WRITE, $capability->risk());
         self::assertSame([['content', 'remove']], $capability->requires());
@@ -84,7 +85,7 @@ final class TrashCapabilityTest extends TestCase
 
     public function testARootLocationCannotBeTrashed(): void
     {
-        $capability = $this->capability($this->createMock(ContentTrasher::class), true, true);
+        $capability = $this->capability($this->createStub(ContentTrasher::class), true, true);
 
         self::assertSame('A root location cannot be trashed.', $capability->validate(['content_id' => 1]));
     }
@@ -113,7 +114,7 @@ final class TrashCapabilityTest extends TestCase
 
     public function testAUserIsNotTrashedAsAContent(): void
     {
-        $capability = $this->capability($this->createMock(ContentTrasher::class), true, false, true);
+        $capability = $this->capability($this->createStub(ContentTrasher::class), true, false, true);
 
         self::assertStringContainsString('use access.user.delete', (string) $capability->validate(['content_id' => 1]));
     }

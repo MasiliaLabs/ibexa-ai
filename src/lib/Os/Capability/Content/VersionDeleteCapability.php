@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Content;
 
-use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
+use Throwable;
 
 final class VersionDeleteCapability extends RepositoryCapability
 {
@@ -50,11 +51,11 @@ final class VersionDeleteCapability extends RepositoryCapability
     {
         try {
             $version = $this->repository->getContentService()->loadVersionInfoById((int) $arguments['content_id'], (int) $arguments['version_no']);
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return sprintf('The content %d has no version %d.', (int) $arguments['content_id'], (int) $arguments['version_no']);
         }
 
-        return $version->isArchived() ? null : 'Only an archived version can be deleted here: that one is ' . ($version->isPublished() ? 'the published version.' : 'a draft (use workspace.drafts.delete).');
+        return $version->isArchived() ? null : 'Only an archived version can be deleted here: that one is '.($version->isPublished() ? 'the published version.' : 'a draft (use workspace.drafts.delete).');
     }
 
     public function preview(array $arguments): Preview

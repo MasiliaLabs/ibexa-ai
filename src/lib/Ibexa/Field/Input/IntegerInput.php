@@ -6,7 +6,6 @@ namespace Masilia\IbexaAi\Ibexa\Field\Input;
 
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use Ibexa\Core\FieldType\Integer\Value as IntegerValue;
-use Masilia\IbexaAi\Ibexa\Field\Input\FieldInput;
 
 /**
  * Transforms LLM output into Ibexa Integer\Value for ezinteger fields.

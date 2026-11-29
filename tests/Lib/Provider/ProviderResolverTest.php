@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Tests\Lib\Provider;
 
+use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
 use Masilia\IbexaAi\Persistence\Entity\AiModel;
 use Masilia\IbexaAi\Persistence\Entity\AiProvider;
-use Masilia\IbexaAi\Provider\ProviderResolver;
 use Masilia\IbexaAi\Persistence\Repository\AiProviderRepository;
-use Masilia\IbexaAi\Security\ProviderKeys;
-use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
 use Masilia\IbexaAi\Provider\ProviderId;
+use Masilia\IbexaAi\Provider\ProviderResolver;
+use Masilia\IbexaAi\Security\ProviderKeys;
 use Masilia\IbexaAi\Security\SecretCipher;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;

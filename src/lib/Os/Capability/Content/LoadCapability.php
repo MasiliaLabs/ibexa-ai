@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Content;
 
-use Masilia\IbexaAi\Ibexa\Content\Read\ContentLoader;
 use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Ibexa\Content\Read\ContentLoader;
 
 final class LoadCapability extends AbstractCapability
 {
@@ -28,7 +28,7 @@ final class LoadCapability extends AbstractCapability
     public function description(): string
     {
         return 'Loads one content by content_id, remote_id or location_id and returns its name, content type, main location, '
-            . 'the languages it exists in, and the value of each field as readable text, in the language asked (by default its main language).';
+            .'the languages it exists in, and the value of each field as readable text, in the language asked (by default its main language).';
     }
 
     public function inputSchema(): array

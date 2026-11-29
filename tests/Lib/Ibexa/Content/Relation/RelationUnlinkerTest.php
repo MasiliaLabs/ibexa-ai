@@ -16,6 +16,7 @@ use Masilia\Contracts\IbexaAi\Content\ContentWriter;
 use Masilia\IbexaAi\Ibexa\Content\Relation\RelationUnlinker;
 use Masilia\IbexaAi\Tests\Lib\Ibexa\Content\RecordingLogger;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 
 /** Removing a content from the relation fields that hold it: the explicit step the trash of the admin leaves to the editor. */
 final class RelationUnlinkerTest extends TestCase
@@ -25,7 +26,7 @@ final class RelationUnlinkerTest extends TestCase
     {
         $info = $this->createMock(ContentInfo::class);
         $info->method('getId')->willReturn($id);
-        $info->method('getName')->willReturn('Source ' . $id);
+        $info->method('getName')->willReturn('Source '.$id);
         $content = $this->createMock(Content::class);
         $content->method('getContentInfo')->willReturn($info);
         $content->method('getFieldValue')->willReturnCallback(static fn (string $f) => $f === $field ? $value : null);
@@ -44,10 +45,9 @@ final class RelationUnlinkerTest extends TestCase
     /** @param list<Relation> $reverse */
     private function unlinker(array $reverse, callable $sources, ContentWriter $writer, RecordingLogger $logger): RelationUnlinker
     {
-        $info = $this->createMock(ContentInfo::class);
         $contents = $this->createMock(ContentService::class);
         $contents->method('loadContent')->willReturnCallback($sources);
-        $contents->method('loadContentInfo')->willReturn($info);
+        $contents->method('loadContentInfo')->willReturn($this->createStub(ContentInfo::class));
         $contents->method('loadReverseRelations')->willReturn($reverse);
         $languages = $this->createMock(ContentLanguageService::class);
         $languages->method('getDefaultLanguageCode')->willReturn('eng-GB');
@@ -90,7 +90,7 @@ final class RelationUnlinkerTest extends TestCase
     public function testAContentThatCannotBeChangedIsSaidFailedNotLeftOut(): void
     {
         $writer = $this->createMock(ContentWriter::class);
-        $writer->method('update')->willThrowException(new \RuntimeException('not allowed'));
+        $writer->method('update')->willThrowException(new RuntimeException('not allowed'));
         $unlinker = $this->unlinker([$this->reverse(77, 'blocks')], fn (int $id) => $this->source($id, 'blocks', new ObjectRelationListValue([1353])), $writer, $logger = new RecordingLogger());
 
         $done = $unlinker->unlink(1353);

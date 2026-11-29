@@ -8,8 +8,8 @@ namespace Masilia\IbexaAi\Chat;
 final readonly class StartedRun
 {
     /**
-     * @param array<string, string>    $headers
-     * @param iterable<int, string>    $frames  Server-Sent Events frames, each ready to be written to the client
+     * @param array<string, string> $headers
+     * @param iterable<int, string> $frames  Server-Sent Events frames, each ready to be written to the client
      */
     public function __construct(public array $headers, public iterable $frames)
     {

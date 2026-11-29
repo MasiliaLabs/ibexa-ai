@@ -49,7 +49,7 @@ final readonly class CoverageMatrix
     }
 
     /**
-     * @param list<string>          $routes
+     * @param list<string>           $routes
      * @param callable(string): bool $exists Whether a capability is registered
      *
      * @return array{

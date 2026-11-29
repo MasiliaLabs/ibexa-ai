@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Structure;
 
+use InvalidArgumentException;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
@@ -74,7 +75,7 @@ final class FieldReorderCapability extends TypeCapability
             foreach (array_merge($order, $rest) as $index => $identifier) {
                 $struct = $service->newFieldDefinitionUpdateStruct();
                 $struct->position = ($index + 1) * 10;
-                $field = $draft->getFieldDefinition((string) $identifier) ?? throw new \InvalidArgumentException(sprintf('The type has no field "%s".', (string) $identifier));
+                $field = $draft->getFieldDefinition((string) $identifier) ?? throw new InvalidArgumentException(sprintf('The type has no field "%s".', (string) $identifier));
                 $service->updateFieldDefinition($draft, $field, $struct);
             }
         });

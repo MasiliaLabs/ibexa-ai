@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Masilia\Bundle\IbexaAi\EventListener;
 
 use Masilia\IbexaAi\Observability\DoctrineRequestLogger;
-
 use Symfony\Component\Console\Event\ConsoleTerminateEvent;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
 use Symfony\Component\HttpKernel\Event\TerminateEvent;

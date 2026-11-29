@@ -44,7 +44,7 @@ final class CoverageMatrixTest extends TestCase
 
     public function testTheShippedFileIsValidAndEveryCapabilityNameInItIsWellFormed(): void
     {
-        $file = __DIR__ . '/../../../src/bundle/Resources/config/os_coverage.yaml';
+        $file = __DIR__.'/../../../src/bundle/Resources/config/os_coverage.yaml';
         $matrix = CoverageMatrix::fromFile($file);
 
         $names = array_values(array_unique(array_filter(array_map(

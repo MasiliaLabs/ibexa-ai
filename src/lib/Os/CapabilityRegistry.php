@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os;
 
-use Masilia\Contracts\IbexaAi\Os\Capability;
 use InvalidArgumentException;
+use Masilia\Contracts\IbexaAi\Os\Capability;
 
 /**
  * The capabilities there are, and how to find one from words. It knows nothing about the user: whether a capability

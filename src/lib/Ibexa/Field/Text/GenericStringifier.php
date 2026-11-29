@@ -7,8 +7,6 @@ namespace Masilia\IbexaAi\Ibexa\Field\Text;
 use Ibexa\Contracts\Core\Repository\FieldTypeService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Field;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
-use Masilia\IbexaAi\Ibexa\Field\Text\FieldValueStringifier;
-use Masilia\IbexaAi\Ibexa\Field\Text\FieldTexts;
 use Throwable;
 
 /**
@@ -21,8 +19,7 @@ final readonly class GenericStringifier implements FieldValueStringifier
 {
     public function __construct(
         private FieldTypeService $fieldTypeService,
-    )
-    {
+    ) {
     }
 
     public static function getSupportedFieldTypes(): array
@@ -45,7 +42,7 @@ final readonly class GenericStringifier implements FieldValueStringifier
             return $this->hashToString($hash);
         } catch (Throwable) {
             if (method_exists($value, '__toString')) {
-                return trim((string)$value);
+                return trim((string) $value);
             }
 
             return '';
@@ -69,7 +66,7 @@ final readonly class GenericStringifier implements FieldValueStringifier
         }
 
         if (is_scalar($hash)) {
-            return trim((string)$hash);
+            return trim((string) $hash);
         }
 
         if (is_array($hash)) {

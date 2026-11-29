@@ -11,7 +11,7 @@ namespace Masilia\IbexaAi\Content;
 final class LanguageCode
 {
     /** ISO 639-2 (bibliographic and terminological) => ISO 639-1 */
-    private const TO_ISO_639_1 = [
+    private const array TO_ISO_639_1 = [
         'eng' => 'en', 'fre' => 'fr', 'fra' => 'fr', 'ger' => 'de', 'deu' => 'de',
         'spa' => 'es', 'ita' => 'it', 'por' => 'pt', 'ara' => 'ar', 'dut' => 'nl',
         'nld' => 'nl', 'rus' => 'ru', 'zho' => 'zh', 'chi' => 'zh', 'jpn' => 'ja',

@@ -12,9 +12,9 @@ use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\Content\Location;
 use Ibexa\Contracts\Core\Repository\Values\Content\LocationCreateStruct;
 use Ibexa\Contracts\Core\Repository\Values\Content\VersionInfo as VersionInfoContract;
-use Ibexa\Core\Repository\Values\Content\VersionInfo;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
+use Ibexa\Core\Repository\Values\Content\VersionInfo;
 use Masilia\IbexaAi\Ibexa\Rules\LocationRules;
 use Masilia\IbexaAi\Os\Capability\Content\PublishCapability;
 use Masilia\IbexaAi\Os\Capability\Content\SetVisibilityCapability;
@@ -24,6 +24,7 @@ use Masilia\IbexaAi\Os\Capability\Location\MoveCapability;
 use Masilia\IbexaAi\Os\Capability\Location\RemoveCapability;
 use Masilia\IbexaAi\Os\Capability\Location\SwapCapability;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 
 /**
  * The locations and contents the capabilities act on, with the rules of the Ibexa admin: what its forms refuse, they refuse.
@@ -41,7 +42,7 @@ final class LocationCapabilitiesTest extends TestCase
     {
         $this->locations = [];
         $this->locationService = $this->createMock(LocationService::class);
-        $this->locationService->method('loadLocation')->willReturnCallback(fn (int $id): Location => $this->locations[$id] ?? throw new \RuntimeException('no location ' . $id));
+        $this->locationService->method('loadLocation')->willReturnCallback(fn (int $id): Location => $this->locations[$id] ?? throw new RuntimeException('no location '.$id));
         $this->contentService = $this->createMock(ContentService::class);
         $this->repository = $this->createMock(Repository::class);
         $this->repository->method('getLocationService')->willReturn($this->locationService);
@@ -76,7 +77,7 @@ final class LocationCapabilitiesTest extends TestCase
             10 => '/1/10/',
             100 => '/1/10/100/',
             20 => '/1/20/',
-            default => '/1/' . $id . '/',
+            default => '/1/'.$id.'/',
         };
     }
 
@@ -125,7 +126,7 @@ final class LocationCapabilitiesTest extends TestCase
         $source = $this->location(100, 3, false, 'Page');
         $this->location(20, 2, true);
         $this->location(55, 3, false);
-        $struct = $this->createMock(LocationCreateStruct::class);
+        $struct = $this->createStub(LocationCreateStruct::class);
         $this->locationService->expects(self::once())->method('newLocationCreateStruct')->with(20)->willReturn($struct);
         $copied = $this->createMock(ContentInfo::class);
         $copied->method('getMainLocationId')->willReturn(555);
@@ -187,7 +188,7 @@ final class LocationCapabilitiesTest extends TestCase
         $info = new class($id, $hidden) extends ContentInfo {
             public function __construct(int $id, bool $hidden)
             {
-                parent::__construct(['id' => $id, 'name' => 'Item ' . $id, 'isHidden' => $hidden]);
+                parent::__construct(['id' => $id, 'name' => 'Item '.$id, 'isHidden' => $hidden]);
             }
         };
 

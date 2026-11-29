@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Ibexa\Content\Trash;
 
-use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\AdminUi\Specification\Content\ContentHaveAssetRelation;
 use Ibexa\AdminUi\Specification\Content\ContentHaveUniqueRelation;
+use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\Content\RelationType;
 use Ibexa\Contracts\Core\Repository\Values\Content\VersionInfo;
+use RuntimeException;
 
 /**
  * Moves a content to the trash the way the admin's trash form does: its main location is trashed (what is under it goes with it,
@@ -31,7 +32,7 @@ readonly class ContentTrasher
         $content = $this->repository->getContentService()->loadContent($contentId);
         // What the admin offers on its trash form: the image assets only this content uses go with it. Read before it is trashed.
         $assets = $withAssets ? $this->uniqueAssets($contentId) : [];
-        $locationId = $content->getContentInfo()->getMainLocationId() ?? throw new \RuntimeException(sprintf('The content %d has no location: nothing to trash.', $contentId));
+        $locationId = $content->getContentInfo()->getMainLocationId() ?? throw new RuntimeException(sprintf('The content %d has no location: nothing to trash.', $contentId));
         $location = $this->repository->getLocationService()->loadLocation($locationId);
 
         $this->repository->getTrashService()->trash($location);

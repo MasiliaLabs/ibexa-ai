@@ -22,7 +22,7 @@ final class ProvidersCatalogMigrationTest extends TestCase
 
         foreach (Version20261120000000::CATALOG as $identifier => $provider) {
             $identifiers = array_column($provider['models'], 1);
-            $this->assertSame(array_unique($identifiers), $identifiers, $identifier . ': a model twice');
+            $this->assertSame(array_unique($identifiers), $identifiers, $identifier.': a model twice');
             foreach ($provider['models'] as [$name, $modelIdentifier, , , $maxTokens]) {
                 $this->assertNotSame('', $name);
                 $this->assertGreaterThan(0, $maxTokens, $modelIdentifier);

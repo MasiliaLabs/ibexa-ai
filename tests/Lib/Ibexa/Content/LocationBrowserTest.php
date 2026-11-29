@@ -6,10 +6,12 @@ namespace Masilia\IbexaAi\Tests\Lib\Ibexa\Content;
 
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Core\Repository\Repository;
+use InvalidArgumentException;
 use Masilia\IbexaAi\Ibexa\Content\Read\ContentLoader;
 use Masilia\IbexaAi\Ibexa\Content\Read\ContentSearch;
 use Masilia\IbexaAi\Ibexa\Content\Read\LocationBrowser;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 
 /** The browsing of a location: the page of its contents, and the filters the index cannot apply, over the whole subtree. */
 final class LocationBrowserTest extends TestCase
@@ -27,11 +29,11 @@ final class LocationBrowserTest extends TestCase
 
         // No location to read the depth from: the depth is then unknown (null), which the browse must tolerate.
         $locations = $this->createMock(LocationService::class);
-        $locations->method('loadLocation')->willThrowException(new \RuntimeException('no location'));
+        $locations->method('loadLocation')->willThrowException(new RuntimeException('no location'));
         $repository = $this->createMock(Repository::class);
         $repository->method('getLocationService')->willReturn($locations);
 
-        return new LocationBrowser($repository, $search, $this->createMock(ContentLoader::class));
+        return new LocationBrowser($repository, $search, $this->createStub(ContentLoader::class));
     }
 
     private function item(int $id, array $languages = ['eng-GB'], ?bool $visible = true): array
@@ -74,7 +76,7 @@ final class LocationBrowserTest extends TestCase
 
     public function testAWrongOrMissingLocationIsRefused(): void
     {
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('browse_location requires a valid location_id');
 
         $this->browser([])->browse(['location_id' => '5']);

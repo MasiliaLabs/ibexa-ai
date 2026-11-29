@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Content;
 
-use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 
 final class VersionLoadCapability extends RepositoryCapability
 {
@@ -63,7 +63,7 @@ final class VersionLoadCapability extends RepositoryCapability
         foreach ($content->getFields() as $field) {
             $text = trim(preg_replace('/\s+/', ' ', strip_tags((string) $field->value)) ?? '');
             if ($text !== '') {
-                $fields[$field->fieldDefIdentifier . ' (' . $field->languageCode . ')'] = mb_substr($text, 0, 300);
+                $fields[$field->fieldDefIdentifier.' ('.$field->languageCode.')'] = mb_substr($text, 0, 300);
             }
         }
 

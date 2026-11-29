@@ -10,6 +10,7 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Query;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\SortClause;
 use InvalidArgumentException;
+use RuntimeException;
 use Throwable;
 
 /**
@@ -21,8 +22,8 @@ readonly class LocationBrowser
     public const DEFAULT_LIMIT = 50;
     public const MAX_LIMIT = 200;
     /** The subtree is scanned a page at a time, up to this many contents. */
-    private const SCAN_PAGE = 200;
-    private const SCAN_MAX = 5000;
+    private const int SCAN_PAGE = 200;
+    private const int SCAN_MAX = 5000;
 
     public function __construct(
         private Repository $repository,
@@ -38,7 +39,7 @@ readonly class LocationBrowser
      * @return array{message: string, data: array<string, mixed>}
      *
      * @throws InvalidArgumentException When location_id is missing or not an id
-     * @throws \RuntimeException When the location cannot be searched
+     * @throws RuntimeException         When the location cannot be searched
      */
     public function browse(array $arguments): array
     {

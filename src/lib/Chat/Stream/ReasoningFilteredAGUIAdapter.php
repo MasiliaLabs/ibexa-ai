@@ -33,15 +33,15 @@ use Throwable;
 final class ReasoningFilteredAGUIAdapter extends AGUIAdapter
 {
     /** Not an AG-UI event: the HTTP edge writes it as an SSE comment. */
-    public const KEEP_ALIVE = 'masilia.keep-alive';
+    public const string KEEP_ALIVE = 'masilia.keep-alive';
 
-    private const GENERIC_ERROR = 'The AI agent is currently unavailable. Please try again later or contact an administrator.';
-    private const TOO_MANY_STEPS = 'This request needed too many steps. Ask for a narrower scope, for example one site or one section.';
-    public const UNKNOWN_TOOL = 'The assistant asked for an action it had not loaded. Ask again, or say in a few words what you want done.';
-    private const NO_ANSWER = 'The assistant stopped without answering. Try again, or ask in fewer words.';
-    private const ALREADY_DECIDED = 'This change was already decided, probably in another window. The conversation was refreshed.';
-    private const DECISION_PENDING = 'A change is waiting for your decision. Approve or refuse it first.';
-    private const IN_FLIGHT = 'The previous answer in this conversation is still being finished. Try again in a few minutes.';
+    private const string GENERIC_ERROR = 'The AI agent is currently unavailable. Please try again later or contact an administrator.';
+    private const string TOO_MANY_STEPS = 'This request needed too many steps. Ask for a narrower scope, for example one site or one section.';
+    public const string UNKNOWN_TOOL = 'The assistant asked for an action it had not loaded. Ask again, or say in a few words what you want done.';
+    private const string NO_ANSWER = 'The assistant stopped without answering. Try again, or ask in fewer words.';
+    private const string ALREADY_DECIDED = 'This change was already decided, probably in another window. The conversation was refreshed.';
+    private const string DECISION_PENDING = 'A change is waiting for your decision. Approve or refuse it first.';
+    private const string IN_FLIGHT = 'The previous answer in this conversation is still being finished. Try again in a few minutes.';
 
     private ReasoningFilter $reasoning;
 
@@ -50,7 +50,7 @@ final class ReasoningFilteredAGUIAdapter extends AGUIAdapter
 
     /**
      * @param list<array<string, mixed>> $messages
-     * @param array<string, mixed> $state
+     * @param array<string, mixed>       $state
      */
     public function __construct(string $threadId, ?string $runId = null, array $messages = [], array $state = [])
     {

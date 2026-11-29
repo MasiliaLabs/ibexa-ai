@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Relations;
 
-use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Content\Relation;
 use Ibexa\Contracts\Core\Repository\Values\Content\RelationList\RelationListItemInterface;
+use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 
 final class ListCapability extends AbstractCapability
 {
-    private const TYPES = [Relation::COMMON => 'common', Relation::EMBED => 'embed', Relation::LINK => 'link', Relation::FIELD => 'field', Relation::ASSET => 'asset'];
+    private const array TYPES = [Relation::COMMON => 'common', Relation::EMBED => 'embed', Relation::LINK => 'link', Relation::FIELD => 'field', Relation::ASSET => 'asset'];
 
-    private const LIMIT = 100;
+    private const int LIMIT = 100;
 
     public function __construct(private readonly Repository $repository)
     {
@@ -34,7 +34,7 @@ final class ListCapability extends AbstractCapability
     public function description(): string
     {
         return 'Relations come from relation fields, links and embeds in rich text. "outgoing" are the contents this one refers to, "incoming" the contents '
-            . 'that refer to it: check the incoming ones before trashing or deleting a content. Each item has content_id, name, content_type and the kind of relation.';
+            .'that refer to it: check the incoming ones before trashing or deleting a content. Each item has content_id, name, content_type and the kind of relation.';
     }
 
     public function inputSchema(): array

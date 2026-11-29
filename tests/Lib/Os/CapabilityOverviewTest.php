@@ -5,34 +5,76 @@ declare(strict_types=1);
 namespace Masilia\IbexaAi\Tests\Lib\Os;
 
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
-use Masilia\IbexaAi\Os\CapabilityOverview;
-use Masilia\IbexaAi\Os\Access\CapabilityAccess;
-use Masilia\IbexaAi\Os\Capability\Content\LoadCapability;
 use Masilia\Contracts\IbexaAi\Os\Capability;
-use Masilia\IbexaAi\Os\CapabilityRegistry;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\Contracts\IbexaAi\Os\Skill;
+use Masilia\IbexaAi\Os\Access\CapabilityAccess;
+use Masilia\IbexaAi\Os\Capability\Content\LoadCapability;
+use Masilia\IbexaAi\Os\CapabilityOverview;
+use Masilia\IbexaAi\Os\CapabilityRegistry;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
 
 final class CapabilityOverviewTest extends TestCase
 {
     private function capability(string $name, Risk $risk, array $requires = [['content', 'read']]): Capability
     {
-        return new class($name, $risk, $requires) implements Capability {
-            public function __construct(private string $name, private Risk $risk, private array $requires) {}
+        return new readonly class($name, $risk, $requires) implements Capability {
+            public function __construct(private string $name, private Risk $risk, private array $requires)
+            {
+            }
 
-            public function name(): string { return $this->name; }
-            public function summary(): string { return 'Summary of ' . $this->name; }
-            public function description(): string { return ''; }
-            public function inputSchema(): array { return ['type' => 'object']; }
-            public function risk(): Risk { return $this->risk; }
-            public function requires(): array { return $this->requires; }
-            public function examples(): array { return []; }
-            public function validate(array $arguments): ?string { return null; }
-            public function preview(array $arguments): Preview { return new Preview('x'); }
-            public function execute(array $arguments): CapabilityResult { return CapabilityResult::ok('ok'); }
+            public function name(): string
+            {
+                return $this->name;
+            }
+
+            public function summary(): string
+            {
+                return 'Summary of '.$this->name;
+            }
+
+            public function description(): string
+            {
+                return '';
+            }
+
+            public function inputSchema(): array
+            {
+                return ['type' => 'object'];
+            }
+
+            public function risk(): Risk
+            {
+                return $this->risk;
+            }
+
+            public function requires(): array
+            {
+                return $this->requires;
+            }
+
+            public function examples(): array
+            {
+                return [];
+            }
+
+            public function validate(array $arguments): ?string
+            {
+                return null;
+            }
+
+            public function preview(array $arguments): Preview
+            {
+                return new Preview('x');
+            }
+
+            public function execute(array $arguments): CapabilityResult
+            {
+                return CapabilityResult::ok('ok');
+            }
         };
     }
 
@@ -42,7 +84,7 @@ final class CapabilityOverviewTest extends TestCase
     private function overview(array $capabilities, array $domains = [], array $denied = [], iterable $skills = []): CapabilityOverview
     {
         $permissions = $this->createMock(PermissionResolver::class);
-        $permissions->method('hasAccess')->willReturnCallback(static fn (string $module, string $function): bool => !in_array($module . '/' . $function, $denied, true));
+        $permissions->method('hasAccess')->willReturnCallback(static fn (string $module, string $function): bool => !in_array($module.'/'.$function, $denied, true));
 
         return new CapabilityOverview(new CapabilityRegistry($capabilities), new CapabilityAccess($permissions, $domains), $skills);
     }
@@ -82,12 +124,19 @@ final class CapabilityOverviewTest extends TestCase
 
     public function testThePackageIsTheOneOfTheClassAndSkillsAreListed(): void
     {
-        $skill = new class() implements Skill {
-            public function name(): string { return 'How we build'; }
-            public function instructions(): string { return 'x'; }
+        $skill = new class implements Skill {
+            public function name(): string
+            {
+                return 'How we build';
+            }
+
+            public function instructions(): string
+            {
+                return 'x';
+            }
         };
 
-        self::assertSame('AI OS', CapabilityOverview::packageOf((new \ReflectionClass(LoadCapability::class))->newInstanceWithoutConstructor()));
+        self::assertSame('AI OS', CapabilityOverview::packageOf((new ReflectionClass(LoadCapability::class))->newInstanceWithoutConstructor()));
         // An anonymous class is named after its interface: what matters is that it is not "AI OS", the bundle's own.
         self::assertSame('Masilia\Contracts\IbexaAi', CapabilityOverview::packageOf($this->capability('a.b', Risk::READ)));
 

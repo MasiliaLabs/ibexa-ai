@@ -4,22 +4,17 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Tests\Lib\Ibexa\Content;
 
-use Doctrine\DBAL\DriverManager;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\LanguageService;
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
 use Ibexa\Contracts\Core\Repository\Repository;
-use Ibexa\Core\Base\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Values\Content\Language;
-use Ibexa\Core\Repository\Values\Content\Location;
-use Ibexa\Core\Repository\Values\User\UserReference;
-use Masilia\IbexaAi\Chat\Attachment\AttachmentStore;
-use Masilia\IbexaAi\Ibexa\Site\SiteLanguages;
+use Ibexa\Core\Base\Exceptions\NotFoundException;
+use Masilia\Contracts\IbexaAi\Site\SiteLocations;
 use Masilia\IbexaAi\Ibexa\Content\EnabledLanguages;
 use Masilia\IbexaAi\Ibexa\Content\Write\WriteChecks;
-use Masilia\Contracts\IbexaAi\Site\SiteLocations;
-use Masilia\IbexaAi\Tests\Lib\Ibexa\Schema\BlockCatalogFactoryTrait;
+use Masilia\IbexaAi\Ibexa\Site\SiteLanguages;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -129,11 +124,11 @@ final class WriteChecksTest extends TestCase
         $checks = new WriteChecks(
             $this->createBlockCatalog([]),
             $repository,
-            $this->createMock(SiteLocations::class),
-            $this->createMock(SiteLanguages::class),
-            new EnabledLanguages($this->createMock(LanguageService::class)),
+            $this->createStub(SiteLocations::class),
+            $this->createStub(SiteLanguages::class),
+            new EnabledLanguages($this->createStub(LanguageService::class)),
             $this->emptyStore(),
-            $this->createMock(PermissionResolver::class),
+            $this->createStub(PermissionResolver::class),
             $this->config(),
         );
 
@@ -157,7 +152,7 @@ final class WriteChecksTest extends TestCase
         $repository = $this->createMock(Repository::class);
         $repository->method('getContentService')->willReturn($contents);
         $repository->method('getUserService')->willReturn($users);
-        $checks = new WriteChecks($this->createBlockCatalog([]), $repository, $this->createMock(SiteLocations::class), $this->createMock(SiteLanguages::class), new EnabledLanguages($this->createMock(LanguageService::class)), $this->emptyStore(), $this->createMock(PermissionResolver::class), $this->config());
+        $checks = new WriteChecks($this->createBlockCatalog([]), $repository, $this->createStub(SiteLocations::class), $this->createStub(SiteLanguages::class), new EnabledLanguages($this->createStub(LanguageService::class)), $this->emptyStore(), $this->createStub(PermissionResolver::class), $this->config());
 
         self::assertSame('Content 5 is a user: use access.user.update (the admin has a user form for it), not a content change.', $checks->notAUser(5, 'access.user.update'));
         self::assertNull($checks->notAUser(6, 'access.user.update'), 'a content that is not there is for the other checks to say');
@@ -168,21 +163,20 @@ final class WriteChecksTest extends TestCase
     {
         $contents = $this->createMock(\Ibexa\Contracts\Core\Repository\ContentService::class);
         $contents->method('newContentCreateStruct')->willReturn(new \Ibexa\Core\Repository\Values\Content\ContentCreateStruct(['mainLanguageCode' => 'eng-GB']));
-        $contents->method('loadContentInfo')->willReturn($this->createMock(\Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo::class));
-        $types = $this->createMock(\Ibexa\Contracts\Core\Repository\ContentTypeService::class);
-        $locations = $this->createMock(\Ibexa\Contracts\Core\Repository\LocationService::class);
+        $contents->method('loadContentInfo')->willReturn($this->createStub(\Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo::class));
+        $locations = $this->createMock(LocationService::class);
         $locations->method('newLocationCreateStruct')->willReturn(new \Ibexa\Contracts\Core\Repository\Values\Content\LocationCreateStruct(['parentLocationId' => 2]));
         $languages = $this->createMock(LanguageService::class);
         $languages->method('getDefaultLanguageCode')->willReturn('eng-GB');
         $repository = $this->createMock(Repository::class);
         $repository->method('getContentService')->willReturn($contents);
-        $repository->method('getContentTypeService')->willReturn($types);
+        $repository->method('getContentTypeService')->willReturn($this->createStub(ContentTypeService::class));
         $repository->method('getLocationService')->willReturn($locations);
         $repository->method('getContentLanguageService')->willReturn($languages);
         $permissions = $this->createMock(PermissionResolver::class);
         $permissions->method('canUser')->willReturn($allowed);
 
-        return new WriteChecks($this->createBlockCatalog([]), $repository, $this->createMock(SiteLocations::class), $this->createMock(SiteLanguages::class), new EnabledLanguages($languages), $this->emptyStore(), $permissions, $this->config());
+        return new WriteChecks($this->createBlockCatalog([]), $repository, $this->createStub(SiteLocations::class), $this->createStub(SiteLanguages::class), new EnabledLanguages($languages), $this->emptyStore(), $permissions, $this->config());
     }
 
     public function testACreationTheRoleDoesNotAllowIsSaidBeforeTheCard(): void

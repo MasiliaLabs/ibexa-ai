@@ -7,7 +7,6 @@ namespace Masilia\IbexaAi\Ibexa\Field\Text;
 use Ibexa\Contracts\Core\Repository\Values\Content\Field;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use Masilia\IbexaAi\Ibexa\Field\FieldTypes;
-use Masilia\IbexaAi\Ibexa\Field\Text\FieldValueStringifier;
 
 final class CountryStringifier implements FieldValueStringifier
 {

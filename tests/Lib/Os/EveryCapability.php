@@ -18,12 +18,12 @@ trait EveryCapability
      */
     public static function capabilities(): iterable
     {
-        $base = (string) realpath(__DIR__ . '/../../../src/lib/Os/Capability');
+        $base = (string) realpath(__DIR__.'/../../../src/lib/Os/Capability');
         foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($base, FilesystemIterator::SKIP_DOTS)) as $file) {
             if ($file->getExtension() !== 'php') {
                 continue;
             }
-            $class = 'Masilia\\IbexaAi\\Os\\Capability\\' . str_replace('/', '\\', substr($file->getPathname(), strlen($base) + 1, -4));
+            $class = 'Masilia\\IbexaAi\\Os\\Capability\\'.str_replace('/', '\\', substr($file->getPathname(), strlen($base) + 1, -4));
             $reflection = new ReflectionClass($class);
             if (!$reflection->isAbstract() && $reflection->implementsInterface(Capability::class)) {
                 yield $class => [$class];

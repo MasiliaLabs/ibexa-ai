@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Localization;
 
-use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
+use Throwable;
 
 final class TranslationRemoveCapability extends RepositoryCapability
 {
@@ -50,7 +51,7 @@ final class TranslationRemoveCapability extends RepositoryCapability
     {
         try {
             $info = $this->repository->getContentService()->loadContentInfo((int) $arguments['content_id']);
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return sprintf('The content %d does not exist.', (int) $arguments['content_id']);
         }
 

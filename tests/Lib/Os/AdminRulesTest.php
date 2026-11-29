@@ -17,6 +17,7 @@ use Masilia\IbexaAi\Os\Capability\Access\AssignmentAddCapability;
 use Masilia\IbexaAi\Os\Capability\State\DeleteCapability;
 use Masilia\IbexaAi\Os\Capability\Trash\RestoreCapability;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 
 /** Rules of the Ibexa admin that the assistant follows too, each named by the screen it comes from. */
 final class AdminRulesTest extends TestCase
@@ -25,8 +26,8 @@ final class AdminRulesTest extends TestCase
     {
         // Admin: the list of states (ObjectStateController) only offers to delete a state no content is in.
         $states = $this->createMock(ObjectStateService::class);
-        $states->method('loadObjectStateGroupByIdentifier')->willReturn($this->createMock(ObjectStateGroup::class));
-        $states->method('loadObjectStateByIdentifier')->willReturn($this->createMock(ObjectState::class));
+        $states->method('loadObjectStateGroupByIdentifier')->willReturn($this->createStub(ObjectStateGroup::class));
+        $states->method('loadObjectStateByIdentifier')->willReturn($this->createStub(ObjectState::class));
         $states->method('getContentCount')->willReturnOnConsecutiveCalls(3, 0);
         $repository = $this->createMock(Repository::class);
         $repository->method('getObjectStateService')->willReturn($states);
@@ -45,7 +46,7 @@ final class AdminRulesTest extends TestCase
         $restorer->method('parentLocation')->willReturnCallback(static fn (int $id): Location => match ($id) {
             20 => $container,
             55 => $page,
-            default => throw new \RuntimeException('no location'),
+            default => throw new RuntimeException('no location'),
         });
         $capability = new RestoreCapability($restorer);
 
@@ -67,9 +68,9 @@ final class AdminRulesTest extends TestCase
     {
         // Admin: RoleAssignmentCreateData: "Define a Subtree or Section limitation".
         $roles = $this->createMock(RoleService::class);
-        $roles->method('loadRoleByIdentifier')->willReturn($this->createMock(Role::class));
-        $roles->method('getLimitationType')->willReturn($this->createMock(\Ibexa\Contracts\Core\Limitation\Type::class));
-        $users = $this->createMock(\Ibexa\Contracts\Core\Repository\UserService::class);
+        $roles->method('loadRoleByIdentifier')->willReturn($this->createStub(Role::class));
+        $roles->method('getLimitationType')->willReturn($this->createStub(\Ibexa\Contracts\Core\Limitation\Type::class));
+        $users = $this->createStub(\Ibexa\Contracts\Core\Repository\UserService::class);
         $repository = $this->createMock(Repository::class);
         $repository->method('getRoleService')->willReturn($roles);
         $repository->method('getUserService')->willReturn($users);

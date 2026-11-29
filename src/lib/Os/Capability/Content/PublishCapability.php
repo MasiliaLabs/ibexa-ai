@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace Masilia\IbexaAi\Os\Capability\Content;
 
 use Ibexa\Contracts\Core\Repository\Values\Content\VersionInfo;
-use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
+use RuntimeException;
 use Throwable;
 
 /** What "Publish" does in the editing form of the admin: a draft becomes the published version. */
@@ -88,11 +89,11 @@ final class PublishCapability extends RepositoryCapability
         try {
             $info = $service->loadContentInfo((int) $arguments['content_id']);
         } catch (Throwable) {
-            throw new \RuntimeException(sprintf('The content %d does not exist.', (int) $arguments['content_id']));
+            throw new RuntimeException(sprintf('The content %d does not exist.', (int) $arguments['content_id']));
         }
         $drafts = iterator_to_array($service->loadVersions($info, VersionInfo::STATUS_DRAFT), false);
         if ($drafts === []) {
-            throw new \RuntimeException(sprintf('"%s" has no draft to publish. Start one with content.draft.create.', $info->name));
+            throw new RuntimeException(sprintf('"%s" has no draft to publish. Start one with content.draft.create.', $info->name));
         }
         if (isset($arguments['version_no'])) {
             foreach ($drafts as $draft) {
@@ -101,7 +102,7 @@ final class PublishCapability extends RepositoryCapability
                 }
             }
 
-            throw new \RuntimeException(sprintf('"%s" has no draft %d.', $info->name, (int) $arguments['version_no']));
+            throw new RuntimeException(sprintf('"%s" has no draft %d.', $info->name, (int) $arguments['version_no']));
         }
         usort($drafts, static fn (VersionInfo $a, VersionInfo $b): int => $b->versionNo <=> $a->versionNo);
 

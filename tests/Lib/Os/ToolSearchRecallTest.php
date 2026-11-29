@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Tests\Lib\Os;
 
-use Masilia\IbexaAi\Os\Neuron\CapabilityTool;
-use Masilia\IbexaAi\Os\Neuron\OsAgent;
 use Masilia\Contracts\IbexaAi\Os\Capability;
 use Masilia\IbexaAi\Os\Execution\CapabilityRunner;
+use Masilia\IbexaAi\Os\Neuron\CapabilityTool;
+use Masilia\IbexaAi\Os\Neuron\OsAgent;
 use NeuronAI\Agent\Middleware\ToolSearchTool;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
 
 /**
  * What the model asks tool_search for, in words, against what the package ships: the capability it needs must be among the ones
@@ -64,7 +65,7 @@ final class ToolSearchRecallTest extends TestCase
     private function tools(): array
     {
         // The search reads names and descriptions only: nothing is run.
-        $runner = (new \ReflectionClass(CapabilityRunner::class))->newInstanceWithoutConstructor();
+        $runner = (new ReflectionClass(CapabilityRunner::class))->newInstanceWithoutConstructor();
         $tools = [];
         foreach (self::capabilities() as [$class]) {
             $tools[] = new CapabilityTool($this->make($class), $runner);

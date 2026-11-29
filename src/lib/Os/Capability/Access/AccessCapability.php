@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAi\Os\Capability\Access;
 
+use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\RoleService;
 use Ibexa\Contracts\Core\Repository\Values\User\Limitation;
 use Ibexa\Contracts\Core\Repository\Values\User\Role;
 use Ibexa\Contracts\Core\Repository\Values\User\RoleDraft;
-use Ibexa\Contracts\Core\Repository\Repository;
 use Masilia\IbexaAi\Os\Capability\RepositoryCapability;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Throwable;
@@ -127,7 +127,7 @@ abstract class AccessCapability extends RepositoryCapability
             $limits[] = sprintf('%s: %s', $identifier, implode(',', (array) $values));
         }
 
-        return sprintf('%s/%s%s', $policy['module'], $policy['function'], $limits !== [] ? ' [' . implode('; ', $limits) . ']' : '');
+        return sprintf('%s/%s%s', $policy['module'], $policy['function'], $limits !== [] ? ' ['.implode('; ', $limits).']' : '');
     }
 
     /**

@@ -9,16 +9,15 @@ use Ibexa\Contracts\Core\Repository\LanguageService;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\UserService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
-use Ibexa\Contracts\Core\Repository\Values\Content\Language;
-use Ibexa\Contracts\Core\Repository\Values\Content\Location;
-use Ibexa\Contracts\Core\Repository\Values\Content\VersionInfo;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
-use Masilia\IbexaAi\Os\Capability\Content\CreateCapability;
-use Masilia\IbexaAi\Os\Capability\Content\UpdateCapability;
-use Masilia\IbexaAi\Os\Capability\Localization\TranslationAddCapability;
+use Ibexa\Contracts\Core\Repository\Values\Content\Language;
+use Ibexa\Contracts\Core\Repository\Values\Content\VersionInfo;
 use Masilia\Contracts\IbexaAi\Content\ContentWriter;
 use Masilia\Contracts\IbexaAi\Content\Languages;
 use Masilia\Contracts\IbexaAi\Content\PublishedContent;
+use Masilia\IbexaAi\Os\Capability\Content\CreateCapability;
+use Masilia\IbexaAi\Os\Capability\Content\UpdateCapability;
+use Masilia\IbexaAi\Os\Capability\Localization\TranslationAddCapability;
 use Masilia\IbexaAi\Tests\Lib\Ibexa\Content\WriteFixtures;
 use PHPUnit\Framework\TestCase;
 
@@ -29,7 +28,7 @@ final class DraftsAndTranslationsTest extends TestCase
 
     private function languages(): Languages
     {
-        return new class() implements Languages {
+        return new class implements Languages {
             public function resolve(string $requested): ?string
             {
                 return in_array($requested, ['eng-GB', 'fre-FR'], true) ? $requested : null;
@@ -75,7 +74,7 @@ final class DraftsAndTranslationsTest extends TestCase
 
     public function testAUserIsNotCreatedAsAContent(): void
     {
-        $capability = new CreateCapability($this->checks(['user' => ['name' => 'User', 'fields' => ['first_name' => 'ibexa_string']]]), $this->createMock(ContentWriter::class), $this->languages());
+        $capability = new CreateCapability($this->checks(['user' => ['name' => 'User', 'fields' => ['first_name' => 'ibexa_string']]]), $this->createStub(ContentWriter::class), $this->languages());
 
         self::assertStringContainsString('access.user.create', (string) $capability->validate(['content_type' => 'user', 'parent_location_id' => 1018, 'fields' => ['first_name' => 'Ada']]));
     }
@@ -84,15 +83,15 @@ final class DraftsAndTranslationsTest extends TestCase
     {
         $contents = $this->createMock(ContentService::class);
         $contents->method('loadContentInfo')->willReturn(new ContentInfo(['id' => 5, 'name' => 'Ada', 'mainLanguageCode' => 'eng-GB']));
-        $contents->method('loadContent')->willReturn($this->createMock(Content::class));
+        $contents->method('loadContent')->willReturn($this->createStub(Content::class));
         $users = $this->createMock(UserService::class);
         $users->method('isUser')->willReturn(true);
         $repository = $this->createMock(Repository::class);
         $repository->method('getContentService')->willReturn($contents);
         $repository->method('getUserService')->willReturn($users);
-        $checks = new \Masilia\IbexaAi\Ibexa\Content\Write\WriteChecks($this->createBlockCatalog([]), $repository, $this->createMock(\Masilia\Contracts\IbexaAi\Site\SiteLocations::class), $this->createMock(\Masilia\IbexaAi\Ibexa\Site\SiteLanguages::class), new \Masilia\IbexaAi\Ibexa\Content\EnabledLanguages($this->createMock(LanguageService::class)), $this->emptyStore(), $this->createMock(\Ibexa\Contracts\Core\Repository\PermissionResolver::class), $this->config());
+        $checks = new \Masilia\IbexaAi\Ibexa\Content\Write\WriteChecks($this->createBlockCatalog([]), $repository, $this->createStub(\Masilia\Contracts\IbexaAi\Site\SiteLocations::class), $this->createStub(\Masilia\IbexaAi\Ibexa\Site\SiteLanguages::class), new \Masilia\IbexaAi\Ibexa\Content\EnabledLanguages($this->createStub(LanguageService::class)), $this->emptyStore(), $this->createStub(\Ibexa\Contracts\Core\Repository\PermissionResolver::class), $this->config());
 
-        self::assertStringContainsString('use access.user.update', (string) (new UpdateCapability($checks, $this->createMock(ContentWriter::class), $this->languages(), $repository))->validate(['content_id' => 5, 'fields' => ['first_name' => 'x']]));
+        self::assertStringContainsString('use access.user.update', (string) (new UpdateCapability($checks, $this->createStub(ContentWriter::class), $this->languages(), $repository))->validate(['content_id' => 5, 'fields' => ['first_name' => 'x']]));
     }
 
     private function updateWithDrafts(array $drafts): UpdateCapability
@@ -104,7 +103,7 @@ final class DraftsAndTranslationsTest extends TestCase
         $repository = $this->createMock(Repository::class);
         $repository->method('getContentService')->willReturn($contents);
 
-        return new UpdateCapability($this->checks(), $this->createMock(ContentWriter::class), $this->languages(), $repository);
+        return new UpdateCapability($this->checks(), $this->createStub(ContentWriter::class), $this->languages(), $repository);
     }
 
     private function draftVersion(int $no, string $language): VersionInfo
@@ -135,7 +134,7 @@ final class DraftsAndTranslationsTest extends TestCase
         $content->method('getVersionInfo')->willReturn($version);
         $contents = $this->createMock(ContentService::class);
         $contents->method('loadContent')->willReturn($content);
-        $languageService = $this->createMock(\Ibexa\Contracts\Core\Repository\LanguageService::class);
+        $languageService = $this->createMock(LanguageService::class);
         $languageService->method('loadLanguage')->willReturn(new Language(['languageCode' => 'fre-FR', 'enabled' => true]));
         $repository = $this->createMock(Repository::class);
         $repository->method('getContentService')->willReturn($contents);

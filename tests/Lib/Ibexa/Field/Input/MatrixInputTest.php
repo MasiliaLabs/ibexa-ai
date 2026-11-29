@@ -39,8 +39,8 @@ final class MatrixInputTest extends TestCase
         // Try a couple of common locations for the host app's vendor.
         // __DIR__ is tests/Lib/Ibexa/Field/Input.
         $candidates = [
-            __DIR__ . '/../../../../../../../ibexa/vendor/ibexa/fieldtype-matrix/src/lib',
-            __DIR__ . '/../../../../../../../../ibexa/vendor/ibexa/fieldtype-matrix/src/lib',
+            __DIR__.'/../../../../../../../ibexa/vendor/ibexa/fieldtype-matrix/src/lib',
+            __DIR__.'/../../../../../../../../ibexa/vendor/ibexa/fieldtype-matrix/src/lib',
         ];
 
         $matrixPath = null;
@@ -61,7 +61,7 @@ final class MatrixInputTest extends TestCase
                 return;
             }
             $relative = substr($class, strlen($prefix));
-            $path = $matrixPath . '/' . str_replace('\\', '/', $relative) . '.php';
+            $path = $matrixPath.'/'.str_replace('\\', '/', $relative).'.php';
             if (is_file($path)) {
                 require $path;
             }

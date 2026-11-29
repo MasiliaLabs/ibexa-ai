@@ -15,9 +15,9 @@ use Masilia\Contracts\IbexaAi\Os\Risk;
  */
 final readonly class AuditLog
 {
-    public const TABLE = 'app_ai_audit';
-    private const MAX_ARGUMENTS = 20000;
-    private const MAX_MESSAGE = 500;
+    public const string TABLE = 'app_ai_audit';
+    private const int MAX_ARGUMENTS = 20000;
+    private const int MAX_MESSAGE = 500;
 
     public function __construct(private Connection $connection)
     {
@@ -34,7 +34,7 @@ final readonly class AuditLog
             'thread_id' => $threadId,
             'capability' => $capability,
             'risk' => $risk->value,
-            'arguments' => mb_strlen($json) > self::MAX_ARGUMENTS ? mb_substr($json, 0, self::MAX_ARGUMENTS) . '…' : $json,
+            'arguments' => mb_strlen($json) > self::MAX_ARGUMENTS ? mb_substr($json, 0, self::MAX_ARGUMENTS).'…' : $json,
             'success' => $success ? 1 : 0,
             'message' => mb_substr($message, 0, self::MAX_MESSAGE),
             'created_at' => ($now ?? new DateTimeImmutable('now'))->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s'),
@@ -48,6 +48,6 @@ final readonly class AuditLog
      */
     public function latest(int $limit = 50): array
     {
-        return $this->connection->fetchAllAssociative('SELECT * FROM ' . self::TABLE . ' ORDER BY id DESC LIMIT ' . max(1, $limit));
+        return $this->connection->fetchAllAssociative('SELECT * FROM '.self::TABLE.' ORDER BY id DESC LIMIT '.max(1, $limit));
     }
 }
