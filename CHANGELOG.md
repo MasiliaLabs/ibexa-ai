@@ -5,6 +5,9 @@ All notable changes to `masilia/ibexa-ai` are documented here. The format follow
 ## [Unreleased]
 
 ### Changed
+- PHPStan refuses an import of a class of another Masilia package (the rule of the layers of `masilia/ibexa-dev-tools` 0.2): a package uses another through its contracts. `masilia/ibexa-dev-tools` is `^0.2`.
+
+### Changed
 - The code is formatted by PHP CS Fixer and refactored by Rector with the presets of `masilia/ibexa-dev-tools` (`@Symfony`, PHP 8.3, typed constants, attributes of Symfony), and the CI checks both. No behaviour changes.
 
 ### Added
