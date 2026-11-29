@@ -1,5 +1,6 @@
 includes:
     - vendor/masilia/ibexa-dev-tools/config/phpstan.neon
+    - vendor/masilia/ibexa-dev-tools/config/layers.neon
 
 parameters:
     paths:

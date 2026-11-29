@@ -67,7 +67,7 @@
         "ibexa/fieldtype-matrix": "^5.0",
         "ibexa/fieldtype-richtext": "^5.0",
         "ibexa/graphql": "^5.0",
-        "masilia/ibexa-dev-tools": "^0.1",
+        "masilia/ibexa-dev-tools": "^0.2",
         "novactive/ezseobundle": "^8.0",
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^11.5"
