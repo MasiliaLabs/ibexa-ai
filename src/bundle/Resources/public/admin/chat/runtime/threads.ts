@@ -1,6 +1,6 @@
 import type { ThreadSummary } from './threadsView';
 
-import { csrfHeaders, route } from '@masilia-admin-kit/admin';
+import { csrfHeaders, route } from '@masilia-admin-kit/lib';
 
 const threadsUrl = (): string => route('masilia.ibexa_ai.agent.threads');
 const threadUrl = (id: string): string => route('masilia.ibexa_ai.agent.thread_delete', { threadId: id });

@@ -4,11 +4,10 @@ import type { ThreadHistoryAdapter, ThreadMessageLike } from '@assistant-ui/reac
 import { fromAgUiMessages, useAgUiInterrupts, useAgUiRuntime } from '@assistant-ui/react-ag-ui';
 import { useMemo, useRef, useState } from 'react';
 
-import { notify } from '@masilia-admin-kit/notify';
+import { csrfHeaders, notify, route } from '@masilia-admin-kit/lib';
 import { runContext } from './pageContext';
 import { sharesPage } from './sharePage';
 import { isStaleDecision, withInterrupts, withPendingCalls } from './pending';
-import { csrfHeaders, route } from '@masilia-admin-kit/admin';
 import type { Wire } from './pending';
 import { deleteThread, newThreadId } from './threads';
 import type { ChatRuntime } from './types';

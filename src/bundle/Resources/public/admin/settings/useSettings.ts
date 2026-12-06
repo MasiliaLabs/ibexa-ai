@@ -4,7 +4,7 @@ import { api } from './api';
 import type { ApiResult } from './api';
 import { modelPayload, providerPayload } from './forms';
 import type { ModelDraft, ProviderDraft } from './forms';
-import { notify } from '@masilia-admin-kit/notify';
+import { notify } from '@masilia-admin-kit/lib';
 import type { Health, Snapshot, TestResult } from './types';
 
 const EMPTY: Snapshot = { providers: [], models: [], providerTypes: [], siteaccesses: [], currentSiteaccess: '' };

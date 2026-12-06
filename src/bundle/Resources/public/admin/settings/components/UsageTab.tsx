@@ -1,11 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 
-import { FilterButton, FilterCard, FilterSelect } from '@masilia-admin-kit/FilterCard';
-import { Spinner } from '@masilia-admin-kit/Spinner';
-import { StatTile } from '@masilia-admin-kit/StatTile';
-import { DataTable, TableHeader } from '@masilia-admin-kit/Table';
-import type { Column } from '@masilia-admin-kit/Table';
-import { Alert } from '@masilia-admin-kit/Alert';
+import { Alert, DataTable, FilterButton, FilterCard, FilterSelect, Spinner, StatTile, TableHeader } from '@masilia-admin-kit';
+import type { Column } from '@masilia-admin-kit';
 import { api } from '../api';
 import { providerLabel } from '../providers';
 import type { ProviderType, ProviderUsage, Usage } from '../types';

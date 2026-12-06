@@ -1,16 +1,8 @@
 import React, { useMemo, useState } from 'react';
 
-import { FilterCard, FilterSelect } from '@masilia-admin-kit/FilterCard';
-import { AdminProviders } from '@masilia-admin-kit/AdminProviders';
+import { AdminProviders, Alert, DataTable, FilterCard, FilterSelect, Notice, SearchInput, Section, StatTile, TableHeader, Tabs } from '@masilia-admin-kit';
 import { Tag } from '@masilia-admin-kit/ids';
-import { SearchInput } from '@masilia-admin-kit/SearchInput';
-import { Notice } from '@masilia-admin-kit/Notice';
-import { Section } from '@masilia-admin-kit/Section';
-import { StatTile } from '@masilia-admin-kit/StatTile';
-import { DataTable, TableHeader } from '@masilia-admin-kit/Table';
-import type { Column } from '@masilia-admin-kit/Table';
-import { Tabs } from '@masilia-admin-kit/Tabs';
-import { Alert } from '@masilia-admin-kit/Alert';
+import type { Column } from '@masilia-admin-kit';
 import { NO_FILTERS, countCapabilities, filterDomains, needsOf, riskTagType, risksOf, startsOpen } from './filters';
 import type { Filters } from './filters';
 import { t } from './messages';

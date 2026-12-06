@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { route } from '@masilia-admin-kit/admin';
+import { route } from '@masilia-admin-kit/lib';
 
 export interface MentionHit {
     contentId: number;

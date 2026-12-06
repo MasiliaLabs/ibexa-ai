@@ -1,8 +1,7 @@
 import React from 'react';
 
-import { IconSvg } from '@masilia-admin-kit/IconSvg';
-import { DataTable, TableHeader } from '@masilia-admin-kit/Table';
-import type { Column } from '@masilia-admin-kit/Table';
+import { DataTable, IconSvg, TableHeader } from '@masilia-admin-kit';
+import type { Column } from '@masilia-admin-kit';
 import { Tag } from '@masilia-admin-kit/ids';
 import { cellState, providerLabel } from '../providers';
 import type { Provider, ProviderType } from '../types';

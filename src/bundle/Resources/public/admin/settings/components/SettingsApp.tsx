@@ -1,9 +1,6 @@
 import React, { useMemo, useState } from 'react';
 
-import { AdminProviders } from '@masilia-admin-kit/AdminProviders';
-import { Spinner } from '@masilia-admin-kit/Spinner';
-import { Tabs } from '@masilia-admin-kit/Tabs';
-import { Alert } from '@masilia-admin-kit/Alert';
+import { AdminProviders, Alert, Spinner, Tabs } from '@masilia-admin-kit';
 import { t } from '../messages';
 import { describeEngine } from '../providers';
 import { useSettings } from '../useSettings';

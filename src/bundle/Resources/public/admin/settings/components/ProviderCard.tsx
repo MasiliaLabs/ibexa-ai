@@ -1,13 +1,8 @@
 import React from 'react';
 
-import { DropdownField, MultiDropdownField } from '@masilia-admin-kit/Dropdown';
-import { IconButton } from '@masilia-admin-kit/IconButton';
+import { Alert, DataTable, DropdownField, IconButton, MultiDropdownField, Notice, Section, TableHeader } from '@masilia-admin-kit';
 import { Button, Tag } from '@masilia-admin-kit/ids';
-import { Notice } from '@masilia-admin-kit/Notice';
-import { Section } from '@masilia-admin-kit/Section';
-import { DataTable, TableHeader } from '@masilia-admin-kit/Table';
-import type { Column } from '@masilia-admin-kit/Table';
-import { Alert } from '@masilia-admin-kit/Alert';
+import type { Column } from '@masilia-admin-kit';
 import { modelOptionLabel, modelsOf, providerLabel } from '../providers';
 import type { Model, Provider, ProviderType, TestResult } from '../types';
 

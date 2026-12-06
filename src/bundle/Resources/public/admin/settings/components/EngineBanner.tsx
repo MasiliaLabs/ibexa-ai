@@ -1,12 +1,8 @@
 import React from 'react';
 
 import type { TagType } from '@masilia-admin-kit/ids';
-import { IconButton } from '@masilia-admin-kit/IconButton';
-import { IconSvg } from '@masilia-admin-kit/IconSvg';
-import { Notice } from '@masilia-admin-kit/Notice';
-import { TableHeader } from '@masilia-admin-kit/Table';
+import { Alert, IconButton, IconSvg, Notice, TableHeader } from '@masilia-admin-kit';
 import { Tag } from '@masilia-admin-kit/ids';
-import { Alert } from '@masilia-admin-kit/Alert';
 import type { EngineSummary } from '../providers';
 
 const STATE_LABEL: Record<EngineSummary['state'], string> = {

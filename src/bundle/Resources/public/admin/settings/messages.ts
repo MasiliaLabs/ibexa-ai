@@ -1,4 +1,4 @@
-import { createTranslator } from '@masilia-admin-kit/i18n';
+import { createTranslator } from '@masilia-admin-kit/lib';
 
 /** The labels inside the design system's components on this page (the page's own texts are written in English where they are used). */
 export const DEFAULTS: Readonly<Record<string, string>> = {

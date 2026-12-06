@@ -1,7 +1,7 @@
 // AI settings screen: the components are the admin kit's (masilia/ibexa-admin-kit); only what has no equivalent there is here.
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/custom' as ibexa;
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/functions/calculate.rem' as *;
-@use '@masilia-admin-kit/kit';
+@use '@masilia-admin-kit/styles';
 
 .masilia-settings {
     &-muted {
