@@ -4,22 +4,23 @@ All notable changes to `masilia/ibexa-ai` are documented here. The format follow
 
 ## [Unreleased]
 
-### Changed
-- PHPStan refuses an import of a class of another Masilia package (the rule of the layers of `masilia/ibexa-dev-tools` 0.2): a package uses another through its contracts. `masilia/ibexa-dev-tools` is `^0.2`.
-
-### Changed
-- The code is formatted by PHP CS Fixer and refactored by Rector with the presets of `masilia/ibexa-dev-tools` (`@Symfony`, PHP 8.3, typed constants, attributes of Symfony), and the CI checks both. No behaviour changes.
+## [3.1.0] - 2026-12-06
 
 ### Added
 - `AbstractCapability::flag($arguments, $key, $default)`: reads an argument that is a flag (a boolean, or what says so: "true", "false", "yes", "no", 1, 0), the default for anything else. The capabilities of this package use it where they used PHP truthiness.
 
 ### Changed
+- Requires `masilia/ibexa-admin-kit` `^1.0` (it was `^0.2`) and PHP `^8.3` (it was `>=8.3`, which also allowed PHP 9). Update the kit together with this package: `composer update masilia/ibexa-ai masilia/ibexa-admin-kit`, then rebuild the admin (`php bin/console ibexa:encore:compile`) and hard-reload the page. The admin scripts import the kit from its entry points; nothing changes on the page.
+- PHPStan refuses an import of a class of another Masilia package (the rule of the layers of `masilia/ibexa-dev-tools`): a package uses another through its contracts.
+- The code is formatted by PHP CS Fixer and refactored by Rector with the presets of `masilia/ibexa-dev-tools` (`@Symfony`, PHP 8.3, typed constants, attributes of Symfony), and the CI checks both. No behaviour changes.
 - PHPStan runs at level 8 with the strict rules (the shared configuration of `masilia/ibexa-dev-tools`, a development dependency), with no baseline. What stays is in `phpstan.neon.dist`, each with its reason: the Ibexa classes that are marked `@internal` and that the admin itself uses (the copy limit of a subtree, the meta fields of a content type, the rich text extractor), and the Doctrine entities.
 - `os:selftest` loads its user with the user service instead of building Ibexa's internal `UserReference`; the command takes the `UserService` (autowired).
 - A content type with no name in the language is shown under its identifier.
 - The tools, the chat and the audit no longer cast what the API already types (user ids, names).
+- The tools of the CI come from Packagist (`masilia/ibexa-dev-tools` `^1.0`: no `repositories` entry is left), the shared workflows are pinned to a tag, the tests of the admin scripts run against the kit that Composer resolves (not a clone of it) and the imports of the kit are checked. The comparison with the previous version (`roave/backward-compatibility-check`) now stops a release that breaks without saying so.
 
 ### Fixed
+- The chat run narrows the `threadId` of a request to a string before it uses it (a newer PHPStan no longer takes it from `ThreadId::isValid()`). No change in behaviour.
 - `role.describe` no longer fails on an assignment that is neither to a user nor to a group: it lists it without a name. It called `getUser()` on any assignment that was not to a group.
 - `access.policy.update` and `access.policy.remove` find the policy of a role draft by its original id only on a draft of a policy (the property exists on `PolicyDraft` only).
 - `access.assignment.add` refuses a limitation that cannot limit a role assignment, with a message (it was a `TypeError`).
@@ -215,7 +216,8 @@ The AI OS: a registry of capabilities that mirror the Ibexa admin.
 
 First release: the assistant for Ibexa 5 on Neuron AI, with a provider layer, content suggestions, and an agent with an approval flow.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-ai/compare/3.0.0...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-ai/compare/3.1.0...HEAD
+[3.1.0]: https://github.com/MasiliaLabs/ibexa-ai/compare/3.0.0...3.1.0
 [3.0.0]: https://github.com/MasiliaLabs/ibexa-ai/compare/2.4.4...3.0.0
 [2.4.4]: https://github.com/MasiliaLabs/ibexa-ai/compare/2.4.3...2.4.4
 [2.4.3]: https://github.com/MasiliaLabs/ibexa-ai/compare/2.4.2...2.4.3

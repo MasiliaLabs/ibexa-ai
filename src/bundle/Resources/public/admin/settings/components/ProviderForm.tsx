@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
 
-import { Dialog } from '@masilia-admin-kit/Dialog';
-import { DropdownField, MultiDropdownField } from '@masilia-admin-kit/Dropdown';
-import { TextField } from '@masilia-admin-kit/Field';
+import { Alert, Dialog, DropdownField, MultiDropdownField, TextField } from '@masilia-admin-kit';
 import { Button } from '@masilia-admin-kit/ids';
-import { Alert } from '@masilia-admin-kit/Alert';
 import { validateProvider } from '../forms';
 import type { Errors, ProviderDraft } from '../forms';
 import { providerLabel } from '../providers';

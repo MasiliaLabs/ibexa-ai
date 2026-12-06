@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
 
-import { DropdownField, MultiDropdownField } from '@masilia-admin-kit/Dropdown';
-import { TextField } from '@masilia-admin-kit/Field';
+import { DropdownField, MultiDropdownField, TableHeader, TextField } from '@masilia-admin-kit';
 import { Button, Tag } from '@masilia-admin-kit/ids';
-import { TableHeader } from '@masilia-admin-kit/Table';
 import type { ProviderType } from '../types';
 
 interface OnboardingProps {

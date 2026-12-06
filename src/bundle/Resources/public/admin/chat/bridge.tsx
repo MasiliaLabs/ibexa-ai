@@ -1,7 +1,7 @@
 import React from 'react';
 import type { ReactNode } from 'react';
 
-import { iconPath } from '@masilia-admin-kit/icons';
+import { iconPath } from '@masilia-admin-kit/lib';
 import { AssetsProvider } from '@masilia-admin-kit/ids';
 
 /** The Design System components need to know where the icon sprite is. */

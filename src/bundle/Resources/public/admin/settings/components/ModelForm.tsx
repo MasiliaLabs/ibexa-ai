@@ -1,11 +1,7 @@
 import React, { useState } from 'react';
 
-import { CheckboxField } from '@masilia-admin-kit/Checkbox';
-import { Dialog } from '@masilia-admin-kit/Dialog';
-import { DropdownField } from '@masilia-admin-kit/Dropdown';
-import { TextField } from '@masilia-admin-kit/Field';
+import { Alert, CheckboxField, Dialog, DropdownField, TextField } from '@masilia-admin-kit';
 import { Button } from '@masilia-admin-kit/ids';
-import { Alert } from '@masilia-admin-kit/Alert';
 import { validateModel } from '../forms';
 import type { Errors, ModelDraft } from '../forms';
 import type { Provider } from '../types';

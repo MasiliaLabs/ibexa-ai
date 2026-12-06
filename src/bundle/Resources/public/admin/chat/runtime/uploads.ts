@@ -1,5 +1,5 @@
 import type { ImageAttachment } from '../attachments';
-import { csrfHeaders, route } from '@masilia-admin-kit/admin';
+import { csrfHeaders, route } from '@masilia-admin-kit/lib';
 
 /** Where an attached image can be seen (for its owner only). */
 export function attachmentUrl(id: string): string {

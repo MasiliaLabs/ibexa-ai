@@ -1,4 +1,4 @@
-import { csrfHeaders, route } from '@masilia-admin-kit/admin';
+import { csrfHeaders, route } from '@masilia-admin-kit/lib';
 import type { Health, Snapshot, TestResult, Usage } from './types';
 
 /** Outcome of a call: HTTP errors are values, not exceptions, so a screen always has a message to show. */

@@ -1,6 +1,6 @@
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/custom' as ibexa;
 @use '@ibexa-admin-ui/src/bundle/Resources/public/scss/functions/calculate.rem' as *;
-@use '@masilia-admin-kit/kit';
+@use '@masilia-admin-kit/styles';
 
 .masilia-caps {
     &__muted {

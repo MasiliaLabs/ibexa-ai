@@ -60,7 +60,7 @@ final readonly class ChatRun
     public function start(array $input, int $userId, string $siteaccess): StartedRun
     {
         $threadId = $input['threadId'] ?? null;
-        if (!ThreadId::isValid($threadId)) {
+        if (!\is_string($threadId) || !ThreadId::isValid($threadId)) {
             throw RunRefused::invalid('Missing or invalid threadId');
         }
         $message = self::lastUserText($input);

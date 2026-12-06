@@ -27,14 +27,8 @@
         "security": "https://github.com/MasiliaLabs/ibexa-ai/security/policy"
     },
     "type": "ibexa-bundle",
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/MasiliaLabs/ibexa-dev-tools"
-        }
-    ],
     "require": {
-        "php": ">=8.3",
+        "php": "^8.3",
         "doctrine/doctrine-bundle": "^2.18",
         "doctrine/doctrine-migrations-bundle": "^3.4",
         "doctrine/orm": "^2.20",
@@ -46,7 +40,7 @@
         "ibexa/admin-ui": "^5.0",
         "ibexa/core": "^5.0",
         "ibexa/rest": "^5.0",
-        "masilia/ibexa-admin-kit": "^0.2",
+        "masilia/ibexa-admin-kit": "^1.0",
         "neuron-core/neuron-ai": "^4.1",
         "psr/cache": "^3.0",
         "psr/log": "^3.0",
@@ -67,7 +61,7 @@
         "ibexa/fieldtype-matrix": "^5.0",
         "ibexa/fieldtype-richtext": "^5.0",
         "ibexa/graphql": "^5.0",
-        "masilia/ibexa-dev-tools": "^0.2",
+        "masilia/ibexa-dev-tools": "^1.0",
         "novactive/ezseobundle": "^8.0",
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^11.5"
@@ -102,7 +96,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "3.0.x-dev"
+            "dev-master": "3.1.x-dev"
         }
     },
     "config": {

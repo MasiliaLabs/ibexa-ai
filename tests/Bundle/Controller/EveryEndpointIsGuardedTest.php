@@ -48,7 +48,7 @@ final class EveryEndpointIsGuardedTest extends TestCase
         foreach ($this->controllers() as $class) {
             foreach ($class->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
                 foreach ($method->getAttributes(Route::class) as $attribute) {
-                    $methods = (array) ($attribute->newInstance()->getMethods() ?: []);
+                    $methods = (array) ($attribute->newInstance()->methods ?: []);
                     if (array_diff($methods, ['GET', 'HEAD']) !== [] && !$class->implementsInterface(CsrfProtectedController::class)) {
                         $open[] = $class->getShortName().'::'.$method->getName();
                     }

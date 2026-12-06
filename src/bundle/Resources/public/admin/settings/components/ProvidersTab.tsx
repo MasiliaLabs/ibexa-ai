@@ -1,9 +1,6 @@
 import React, { useMemo, useState } from 'react';
 
-import { ConfirmDialog } from '@masilia-admin-kit/ConfirmDialog';
-import { FilterButton, FilterCard } from '@masilia-admin-kit/FilterCard';
-import { SearchInput } from '@masilia-admin-kit/SearchInput';
-import { DataTable, TableHeader } from '@masilia-admin-kit/Table';
+import { ConfirmDialog, DataTable, FilterButton, FilterCard, SearchInput, TableHeader } from '@masilia-admin-kit';
 import { Button } from '@masilia-admin-kit/ids';
 import { emptyModelDraft, emptyProviderDraft, modelToDraft, providerToDraft } from '../forms';
 import type { ModelDraft, ProviderDraft } from '../forms';
