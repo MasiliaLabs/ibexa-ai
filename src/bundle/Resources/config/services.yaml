@@ -60,6 +60,17 @@ services:
 
     Masilia\IbexaAi\Provider\ProviderFactory: ~
 
+    # The embeddings of Ibexa's semantic search, served by the providers above.
+    Masilia\IbexaAi\Embedding\:
+        resource: '../../../lib/Embedding/'
+        exclude: ['../../../lib/Embedding/EmbeddingSettings.php', '../../../lib/Embedding/EmbeddingFailed.php']
+    Masilia\IbexaAi\Embedding\EmbeddingSettingsResolver:
+        arguments:
+            $settings: '%ibexa_ai.embeddings%'
+    Masilia\IbexaAi\Embedding\MasiliaEmbeddingProvider:
+        tags:
+            - { name: ibexa.embedding_provider, provider_name: masilia_ai }
+
     Masilia\Contracts\IbexaAi\Provider\ChatProviders:
         alias: Masilia\IbexaAi\Provider\SiteaccessChatProviders
 

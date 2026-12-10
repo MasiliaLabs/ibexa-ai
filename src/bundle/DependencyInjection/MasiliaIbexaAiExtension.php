@@ -47,6 +47,7 @@ final class MasiliaIbexaAiExtension extends Extension implements PrependExtensio
         $config = $this->processConfiguration(new Configuration(), $configs);
 
         $container->setParameter('ibexa_ai.connection', $config['connection']);
+        $container->setParameter('ibexa_ai.embeddings', $config['embeddings']);
         $container->setParameter('ibexa_ai.encryption_key', $config['encryption_key']);
         $container->setParameter('ibexa_ai.os.domains', $config['os']['domains']);
 
