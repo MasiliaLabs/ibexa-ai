@@ -129,6 +129,30 @@ masilia_ibexa_ai:
     encryption_key: '%env(AI_ENCRYPTION_KEY)%'
 ```
 
+### Embeddings (optional)
+
+The package can serve Ibexa's semantic search (vectors in Solr 9.8 or later, used for example by `masilia/ibexa-taxonomies` to suggest tags). Name a provider and a model, and declare the model to Ibexa with the provider `masilia_ai`:
+
+```yaml
+masilia_ibexa_ai:
+    embeddings:
+        provider: openai          # openai, gemini, mistral or ollama
+        model: text-embedding-3-small
+        dimensions: 1536          # the size of the vectors: it must be the one of the Solr field
+        # api_key / api_url: when empty, those of the provider of the same kind saved in the admin
+
+ibexa:
+    system:
+        default:
+            embedding_models:
+                masilia:
+                    name: text-embedding-3-small
+                    dimensions: 1536
+                    field_suffix: '1536_dv'
+                    embedding_provider: masilia_ai
+            default_embedding_model: masilia
+```
+
 ## Providers and models installed
 
 `doctrine:migrations:migrate` also fills the catalog, so a new project only has to give an API key (**AI Assistant settings**, the key of a provider). The migration (`Version20261120000000`) reads what exists and only adds what is missing: a provider with no row of its identifier is created (without a key), a model the provider does not have is added, and the active chat model is set for the providers it creates. It never changes or removes a row that exists. The list is the one of **2026-11-20**, read on the documentation of each provider; models change often, add and remove yours in the admin.

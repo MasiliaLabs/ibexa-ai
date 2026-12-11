@@ -4,7 +4,11 @@ All notable changes to `masilia/ibexa-ai` are documented here. The format follow
 
 ## [Unreleased]
 
-## [3.1.0] - 2026-12-06
+## [3.2.0] - 2026-12-11
+
+### Added
+- **An embedding provider for Ibexa's semantic search**: the provider `masilia_ai` (tag `ibexa.embedding_provider`), which turns a text into a vector with the embeddings of OpenAI, Gemini, Mistral or Ollama. It is configured by the new block `masilia_ibexa_ai.embeddings` (`provider`, `model`, `dimensions`, and optionally `api_key` and `api_url`; without them the key and the URL are those of the provider of the same kind saved in the admin, still encrypted there). Declare the model in `ibexa.system.<scope>.embedding_models` with `embedding_provider: masilia_ai` (see the README). A vector whose size is not `dimensions` is refused, and a text longer than the tokens asked for is cut. Nothing changes until the block has a provider: it is optional and additive.
+ - 2026-12-06
 
 ### Added
 - `AbstractCapability::flag($arguments, $key, $default)`: reads an argument that is a flag (a boolean, or what says so: "true", "false", "yes", "no", 1, 0), the default for anything else. The capabilities of this package use it where they used PHP truthiness.
@@ -217,7 +221,8 @@ The AI OS: a registry of capabilities that mirror the Ibexa admin.
 
 First release: the assistant for Ibexa 5 on Neuron AI, with a provider layer, content suggestions, and an agent with an approval flow.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-ai/compare/3.1.0...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-ai/compare/3.2.0...HEAD
+[3.2.0]: https://github.com/MasiliaLabs/ibexa-ai/compare/3.1.0...3.2.0
 [3.1.0]: https://github.com/MasiliaLabs/ibexa-ai/compare/3.0.0...3.1.0
 [3.0.0]: https://github.com/MasiliaLabs/ibexa-ai/compare/2.4.4...3.0.0
 [2.4.4]: https://github.com/MasiliaLabs/ibexa-ai/compare/2.4.3...2.4.4
