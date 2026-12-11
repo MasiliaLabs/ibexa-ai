@@ -4,6 +4,13 @@ All notable changes to `masilia/ibexa-ai` are documented here. The format follow
 
 ## [Unreleased]
 
+## [3.2.1] - 2026-12-11
+
+### Fixed
+- The classes of the embedding provider follow the code style of the shared presets (imports, `readonly`); no change in behaviour. 3.2.0 did not pass the style check of the CI.
+- The tests of the draft conflict build real `VersionInfo` values, so they pass with the oldest `ibexa/admin-ui` 5.0 as well as the newest.
+- The CI ignores the eight advisories of `api-platform/core` 4.1 (the line that `ibexa/rest` pins) and nothing else; the shared workflows are pinned to `masilia/ibexa-dev-tools` 1.0.5.
+
 ## [3.2.0] - 2026-12-11
 
 ### Added
@@ -221,7 +228,8 @@ The AI OS: a registry of capabilities that mirror the Ibexa admin.
 
 First release: the assistant for Ibexa 5 on Neuron AI, with a provider layer, content suggestions, and an agent with an approval flow.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-ai/compare/3.2.0...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-ai/compare/3.2.1...HEAD
+[3.2.1]: https://github.com/MasiliaLabs/ibexa-ai/compare/3.2.0...3.2.1
 [3.2.0]: https://github.com/MasiliaLabs/ibexa-ai/compare/3.1.0...3.2.0
 [3.1.0]: https://github.com/MasiliaLabs/ibexa-ai/compare/3.0.0...3.1.0
 [3.0.0]: https://github.com/MasiliaLabs/ibexa-ai/compare/2.4.4...3.0.0
