@@ -17,6 +17,7 @@ use Masilia\IbexaAi\Security\SecretCipher;
 use NeuronAI\RAG\Embeddings\EmbeddingsProviderInterface;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 
 #[CoversClass(MasiliaEmbeddingProvider::class)]
 #[CoversClass(EmbeddingSettingsResolver::class)]
@@ -100,7 +101,7 @@ final class MasiliaEmbeddingProviderTest extends TestCase
     public function testAFailureOfTheCallBecomesAnIbexaEmbeddingException(): void
     {
         $neuron = $this->createStub(EmbeddingsProviderInterface::class);
-        $neuron->method('embedText')->willThrowException(new \RuntimeException('HTTP 401'));
+        $neuron->method('embedText')->willThrowException(new RuntimeException('HTTP 401'));
 
         $this->expectException(EmbeddingFailed::class);
         $this->expectExceptionMessage('HTTP 401');

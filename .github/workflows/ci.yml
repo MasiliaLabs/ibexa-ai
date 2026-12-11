@@ -26,6 +26,11 @@ jobs:
               with:
                   php-version: '8.3'
                   coverage: none
+            # Ibexa 5.0 requires api-platform/core ~4.1.18 (ibexa/rest), and every 4.1 release is covered by these eight advisories (the fixes
+            # are in 4.3.22, 4.4.11 and 5.0.11, which ibexa/rest does not allow yet): Composer would refuse to resolve any package that depends
+            # on ibexa/rest. Only these IDs are ignored, on this runner only (the global config.json): any other advisory still fails the build.
+            # Remove this step when ibexa/rest allows a fixed api-platform/core.
+            - run: composer config -g --json --merge policy.advisories.ignore-id '{"PKSA-yw1m-4rb2-k62j":"api-platform/core 4.1 is pinned by ibexa/rest","PKSA-7hp8-6jmc-8rnm":"api-platform/core 4.1 is pinned by ibexa/rest","PKSA-8zrx-kb98-ks5r":"api-platform/core 4.1 is pinned by ibexa/rest","PKSA-tmwv-kd81-1s1f":"api-platform/core 4.1 is pinned by ibexa/rest","PKSA-xfg8-539h-2dnq":"api-platform/core 4.1 is pinned by ibexa/rest","PKSA-73fb-bh12-j3mr":"api-platform/core 4.1 is pinned by ibexa/rest","PKSA-4tv9-q4tx-dtbw":"api-platform/core 4.1 is pinned by ibexa/rest","PKSA-6qnp-f1m6-z5rd":"api-platform/core 4.1 is pinned by ibexa/rest"}'
             # The kit and the checker of its imports (masilia/ibexa-dev-tools) are what this job needs: plugins and scripts are not run.
             - run: composer install --no-interaction --no-progress --no-plugins --no-scripts --ignore-platform-reqs
               working-directory: ${{ github.workspace }}

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Masilia\IbexaAi\Embedding;
 
 use Ibexa\Contracts\Core\Search\Embedding\EmbeddingProviderInterface;
+use Throwable;
 
 /**
  * The embedding provider of Ibexa's search (tag `ibexa.embedding_provider`, `provider_name: masilia_ai`), served by the provider and
@@ -13,14 +14,14 @@ use Ibexa\Contracts\Core\Search\Embedding\EmbeddingProviderInterface;
  *
  * @internal
  */
-final class MasiliaEmbeddingProvider implements EmbeddingProviderInterface
+final readonly class MasiliaEmbeddingProvider implements EmbeddingProviderInterface
 {
     /** Characters per token that a text is cut by when the caller bounds the tokens (an estimate: the models do not agree on a tokenizer). */
     private const int CHARACTERS_PER_TOKEN = 4;
 
     public function __construct(
-        private readonly EmbeddingSettingsResolver $resolver,
-        private readonly EmbeddingsFactory $factory,
+        private EmbeddingSettingsResolver $resolver,
+        private EmbeddingsFactory $factory,
     ) {
     }
 
@@ -39,7 +40,7 @@ final class MasiliaEmbeddingProvider implements EmbeddingProviderInterface
             $vector = $this->factory->create($settings, $model)->embedText($content);
         } catch (EmbeddingFailed $e) {
             throw $e;
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             throw new EmbeddingFailed(sprintf('The %s embeddings call failed: %s', $settings->provider->label(), $e->getMessage()), 0, $e);
         }
 
@@ -47,6 +48,6 @@ final class MasiliaEmbeddingProvider implements EmbeddingProviderInterface
             throw new EmbeddingFailed(sprintf('The model returned %d dimensions, %d were expected (masilia_ibexa_ai.embeddings.dimensions, and the size of the Solr field).', \count($vector), $settings->dimensions));
         }
 
-        return array_map('floatval', array_values($vector));
+        return array_map(floatval(...), array_values($vector));
     }
 }

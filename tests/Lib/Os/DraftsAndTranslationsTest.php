@@ -12,6 +12,7 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\Content\Language;
 use Ibexa\Contracts\Core\Repository\Values\Content\VersionInfo;
+use Ibexa\Core\Repository\Values\Content\VersionInfo as CoreVersionInfo;
 use Masilia\Contracts\IbexaAi\Content\ContentWriter;
 use Masilia\Contracts\IbexaAi\Content\Languages;
 use Masilia\Contracts\IbexaAi\Content\PublishedContent;
@@ -108,12 +109,8 @@ final class DraftsAndTranslationsTest extends TestCase
 
     private function draftVersion(int $no, string $language): VersionInfo
     {
-        $version = $this->createMock(VersionInfo::class);
-        $version->method('isDraft')->willReturn(true);
-        $version->method('getVersionNo')->willReturn($no);
-        $version->method('getInitialLanguage')->willReturn(new Language(['languageCode' => $language]));
-
-        return $version;
+        // A real value: the admin specification reads properties in ibexa/admin-ui 5.0.0 and getters in later versions.
+        return new CoreVersionInfo(['versionNo' => $no, 'status' => VersionInfo::STATUS_DRAFT, 'initialLanguageCode' => $language, 'initialLanguage' => new Language(['languageCode' => $language])]);
     }
 
     public function testTheAdminsDraftConflictIsSaidOnTheCardOfAnUpdate(): void
