@@ -4,8 +4,9 @@ declare(strict_types=1);
 
 namespace Masilia\Bundle\IbexaAi\DependencyInjection;
 
+use Masilia\Contracts\IbexaSeo\FieldType\Value as SeoMetasValue;
+use Masilia\IbexaAi\Ibexa\Field\Input\MasiliaSeoMetasInput;
 use Masilia\IbexaAi\Ibexa\Field\Input\NovaSeoMetasInput;
-use Novactive\Bundle\eZSEOBundle\Core\FieldType\Metas\Type;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
@@ -55,9 +56,10 @@ final class MasiliaIbexaAiExtension extends Extension implements PrependExtensio
         $loader = new YamlFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));
         $loader->load('services.yaml');
 
-        // The Nova SEO field is only handled when its bundle is there.
-        if (!class_exists(Type::class)) {
+        // The SEO metas field (both identifiers) is only handled when masilia/ibexa-seo is there.
+        if (!class_exists(SeoMetasValue::class)) {
             $container->removeDefinition(NovaSeoMetasInput::class);
+            $container->removeDefinition(MasiliaSeoMetasInput::class);
         }
     }
 }

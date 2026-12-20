@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Masilia\IbexaAi\Tests\Lib\Ibexa\Field\Input;
 
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
+use Masilia\IbexaAi\Ibexa\Field\Input\MasiliaSeoMetasInput;
 use Masilia\IbexaAi\Ibexa\Field\Input\NovaSeoMetasInput;
 use PHPUnit\Framework\TestCase;
 
@@ -30,5 +31,15 @@ final class NovaSeoMetasInputTest extends TestCase
     public function testAValueThatIsNotAnObjectIsLeftToIbexaToRefuse(): void
     {
         self::assertSame('plain', (new NovaSeoMetasInput())->transform($this->createStub(FieldDefinition::class), 'plain'));
+    }
+
+    public function testTheTwoIdentifiersTakeTheSameValue(): void
+    {
+        self::assertSame('novaseometas', (new NovaSeoMetasInput())->getFieldTypeIdentifier());
+        self::assertSame('masilia_seo_metas', (new MasiliaSeoMetasInput())->getFieldTypeIdentifier());
+
+        $value = (new MasiliaSeoMetasInput())->transform($this->createStub(FieldDefinition::class), ['title' => 'A page']);
+
+        self::assertSame('A page', $value->metas['title']->getContent());
     }
 }

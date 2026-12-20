@@ -14,7 +14,7 @@ namespace Masilia\IbexaAi\Ibexa\Field;
  * Two groups of field types live here:
  *  - **AI-targeted** (the 6 the modal can act on directly):
  *    {@see EZSTRING}, {@see EZTEXT}, {@see EZRICHTEXT},
- *    {@see NOVASEOMETAS}, {@see EZMATRIX}, {@see EZIMAGE}. These are the field types
+ *    {@see NOVASEOMETAS} (and {@see SEOMETAS}, its new identifier), {@see EZMATRIX}, {@see EZIMAGE}. These are the field types
  *    the React SPA exposes the "AI" button on.
  *  - **Sibling-field context** (the rest): the stringifiers
  *    registered against these produce readable text for the AI prompt
@@ -34,6 +34,7 @@ final class FieldTypes
     public const string TEXT = 'ibexa_text';
     public const string RICHTEXT = 'ibexa_richtext';
     public const string NOVASEOMETAS = 'novaseometas';
+    public const string SEOMETAS = 'masilia_seo_metas';
     public const string MATRIX = 'ibexa_matrix';
 
     public const string AUTHOR = 'ibexa_author';
@@ -61,6 +62,7 @@ final class FieldTypes
             self::TEXT,
             self::RICHTEXT,
             self::NOVASEOMETAS,
+            self::SEOMETAS,
             self::MATRIX,
             self::IMAGE,
         ];
