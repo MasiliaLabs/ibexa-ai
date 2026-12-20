@@ -74,6 +74,7 @@ final class FieldValueShapes
         'ibexa_integer' => ['a whole number.', ['type' => 'integer'], 12],
         'ibexa_float' => ['a number.', ['type' => 'number'], 1.5],
         'novaseometas' => ['{title, description, "og:image"?}: the SEO metas of the page.', ['type' => 'object', 'properties' => ['title' => ['type' => 'string'], 'description' => ['type' => 'string'], 'og:image' => ['type' => 'string']]], ['title' => 'Our work', 'description' => 'What we do for the climate.']],
+        'masilia_seo_metas' => ['{title, description, "og:image"?}: the SEO metas of the page.', ['type' => 'object', 'properties' => ['title' => ['type' => 'string'], 'description' => ['type' => 'string'], 'og:image' => ['type' => 'string']]], ['title' => 'Our work', 'description' => 'What we do for the climate.']],
     ];
 
     /**

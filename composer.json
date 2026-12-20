@@ -62,7 +62,7 @@
         "ibexa/fieldtype-richtext": "^5.0",
         "ibexa/graphql": "^5.0",
         "masilia/ibexa-dev-tools": "^1.0",
-        "novactive/ezseobundle": "^8.0",
+        "masilia/ibexa-seo": "^0.2.1",
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^11.5"
     },
@@ -72,7 +72,7 @@
         "ibexa/graphql": "Reads Markdown for rich text fields with its converter",
         "masilia/ibexa-ai-craft": "The assistant builds sites and pages with the blocks of a theme",
         "masilia/ibexa-ai-editor": "AI help in the content editing form (a suggestion per field, image generation)",
-        "novactive/ezseobundle": "Reads and writes the SEO metas field (novaseometas)"
+        "masilia/ibexa-seo": "Reads and writes the SEO metas field (novaseometas and masilia_seo_metas)"
     },
     "autoload": {
         "psr-4": {
@@ -96,7 +96,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "3.2.x-dev"
+            "dev-master": "3.3.x-dev"
         }
     },
     "config": {
