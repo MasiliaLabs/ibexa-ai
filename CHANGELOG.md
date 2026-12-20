@@ -11,7 +11,7 @@ All notable changes to `masilia/ibexa-ai` are documented here. The format follow
 - The assistant could no longer write the SEO metas of a content once the project used `masilia/ibexa-seo` instead of `novactive/ezseobundle`: the input adapter looked for the classes of the old bundle, found none, and was removed from the container. It now uses the contracts of `masilia/ibexa-seo` and is registered when that package is installed.
 
 ### Changed
-- `masilia/ibexa-seo` (suggested) replaces `novactive/ezseobundle` as the package that gives the SEO metas field.
+- **`NovaSeoMetasInput` is registered when `masilia/ibexa-seo` is installed, no longer when `novactive/ezseobundle` is**: a project that still has only the Nova SEO bundle must move to `masilia/ibexa-seo` (it keeps the field type `novaseometas`) for the assistant to write its SEO metas. `masilia/ibexa-seo` is suggested in place of `novactive/ezseobundle`.
 
 ## [3.2.1] - 2026-12-11
 

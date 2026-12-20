@@ -12,7 +12,7 @@ namespace Masilia\IbexaAi\Ibexa\Field;
  * `if ($ctx->fieldType === FieldTypes::Ezmatrix)`.
  *
  * Two groups of field types live here:
- *  - **AI-targeted** (the 6 the modal can act on directly):
+ *  - **AI-targeted** (the 7 the modal can act on directly: both identifiers of the SEO metas count):
  *    {@see EZSTRING}, {@see EZTEXT}, {@see EZRICHTEXT},
  *    {@see NOVASEOMETAS} (and {@see SEOMETAS}, its new identifier), {@see EZMATRIX}, {@see EZIMAGE}. These are the field types
  *    the React SPA exposes the "AI" button on.
