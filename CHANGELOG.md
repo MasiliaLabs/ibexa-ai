@@ -4,6 +4,8 @@ All notable changes to `masilia/ibexa-ai` are documented here. The format follow
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-20
+
 ### Added
 - The SEO metas field under its new identifier `masilia_seo_metas` (`masilia:seo:migrate-field-type` of masilia/ibexa-seo moves a project to it): the assistant reads and writes it like `novaseometas` (same shape for the model, same conversion, targeted by the AI).
 
@@ -11,6 +13,7 @@ All notable changes to `masilia/ibexa-ai` are documented here. The format follow
 - The assistant could no longer write the SEO metas of a content once the project used `masilia/ibexa-seo` instead of `novactive/ezseobundle`: the input adapter looked for the classes of the old bundle, found none, and was removed from the container. It now uses the contracts of `masilia/ibexa-seo` and is registered when that package is installed.
 
 ### Changed
+- The shared CI and release workflows are pinned to `ibexa-dev-tools` 1.0.7 (the check of backward compatibility runs on PHP 8.4).
 - **`NovaSeoMetasInput` is registered when `masilia/ibexa-seo` is installed, no longer when `novactive/ezseobundle` is**: a project that still has only the Nova SEO bundle must move to `masilia/ibexa-seo` (it keeps the field type `novaseometas`) for the assistant to write its SEO metas. `masilia/ibexa-seo` is suggested in place of `novactive/ezseobundle`.
 
 ## [3.2.1] - 2026-12-11
@@ -237,7 +240,8 @@ The AI OS: a registry of capabilities that mirror the Ibexa admin.
 
 First release: the assistant for Ibexa 5 on Neuron AI, with a provider layer, content suggestions, and an agent with an approval flow.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-ai/compare/3.2.1...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-ai/compare/3.3.0...HEAD
+[3.3.0]: https://github.com/MasiliaLabs/ibexa-ai/compare/3.2.1...3.3.0
 [3.2.1]: https://github.com/MasiliaLabs/ibexa-ai/compare/3.2.0...3.2.1
 [3.2.0]: https://github.com/MasiliaLabs/ibexa-ai/compare/3.1.0...3.2.0
 [3.1.0]: https://github.com/MasiliaLabs/ibexa-ai/compare/3.0.0...3.1.0
